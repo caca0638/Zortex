@@ -850,15 +850,15 @@
       }
 
       // Oyuncu üzerindeki evrim bayraklarını tetikle
-      if (typeof player !== 'undefined' && player) {
-        if (w.evoId === 'gatling_laser') player.hasGatlingLaser = true;
-        if (w.evoId === 'chaos_salvo') player.hasChaosSalvo = true;
-        if (w.evoId === 'spectrum_beam') player.hasSpectrumBeam = true;
-        if (w.evoId === 'supernova_core') player.hasSupernovaCore = true;
-        if (w.evoId === 'nova_line') player.hasNovaLine = true;
-        if (w.evoId === 'thunder_tempest') player.hasThunderTempest = true;
-        if (w.evoId === 'phantom_rail') player.hasPhantomRail = true;
-        if (w.evoId === 'glacier_lance') player.hasGlacierLance = true;
+      if (typeof dep('player') !== 'undefined' && dep('player')) {
+        if (w.evoId === 'gatling_laser') dep('player').hasGatlingLaser = true;
+        if (w.evoId === 'chaos_salvo') dep('player').hasChaosSalvo = true;
+        if (w.evoId === 'spectrum_beam') dep('player').hasSpectrumBeam = true;
+        if (w.evoId === 'supernova_core') dep('player').hasSupernovaCore = true;
+        if (w.evoId === 'nova_line') dep('player').hasNovaLine = true;
+        if (w.evoId === 'thunder_tempest') dep('player').hasThunderTempest = true;
+        if (w.evoId === 'phantom_rail') dep('player').hasPhantomRail = true;
+        if (w.evoId === 'glacier_lance') dep('player').hasGlacierLance = true;
       }
 
       this.renderHUD();
@@ -907,196 +907,196 @@
     // 42 PASİF EŞYA ETKİLERİNİN OYUNCUYA UYGULANMASI (Zero-GC)
     // ==============================================================
     applyPassiveModifiers() {
-      if (typeof player === 'undefined' || !player) return;
+      if (typeof dep('player') === 'undefined' || !dep('player')) return;
 
       // 1. Core Cooler -> Ateş Hızı
       const coolerLvl = this.getPassiveLevel('core_cooler');
-      player.hasFireRate = coolerLvl > 0;
-      player.fireRateModifier = Math.max(0.4, 1.0 - (coolerLvl * 0.08));
+      dep('player').hasFireRate = coolerLvl > 0;
+      dep('player').fireRateModifier = Math.max(0.4, 1.0 - (coolerLvl * 0.08));
 
       // 2. Kill Counter -> Kalıcı hasar bonusu
       const killLvl = this.getPassiveLevel('kill_counter');
-      player.killCounterBonus = killLvl > 0 ? Math.min(0.30, Math.floor(this.killCountForPassive / 20) * 0.01 * killLvl) : 0;
+      dep('player').killCounterBonus = killLvl > 0 ? Math.min(0.30, Math.floor(this.killCountForPassive / 20) * 0.01 * killLvl) : 0;
 
       // 3. Armor Piercing -> Delici Uç
       const apLvl = this.getPassiveLevel('armor_piercing');
       if (apLvl > 0) {
-        player.pierceCount = Math.max(player.pierceCount || 0, apLvl);
-        player.hasPiercing = true;
-        player.antiArmorMultiplier = 1.0 + (apLvl * 0.25);
+        dep('player').pierceCount = Math.max(dep('player').pierceCount || 0, apLvl);
+        dep('player').hasPiercing = true;
+        dep('player').antiArmorMultiplier = 1.0 + (apLvl * 0.25);
       }
 
       // 4. Overheat Barrel -> Sürekli ateş bonusu
       const heatLvl = this.getPassiveLevel('overheat_barrel');
-      player.hasOverheatBarrel = heatLvl > 0;
+      dep('player').hasOverheatBarrel = heatLvl > 0;
 
       // 5. Shrapnel Shell
       const shrapnelLvl = this.getPassiveLevel('shrapnel_shell');
-      player.hasShrapnel = shrapnelLvl > 0;
+      dep('player').hasShrapnel = shrapnelLvl > 0;
 
       // 6. Weakpoint Scanner
       const weakLvl = this.getPassiveLevel('weakpoint_scanner');
-      player.critMultiplier = weakLvl > 0 ? (1.5 + weakLvl * 0.14) : 1.5;
+      dep('player').critMultiplier = weakLvl > 0 ? (1.5 + weakLvl * 0.14) : 1.5;
 
       // 7. Shield Breaker
       const breakerLvl = this.getPassiveLevel('shield_breaker');
-      player.shieldBreakerMultiplier = breakerLvl > 0 ? (1.0 + breakerLvl * 0.20) : 1.0;
+      dep('player').shieldBreakerMultiplier = breakerLvl > 0 ? (1.0 + breakerLvl * 0.20) : 1.0;
 
       // 8. Optic Lens
       const lensLvl = this.getPassiveLevel('optic_lens');
       if (lensLvl > 0) {
-        player.bulletScaleModifier = 1.0 + (lensLvl * 0.10);
+        dep('player').bulletScaleModifier = 1.0 + (lensLvl * 0.10);
       }
 
       // 9. Burn Sigil
       const burnLvl = this.getPassiveLevel('burn_sigil');
-      player.burnDamageMultiplier = burnLvl > 0 ? (1.0 + burnLvl * 0.30) : 1.0;
+      dep('player').burnDamageMultiplier = burnLvl > 0 ? (1.0 + burnLvl * 0.30) : 1.0;
 
       // 10. Tempest Resonance
       const tempestLvl = this.getPassiveLevel('tempest_resonance');
-      player.tempestChainBonus = tempestLvl * 2;
-      player.tempestDamageMultiplier = tempestLvl > 0 ? (1.0 + tempestLvl * 0.20) : 1.0;
+      dep('player').tempestChainBonus = tempestLvl * 2;
+      dep('player').tempestDamageMultiplier = tempestLvl > 0 ? (1.0 + tempestLvl * 0.20) : 1.0;
 
       // 11. Cryo Heart
       const cryoLvl = this.getPassiveLevel('cryo_heart');
-      player.cryoDurationMultiplier = cryoLvl > 0 ? (1.0 + cryoLvl * 0.40) : 1.0;
-      player.cryoDamageMultiplier = cryoLvl > 0 ? (1.0 + cryoLvl * 0.30) : 1.0;
+      dep('player').cryoDurationMultiplier = cryoLvl > 0 ? (1.0 + cryoLvl * 0.40) : 1.0;
+      dep('player').cryoDamageMultiplier = cryoLvl > 0 ? (1.0 + cryoLvl * 0.30) : 1.0;
 
       // 12. Hack Carrier
       const hackLvl = this.getPassiveLevel('hack_carrier');
-      player.hasHackCarrier = hackLvl > 0;
+      dep('player').hasHackCarrier = hackLvl > 0;
 
       // 13. Drone Commander
       const cmdrLvl = this.getPassiveLevel('drone_commander');
-      player.droneMultiplier = cmdrLvl > 0 ? (1.0 + cmdrLvl * 0.25) : 1.0;
+      dep('player').droneMultiplier = cmdrLvl > 0 ? (1.0 + cmdrLvl * 0.25) : 1.0;
 
       // 14. Phantom Plate -> Kaçınma
       const plateLvl = this.getPassiveLevel('phantom_plate');
-      player.dodgeChance = Math.min(0.20, plateLvl * 0.04);
+      dep('player').dodgeChance = Math.min(0.20, plateLvl * 0.04);
 
       // 15. Reactive Shield -> Maks Kalkan
       const shieldLvl = this.getPassiveLevel('reactive_shield');
       if (shieldLvl > 0) {
-        player.maxShield = 50 + (shieldLvl * 15);
+        dep('player').maxShield = 50 + (shieldLvl * 15);
       }
 
       // 16. Reflect Plate -> Mermi Yansıtma
       const reflectLvl = this.getPassiveLevel('reflect_plate');
-      player.reflectChance = reflectLvl > 0 ? Math.min(0.40, reflectLvl * 0.08) : 0;
+      dep('player').reflectChance = reflectLvl > 0 ? Math.min(0.40, reflectLvl * 0.08) : 0;
 
       // 17. Reactive Armor
       const armorLvl = this.getPassiveLevel('reactive_armor');
-      player.hasReactiveArmor = armorLvl > 0;
+      dep('player').hasReactiveArmor = armorLvl > 0;
 
       // 18. Emergency Repair Drone
       const repairLvl = this.getPassiveLevel('emergency_repair_drone');
-      player.hasEmergencyRepair = repairLvl > 0;
+      dep('player').hasEmergencyRepair = repairLvl > 0;
 
       // 19. Titanium Core -> Maks Can
       const titanLvl = this.getPassiveLevel('titanium_core');
       if (titanLvl > 0) {
-        player.maxHealth = 100 + (titanLvl * 25);
-        player.contactResist = Math.min(0.45, titanLvl * 0.15);
+        dep('player').maxHealth = 100 + (titanLvl * 25);
+        dep('player').contactResist = Math.min(0.45, titanLvl * 0.15);
       }
 
       // 20. Cheap Escape
       const escapeLvl = this.getPassiveLevel('cheap_escape');
-      player.hasCheapEscape = escapeLvl > 0 && !this.cheapEscapeUsed;
+      dep('player').hasCheapEscape = escapeLvl > 0 && !this.cheapEscapeUsed;
 
       // 21. Overload Cap -> Dash CD & Alev İzi
       const capLvl = this.getPassiveLevel('overload_cap');
       if (capLvl > 0) {
-        player.hasFlameDash = true;
-        player.dashCooldownModifier = Math.max(0.5, 1.0 - (capLvl * 0.08));
+        dep('player').hasFlameDash = true;
+        dep('player').dashCooldownModifier = Math.max(0.5, 1.0 - (capLvl * 0.08));
       }
 
       // 22. Ghost Dash
       const ghostLvl = this.getPassiveLevel('ghost_dash');
-      player.hasGhostDash = ghostLvl > 0;
+      dep('player').hasGhostDash = ghostLvl > 0;
 
       // 23. Inertia Dampener
       const inertiaLvl = this.getPassiveLevel('inertia_dampener');
-      player.frictionModifier = inertiaLvl > 0 ? (1.0 + inertiaLvl * 0.50) : 1.0;
+      dep('player').frictionModifier = inertiaLvl > 0 ? (1.0 + inertiaLvl * 0.50) : 1.0;
 
       // 24. Gravity Shift
       const gravShiftLvl = this.getPassiveLevel('gravity_shift');
-      player.dashDistanceModifier = gravShiftLvl > 0 ? (1.0 + gravShiftLvl * 0.30) : 1.0;
+      dep('player').dashDistanceModifier = gravShiftLvl > 0 ? (1.0 + gravShiftLvl * 0.30) : 1.0;
 
       // 25. Quantum Magnet -> Çekim Alanı
       const magnetLvl = this.getPassiveLevel('quantum_magnet');
       if (magnetLvl > 0) {
-        player.magnetRadius = 120 * (1 + (magnetLvl * 0.20));
+        dep('player').magnetRadius = 120 * (1 + (magnetLvl * 0.20));
       }
 
       // 26. Scrap Converter
       const scrapLvl = this.getPassiveLevel('scrap_converter');
-      player.hasScrapConverter = scrapLvl > 0;
+      dep('player').hasScrapConverter = scrapLvl > 0;
 
       // 27. Explorer Eye
       const expLvl = this.getPassiveLevel('explorer_eye');
-      player.dropRateBonus = expLvl > 0 ? (expLvl * 0.25) : 0;
+      dep('player').dropRateBonus = expLvl > 0 ? (expLvl * 0.25) : 0;
 
       // 28. Miner Drone
       const minerLvl = this.getPassiveLevel('miner_drone');
-      player.hasMinerDrone = minerLvl > 0;
+      dep('player').hasMinerDrone = minerLvl > 0;
 
       // 29. XP Interest
       const interestLvl = this.getPassiveLevel('xp_interest');
-      player.hasXpInterest = interestLvl > 0;
+      dep('player').hasXpInterest = interestLvl > 0;
 
       // 30. Cursed Chip
       const cursedLvl = this.getPassiveLevel('cursed_chip');
-      player.cursedChipBonus = cursedLvl > 0 ? (cursedLvl * 0.08) : 0;
+      dep('player').cursedChipBonus = cursedLvl > 0 ? (cursedLvl * 0.08) : 0;
 
       // 31. Blood Bond
       const bloodLvl = this.getPassiveLevel('blood_bond');
-      player.hasBloodBond = bloodLvl > 0;
+      dep('player').hasBloodBond = bloodLvl > 0;
 
       // 32. Cyber Gambler
       const gambleLvl = this.getPassiveLevel('cyber_gambler');
-      player.hasCyberGambler = gambleLvl > 0;
+      dep('player').hasCyberGambler = gambleLvl > 0;
 
       // 33. Double Bet
       const betLvl = this.getPassiveLevel('double_bet');
-      player.hasDoubleBet = betLvl > 0;
+      dep('player').hasDoubleBet = betLvl > 0;
 
       // 34. Crit Matrix -> Kritik Şansı
       const critLvl = this.getPassiveLevel('crit_matrix');
       if (critLvl > 0) {
-        player.critChance = 0.05 + (critLvl * 0.05);
+        dep('player').critChance = 0.05 + (critLvl * 0.05);
       }
 
       // 35. Focus Lens -> Şans Artışı
       const focusLvl = this.getPassiveLevel('focus_lens');
-      player.luckBonus = focusLvl > 0 ? (focusLvl * 15) : 0;
+      dep('player').luckBonus = focusLvl > 0 ? (focusLvl * 15) : 0;
 
       // 36. Ammo Fabricator -> Mermi Hızı
       const ammoLvl = this.getPassiveLevel('ammo_fabricator');
-      player.bulletSpeedMultiplier = ammoLvl > 0 ? (1.0 + ammoLvl * 0.15) : 1.0;
+      dep('player').bulletSpeedMultiplier = ammoLvl > 0 ? (1.0 + ammoLvl * 0.15) : 1.0;
 
       // 37. Nanite Coating -> Can Yenilenmesi
       const naniteLvl = this.getPassiveLevel('nanite_coating');
-      player.healthRegenRate = naniteLvl * 0.5;
+      dep('player').healthRegenRate = naniteLvl * 0.5;
 
       // 38. Shield Battery
       const batteryLvl = this.getPassiveLevel('shield_battery');
-      player.shieldRechargeDelay = batteryLvl > 0 ? Math.max(2.0, 4.5 - (batteryLvl * 0.5)) : 4.5;
+      dep('player').shieldRechargeDelay = batteryLvl > 0 ? Math.max(2.0, 4.5 - (batteryLvl * 0.5)) : 4.5;
 
       // 39. Static Discharge
       const staticLvl = this.getPassiveLevel('static_discharge');
-      player.hasStaticDischarge = staticLvl > 0;
+      dep('player').hasStaticDischarge = staticLvl > 0;
 
       // 40. Cyber Instinct
       const instinctLvl = this.getPassiveLevel('cyber_instinct');
-      player.hasCyberInstinct = instinctLvl > 0;
+      dep('player').hasCyberInstinct = instinctLvl > 0;
 
       // 41. Overclock Module
       const clockLvl = this.getPassiveLevel('overclock_module');
-      player.ultimateCooldownMultiplier = clockLvl > 0 ? Math.max(0.5, 1.0 - (clockLvl * 0.15)) : 1.0;
+      dep('player').ultimateCooldownMultiplier = clockLvl > 0 ? Math.max(0.5, 1.0 - (clockLvl * 0.15)) : 1.0;
 
       // 42. Quantum Core -> Tüm Silahlara Hasar
       const qCoreLvl = this.getPassiveLevel('quantum_core');
-      player.globalDamageMultiplier = qCoreLvl > 0 ? (1.0 + qCoreLvl * 0.06) : 1.0;
+      dep('player').globalDamageMultiplier = qCoreLvl > 0 ? (1.0 + qCoreLvl * 0.06) : 1.0;
     }
 
     syncPlayerWeaponManager() {
@@ -1136,7 +1136,7 @@
     // 8 MODÜL SİLAHININ PER-FRAME GÜNCELLEMESİ (Zero-GC)
     // ==============================================================
     updateSecondaryWeapons(dt, player, enemies) {
-      if (!player || player.dead || gameState !== 'PLAYING') return;
+      if (!player || player.dead || dep('gameState') !== 'PLAYING') return;
 
       const enemiesArr = Array.isArray(enemies) ? enemies : [];
       const enemyCount = enemiesArr.length;
@@ -1159,8 +1159,8 @@
             const e = enemiesArr[j];
             if (e && !e.dead && Math.hypot(e.x - bx, e.y - by) < (e.radius || 15) + 16) {
               e.hit(bladeDmg * dt * 4, false);
-              if (Math.random() < 0.25 && typeof particles !== 'undefined') {
-                particles.emit(bx, by, isEvo ? '#ffe600' : '#00ffcc', 3, 3, 2, 0.4);
+              if (Math.random() < 0.25 && typeof dep('particles') !== 'undefined') {
+                dep('particles').emit(bx, by, isEvo ? '#ffe600' : '#00ffcc', 3, 3, 2, 0.4);
               }
             }
           }
@@ -1184,7 +1184,7 @@
               dmg: (isEvo ? 140 : 75) + mineLvl * 25,
               isVortex: isEvo
             });
-            if (audio && typeof audio.playMineDrop === 'function') audio.playMineDrop();
+            if (dep('audio') && typeof dep('audio').playMineDrop === 'function') dep('audio').playMineDrop();
           }
         }
       }
@@ -1222,8 +1222,8 @@
                 }
               }
             }
-            if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.9, m.x, m.y);
-            if (typeof particles !== 'undefined') particles.emit(m.x, m.y, m.isVortex ? '#a855f7' : '#ff3366', 28, 6, 4, 0.8);
+            if (typeof dep('audio') !== 'undefined' && dep('audio').playExplosion) dep('audio').playExplosion(0.9, m.x, m.y);
+            if (typeof dep('particles') !== 'undefined') dep('particles').emit(m.x, m.y, m.isVortex ? '#a855f7' : '#ff3366', 28, 6, 4, 0.8);
             if (typeof addShockwave === 'function') addShockwave(m.x, m.y, m.isVortex ? 0xa855f7 : 0xff3366, blastRadius, 0.25, 3.0);
             if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.activeMines, i);
             else this.activeMines.splice(i, 1);
@@ -1266,15 +1266,15 @@
             const e = enemiesArr[j];
             if (e && !e.dead && Math.hypot(e.x - player.x, e.y - player.y) < teslaRange) {
               e.hit(teslaDmg, false);
-              if (typeof particles !== 'undefined') {
-                particles.emit((player.x + e.x) / 2, (player.y + e.y) / 2, isEvo ? '#00f3ff' : '#00d0ff', 12, 4, 3, 0.4);
+              if (typeof dep('particles') !== 'undefined') {
+                dep('particles').emit((player.x + e.x) / 2, (player.y + e.y) / 2, isEvo ? '#00f3ff' : '#00d0ff', 12, 4, 3, 0.4);
               }
               hitCount++;
               if (hitCount >= targetCount) break;
             }
           }
-          if (hitCount > 0 && typeof audio !== 'undefined' && audio.playLaser) {
-            audio.playLaser();
+          if (hitCount > 0 && typeof dep('audio') !== 'undefined' && dep('audio').playLaser) {
+            dep('audio').playLaser();
           }
         }
       }
@@ -1397,7 +1397,7 @@
 
           if (g.life <= 0) {
             if (typeof addShockwave === 'function') addShockwave(g.x, g.y, 0xc084fc, g.pullRadius * 1.2, 0.3, 3.5);
-            if (typeof particles !== 'undefined') particles.emit(g.x, g.y, '#c084fc', 35, 7, 5, 1.0);
+            if (typeof dep('particles') !== 'undefined') dep('particles').emit(g.x, g.y, '#c084fc', 35, 7, 5, 1.0);
             if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.activeGravities, i);
             else this.activeGravities.splice(i, 1);
           }
@@ -1435,13 +1435,13 @@
               }
             }
 
-            if (typeof particles !== 'undefined') {
-              particles.emit(tx, ty, isEvo ? '#ffe600' : '#facc15', 30, 8, 5, 0.9);
+            if (typeof dep('particles') !== 'undefined') {
+              dep('particles').emit(tx, ty, isEvo ? '#ffe600' : '#facc15', 30, 8, 5, 0.9);
             }
             if (typeof addShockwave === 'function') {
               addShockwave(tx, ty, isEvo ? 0xffe600 : 0xfacc15, beamRadius * 1.5, 0.25, 3.0);
             }
-            if (typeof audio !== 'undefined' && audio.playLaser) audio.playLaser();
+            if (typeof dep('audio') !== 'undefined' && dep('audio').playLaser) dep('audio').playLaser();
           }
         }
       }
@@ -1604,17 +1604,17 @@
       if (this.life <= 0) this.dead = true;
 
       // Manyetik çekim
-      if (typeof player !== 'undefined' && player && !player.dead) {
-        const dx = player.x - this.x;
-        const dy = player.y - this.y;
+      if (typeof dep('player') !== 'undefined' && dep('player') && !dep('player').dead) {
+        const dx = dep('player').x - this.x;
+        const dy = dep('player').y - this.y;
         const dist = Math.hypot(dx, dy);
 
-        if (dist < (player.radius || 18) + this.radius) {
+        if (dist < (dep('player').radius || 18) + this.radius) {
           this.collect();
           return;
         }
 
-        const pullRadius = Math.max(160, (player.magnetRadius || 120) * 1.2);
+        const pullRadius = Math.max(160, (dep('player').magnetRadius || 120) * 1.2);
         if (dist < pullRadius) {
           const speed = (1 - dist / pullRadius) * 280;
           this.x += (dx / dist) * speed * dt;
@@ -1626,8 +1626,8 @@
     collect() {
       if (this.dead) return;
       this.dead = true;
-      if (typeof audio !== 'undefined' && audio.playPickup) audio.playPickup();
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, this.color, 35, 6, 4, 1.2);
+      if (typeof dep('audio') !== 'undefined' && dep('audio').playPickup) dep('audio').playPickup();
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, this.color, 35, 6, 4, 1.2);
       if (typeof triggerRumble === 'function') triggerRumble('heavy');
       ChestSystem.openChest(this.tier);
     }
@@ -1697,10 +1697,9 @@
       const overlay = document.getElementById('chestRewardOverlay');
       if (!overlay) return;
 
-      const prevGameState = (typeof gameState !== 'undefined') ? gameState : 'PLAYING';
+      const prevGameState = (typeof dep('gameState') !== 'undefined') ? dep('gameState') : 'PLAYING';
       window.__prevGameStateBeforeChest = prevGameState;
       depSet('gameState', 'CHEST');
-      if (typeof gameState !== 'undefined') gameState = 'CHEST';
 
       let count = 1;
       if (tier === 'boss') count = 5;
@@ -1904,11 +1903,11 @@
       const targetY = winIndex * itemHeight;
 
       let tickInterval = null;
-      if (typeof audio !== 'undefined' && audio.playTick) {
-        audio.playTick();
+      if (typeof dep('audio') !== 'undefined' && dep('audio').playTick) {
+        dep('audio').playTick();
         tickInterval = setInterval(() => {
           if (this.spinning) {
-            audio.playTick(0.2);
+            dep('audio').playTick(0.2);
           } else {
             clearInterval(tickInterval);
           }
@@ -1932,9 +1931,9 @@
             if (this.rewards[i].type === 'evolution') {
               reel.classList.add('evolution-winner');
               if (typeof triggerHitStop === 'function') triggerHitStop(0.08);
-              if (typeof audio !== 'undefined' && audio.playCardFanfare) audio.playCardFanfare();
+              if (typeof dep('audio') !== 'undefined' && dep('audio').playCardFanfare) dep('audio').playCardFanfare();
             } else {
-              if (typeof audio !== 'undefined' && audio.playPickup) audio.playPickup();
+              if (typeof dep('audio') !== 'undefined' && dep('audio').playPickup) dep('audio').playPickup();
             }
             if (typeof triggerRumble === 'function') triggerRumble('medium');
           }
@@ -2027,10 +2026,9 @@
 
       const prev = window.__prevGameStateBeforeChest || 'PLAYING';
       depSet('gameState', prev);
-      if (typeof gameState !== 'undefined') gameState = prev;
 
       if (inv) inv.renderHUD();
-      if (typeof audio !== 'undefined' && audio.playConfirm) audio.playConfirm();
+      if (typeof dep('audio') !== 'undefined' && dep('audio').playConfirm) dep('audio').playConfirm();
     },
 
     ensureChestOverlayDOM() {
@@ -2063,7 +2061,7 @@
       document.body.appendChild(overlay);
 
       window.addEventListener('keydown', (e) => {
-        if (gameState === 'CHEST' && (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE')) {
+        if (dep('gameState') === 'CHEST' && (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE')) {
           if (this.spinning) {
             this.speedUpSpin();
           } else {

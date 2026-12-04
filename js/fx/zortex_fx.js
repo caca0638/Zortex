@@ -1770,11 +1770,11 @@
           }
 
           // 6. Işın boyunca uçuşan plazma parçacıkları
-          if (Math.random() < 0.18 && typeof particles !== 'undefined') {
+          if (Math.random() < 0.18 && typeof dep('particles') !== 'undefined') {
             const frac = Math.random() * 0.8 + 0.1;
             const px = b.startX + dx * frac + (Math.random() - 0.5) * 6;
             const py = b.startY + dy * frac + (Math.random() - 0.5) * 6;
-            particles.emit(px, py, this.currentColorHex, 1, 1.8, 1.8, 0.18);
+            dep('particles').emit(px, py, this.currentColorHex, 1, 1.8, 1.8, 0.18);
           }
         } else {
           item.active = false;
@@ -1881,14 +1881,14 @@
       }
 
       // 4. Enerji toplanıp patlayan efekt (Convergence & Radial Burst)
-      if (typeof particles !== 'undefined') {
+      if (typeof dep('particles') !== 'undefined') {
         for (let i = 0; i < 20; i++) {
           const ang = (i / 20) * Math.PI * 2;
           const dist = 75;
-          particles.emit(px + Math.cos(ang) * dist, py + Math.sin(ang) * dist, data.particleColor, 1, -3.5, 3, 0.35);
+          dep('particles').emit(px + Math.cos(ang) * dist, py + Math.sin(ang) * dist, data.particleColor, 1, -3.5, 3, 0.35);
         }
-        particles.emit(px, py, data.particleColor, 45, 8.5, 4.5, 1.2);
-        particles.emit(px, py, '#ffffff', 25, 6.0, 3.5, 0.8);
+        dep('particles').emit(px, py, data.particleColor, 45, 8.5, 4.5, 1.2);
+        dep('particles').emit(px, py, '#ffffff', 25, 6.0, 3.5, 0.8);
       }
 
       // Büyük ışık patlaması (LightFXManager)

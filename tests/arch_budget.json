@@ -50,7 +50,7 @@
       "window": 1
     },
     "js/fx/zortex_fx.js": {
-      "global_refs": 6,
+      "global_refs": 0,
       "window": 156
     },
     "js/gameplay/biome_bosses.js": {
@@ -58,32 +58,32 @@
       "window": 47
     },
     "js/gameplay/enemy_registry.js": {
-      "global_refs": 24,
+      "global_refs": 0,
       "window": 70
     },
     "js/gameplay/events_enemies_system.js": {
-      "global_refs": 75,
+      "global_refs": 0,
       "window": 30
     },
     "js/gameplay/fusion_sector_system.js": {
-      "global_refs": 18,
+      "global_refs": 0,
       "window": 17
     },
     "js/gameplay/gamemode_audio_system.js": {
-      "global_refs": 4,
+      "global_refs": 0,
       "window": 16
     },
     "js/gameplay/inventory_chest_system.js": {
-      "global_refs": 117,
+      "global_refs": 0,
       "window": 15
     },
     "js/gameplay/skill_mutations_nemesis.js": {
-      "global_refs": 2,
+      "global_refs": 0,
       "window": 25
     },
     "js/gameplay/threat_system.js": {
-      "global_refs": 2,
-      "window": 8
+      "global_refs": 0,
+      "window": 11
     },
     "js/gameplay/zortex_meta_progression.js": {
       "global_refs": 0,

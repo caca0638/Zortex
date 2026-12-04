@@ -118,7 +118,7 @@ function main() {
   for (const [rel, m] of sorted) {
     totalGlobal += m.global_refs;
     const limit = budgets[rel] ?? {};
-    const maxGlobal = limit.global_refs ?? 40;
+    const maxGlobal = limit.global_refs ?? 0;
     const maxWindow = limit.window ?? Number.MAX_SAFE_INTEGER;
     let flag = "";
     if (m.global_refs > maxGlobal) {

@@ -8,6 +8,14 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['particles', 'player'].forEach((n) => ctx.expect(n, 'js/gameplay/threat_system.js'));
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+
   class ThreatSystem {
     constructor() {
       this.app = null;
@@ -237,7 +245,7 @@
 
             // Görsel Sıyırma Kıvılcımı (Graze Spark)
             const particlesFx = (window.ZortexContext && window.ZortexContext.get('particles')) ||
-              (typeof particles !== 'undefined' ? particles : null);
+              (typeof dep('particles') !== 'undefined' ? dep('particles') : null);
             if (particlesFx && typeof particlesFx.emit === 'function') {
               particlesFx.emit(eb.x, eb.y, '#ffe600', 3, 2.2, 2.0, 0.16);
             }

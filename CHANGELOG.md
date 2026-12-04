@@ -1,5 +1,17 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.8 — Sıfır Global Referans
+
+### Mimari
+- Tüm `js/` modüllerinde global oyun değişkeni referansı **0**. (AST ölçümü, 22 modül)
+- Son kalan modüller `ZortexContext` erişimine geçti: `enemy_registry`, `fusion_sector`,
+  `zortex_fx`, `gamemode_audio`, `skill_mutations`, `threat_system`.
+- `inventory_chest_system` (117 → 0) ve `events_enemies_system` (75 → 0).
+- `tools/rewrite_globals.mjs`: kapsam analiziyle güvenli, toplu `dep()` dönüşümü
+  (atama hedefleri ve object shorthand otomatik atlanır).
+- `arch_budget.json`: global referans tavanı **0**; `window.` sayıları mevcut değerde
+  sabitlendi. Yeni ihlal `npm test`'i kırar.
+
 ## 1.1.7 — Ölçüm Doğruluğu ve Kalan Modüller
 
 ### Ölçüm

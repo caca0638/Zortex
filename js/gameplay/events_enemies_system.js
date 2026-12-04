@@ -28,7 +28,7 @@
       this.y = y;
       this.radius = 16;
       this.type = 'healer';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(65 * waveScaleHp);
@@ -78,8 +78,8 @@
             if (ed < 320) {
               const healAmt = Math.round(e.maxHp * 0.08);
               e.hp = Math.min(e.maxHp, e.hp + healAmt);
-              if (typeof particles !== 'undefined') {
-                particles.emit(e.x, e.y, '#10b981', 8, 3, 2, 0.4);
+              if (typeof dep('particles') !== 'undefined') {
+                dep('particles').emit(e.x, e.y, '#10b981', 8, 3, 2, 0.4);
               }
               break;
             }
@@ -110,8 +110,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#10b981', 1);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.7, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#10b981', 25, 5, 3, 0.8);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(0.7, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#10b981', 25, 5, 3, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
 
@@ -162,7 +162,7 @@
       this.y = y;
       this.radius = 18;
       this.type = 'mine_dropper';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(90 * waveScaleHp);
@@ -196,8 +196,8 @@
         this.dropTimer = 0;
         if (typeof window.EnemyMine === 'function' && dep('enemyMines')) {
           dep('enemyMines').push(new window.EnemyMine(this.x, this.y));
-        } else if (typeof particles !== 'undefined') {
-          particles.emit(this.x, this.y, '#f97316', 10, 4, 2, 0.5);
+        } else if (typeof dep('particles') !== 'undefined') {
+          dep('particles').emit(this.x, this.y, '#f97316', 10, 4, 2, 0.5);
         }
       }
     }
@@ -224,8 +224,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#f59e0b', 1);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#f97316', 30, 6, 4, 0.9);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(0.8, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#f97316', 30, 6, 4, 0.9);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
 
@@ -272,7 +272,7 @@
       this.isMini = isMini;
       this.radius = isMini ? 11 : 20;
       this.type = 'splitter';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = isMini ? Math.round(30 * waveScaleHp) : Math.round(80 * waveScaleHp);
@@ -321,8 +321,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(this.isMini ? 0.5 : 0.8, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#a855f7', 20, 5, 3, 0.8);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(this.isMini ? 0.5 : 0.8, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#a855f7', 20, 5, 3, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
 
       // Ana küre öldüğünde 2 mini küre doğurur
@@ -427,8 +427,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (dep('audio') && dep('audio').playPickup) audio.playPickup();
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#ffe600', 40, 7, 5, 1.2);
+      if (dep('audio') && dep('audio').playPickup) dep('audio').playPickup();
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#ffe600', 40, 7, 5, 1.2);
       if (typeof textManager !== 'undefined') textManager.add('⭐ ALTIN DRON İMHA EDİLDİ! +250 HURDA ⭐', this.x, this.y - 30, '#ffe600', 20, 2.0);
 
       // Yalnızca ekstra hurda ver (sandık pop-up'ı çıkarmaz)
@@ -487,7 +487,7 @@
       this.y = y;
       this.radius = 17;
       this.type = 'sniper';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(70 * waveScaleHp);
@@ -534,8 +534,8 @@
           if (typeof dep('spawnEnemyBullet') === 'function') {
             dep('spawnEnemyBullet')(this.x, this.y, this.angle, 12, this.damage);
           }
-          if (dep('audio') && dep('audio').playLaser) audio.playLaser();
-          if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#ec4899', 12, 5, 3, 0.4);
+          if (dep('audio') && dep('audio').playLaser) dep('audio').playLaser();
+          if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#ec4899', 12, 5, 3, 0.4);
         }
       }
     }
@@ -561,8 +561,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#ec4899', 25, 5, 3, 0.8);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(0.8, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#ec4899', 25, 5, 3, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
 
@@ -622,7 +622,7 @@
       this.y = y;
       this.radius = 22;
       this.type = 'shield_gen';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(140 * waveScaleHp);
@@ -681,8 +681,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#a855f7', 2);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.0, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#06b6d4', 35, 6, 4, 1.0);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(1.0, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#06b6d4', 35, 6, 4, 1.0);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
       if (typeof addShockwave === 'function') addShockwave(this.x, this.y, 0x06b6d4, 180, 0.4, 4.0);
     }
@@ -733,7 +733,7 @@
       this.baseRadius = 18;
       this.radius = 18;
       this.type = 'core_eater';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(95 * waveScaleHp);
@@ -784,8 +784,8 @@
         this.eatenCount++;
         this.eatenXpTotal += (targetGem.value || 10);
         this.radius = Math.min(32, this.baseRadius + this.eatenCount * 1.5);
-        if (typeof particles !== 'undefined') {
-          particles.emit(this.x, this.y, '#e879f9', 8, 3, 2, 0.4);
+        if (typeof dep('particles') !== 'undefined') {
+          dep('particles').emit(this.x, this.y, '#e879f9', 8, 3, 2, 0.4);
         }
       }
     }
@@ -812,8 +812,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#c026d3', 2);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.9, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#c026d3', 35, 6, 4, 1.0);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(0.9, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#c026d3', 35, 6, 4, 1.0);
 
       const returnGems = Math.max(1, this.eatenCount + 2);
       const totalBonusXp = this.xpValue + Math.round(this.eatenXpTotal * 1.25);
@@ -896,7 +896,7 @@
       if (this.flash > 0) this.flash -= dt;
       if (!this.queen || this.queen.dead) {
         this.dead = true;
-        if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#facc15', 6, 2, 2, 0.3);
+        if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#facc15', 6, 2, 2, 0.3);
         return;
       }
       this.angleOffset += dt * 3.2;
@@ -950,7 +950,7 @@
       this.y = y;
       this.radius = 28;
       this.type = 'swarm_queen';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(180 * waveScaleHp);
@@ -1016,8 +1016,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#3b82f6', 2);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.2, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#eab308', 45, 8, 5, 1.2);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(1.2, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#eab308', 45, 8, 5, 1.2);
       if (typeof addShockwave === 'function') addShockwave(this.x, this.y, 0xeab308, 140, 0.35, 3.5);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
 
@@ -1069,7 +1069,7 @@
       this.y = y;
       this.radius = 26;
       this.type = 'big_phantom';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(150 * waveScaleHp);
@@ -1134,8 +1134,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#818cf8', 2);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.0, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#818cf8', 35, 7, 4, 1.0);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(1.0, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#818cf8', 35, 7, 4, 1.0);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
 
@@ -1170,7 +1170,7 @@
       this.y = y;
       this.radius = 20;
       this.type = 'echo';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(110 * waveScaleHp);
@@ -1222,7 +1222,7 @@
             dep('spawnEnemyBullet')(this.x, this.y, this.angle, 11, this.damage);
           }
         }
-        if (dep('audio') && dep('audio').playLaser) audio.playLaser();
+        if (dep('audio') && dep('audio').playLaser) dep('audio').playLaser();
       }
     }
 
@@ -1248,8 +1248,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#e0e7ff', 2);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#e0e7ff', 30, 6, 4, 0.9);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(0.8, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#e0e7ff', 30, 6, 4, 0.9);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
 
@@ -1292,7 +1292,7 @@
       this.y = y;
       this.radius = 17;
       this.type = 'blink_stalker';
-      const curWave = (typeof wave !== 'undefined' ? wave : 1);
+      const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
       const waveScaleHp = Math.pow(1.18, Math.max(0, curWave - 1));
       const waveScaleDmg = Math.pow(1.06, Math.max(0, curWave - 1));
       this.maxHp = Math.round(85 * waveScaleHp);
@@ -1335,10 +1335,10 @@
           this.x = p.x + Math.cos(behindAngle) * 190;
           this.y = p.y + Math.sin(behindAngle) * 190;
           this.angle = Math.atan2(p.y - this.y, p.x - this.x);
-          if (typeof particles !== 'undefined') {
-            particles.emit(this.x, this.y, '#f43f5e', 18, 5, 3, 0.5);
+          if (typeof dep('particles') !== 'undefined') {
+            dep('particles').emit(this.x, this.y, '#f43f5e', 18, 5, 3, 0.5);
           }
-          if (dep('audio') && dep('audio').playTick) audio.playTick(0.6);
+          if (dep('audio') && dep('audio').playTick) dep('audio').playTick(0.6);
         }
       } else if (this.state === 'telegraph') {
         this.angle = Math.atan2(p.y - this.y, p.x - this.x);
@@ -1347,7 +1347,7 @@
           this.stateTimer = 0;
           this.dashDx = Math.cos(this.angle) * 10.0;
           this.dashDy = Math.sin(this.angle) * 10.0;
-          if (dep('audio') && dep('audio').playLaser) audio.playLaser();
+          if (dep('audio') && dep('audio').playLaser) dep('audio').playLaser();
         }
       } else if (this.state === 'dash') {
         this.x += this.dashDx * dt * 60;
@@ -1386,8 +1386,8 @@
       if (this.dead) return;
       this.dead = true;
       if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#f43f5e', 2);
-      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
-      if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#f43f5e', 25, 6, 4, 0.8);
+      if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(0.8, this.x, this.y);
+      if (typeof dep('particles') !== 'undefined') dep('particles').emit(this.x, this.y, '#f43f5e', 25, 6, 4, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
 
@@ -1452,7 +1452,7 @@
     }
 
     update(dt) {
-      if (typeof gameState === 'undefined' || gameState !== 'PLAYING') return;
+      if (typeof dep('gameState') === 'undefined' || dep('gameState') !== 'PLAYING') return;
 
       this.eventTimer += dt;
 
@@ -1480,8 +1480,8 @@
           m.timer -= dt;
           if (m.timer <= 0) {
             // Meteor Çarptı!
-            if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.3, m.x, m.y);
-            if (typeof particles !== 'undefined') particles.emit(m.x, m.y, '#ff4400', 40, 8, 5, 1.4);
+            if (dep('audio') && dep('audio').playExplosion) dep('audio').playExplosion(1.3, m.x, m.y);
+            if (typeof dep('particles') !== 'undefined') dep('particles').emit(m.x, m.y, '#ff4400', 40, 8, 5, 1.4);
             if (typeof addShockwave === 'function') addShockwave(m.x, m.y, 0xff4400, 140, 0.35, 4.0);
 
             // Düşman ve oyuncuya alan hasarı
@@ -1511,7 +1511,7 @@
     }
 
     startEvent(type) {
-      if (dep('audio') && dep('audio').playWaveAlert) audio.playWaveAlert();
+      if (dep('audio') && dep('audio').playWaveAlert) dep('audio').playWaveAlert();
       const p = dep('player');
       const W = window.W || 1280;
       const H = window.H || 720;

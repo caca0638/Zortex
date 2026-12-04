@@ -577,9 +577,9 @@
         dep('addShockwave')(W / 2 - 200, H / 2, 0x00f3ff, 280, 0.60, 4.0);
         dep('addShockwave')(W / 2 + 200, H / 2, 0xff00ea, 280, 0.60, 4.0);
       }
-      if (typeof particles !== 'undefined' && particles.emit) {
-        particles.emit(W / 2, H / 2, '#ffe600', 80, 8.0, 5.0, 1.5);
-        particles.emit(W / 2, H / 2, '#00f3ff', 80, 8.0, 5.0, 1.5);
+      if (typeof dep('particles') !== 'undefined' && dep('particles').emit) {
+        dep('particles').emit(W / 2, H / 2, '#ffe600', 80, 8.0, 5.0, 1.5);
+        dep('particles').emit(W / 2, H / 2, '#00f3ff', 80, 8.0, 5.0, 1.5);
       }
 
       // Arayüzü Göster

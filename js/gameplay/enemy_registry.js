@@ -204,7 +204,7 @@
       class SniperEnemy extends BaseEnemy {
         constructor(x, y) {
           super(x, y, 'sniper');
-          const curWave = (typeof wave !== 'undefined' ? wave : 1);
+          const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
           this.radius = 14;
           this.maxHp = 45 + curWave * 10;
           this.hp = this.maxHp;
@@ -270,8 +270,8 @@
               dep('audio').playLaser(1.4, this.x, this.y);
             }
 
-            if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
-              particles.emit(this.x + Math.cos(this.angle) * 14, this.y + Math.sin(this.angle) * 14, '#ff0055', 5, 3.2, 2.0, 0.22);
+            if (typeof dep('particles') !== 'undefined' && dep('particles') && typeof dep('particles').emit === 'function') {
+              dep('particles').emit(this.x + Math.cos(this.angle) * 14, this.y + Math.sin(this.angle) * 14, '#ff0055', 5, 3.2, 2.0, 0.22);
             }
           }
         }
@@ -283,7 +283,7 @@
       class ShieldLinkerEnemy extends BaseEnemy {
         constructor(x, y) {
           super(x, y, 'shield_linker');
-          const curWave = (typeof wave !== 'undefined' ? wave : 1);
+          const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
           this.radius = 18;
           this.maxHp = 130 + curWave * 22;
           this.hp = this.maxHp;
@@ -384,8 +384,8 @@
             if (ally && !ally.dead) {
               ally.isShieldLinked = false;
               ally.linkedBy = null;
-              if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
-                particles.emit(ally.x, ally.y, '#00f3ff', 8, 3.5, 2.5, 0.3);
+              if (typeof dep('particles') !== 'undefined' && dep('particles') && typeof dep('particles').emit === 'function') {
+                dep('particles').emit(ally.x, ally.y, '#00f3ff', 8, 3.5, 2.5, 0.3);
               }
             }
           }
@@ -404,7 +404,7 @@
       class CarrierEnemy extends BaseEnemy {
         constructor(x, y) {
           super(x, y, 'carrier');
-          const curWave = (typeof wave !== 'undefined' ? wave : 1);
+          const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
           this.radius = 26;
           this.maxHp = 220 + curWave * 35;
           this.hp = this.maxHp;
@@ -450,8 +450,8 @@
             const sy = this.y + Math.sin(angle) * 30;
             const drone = new window.SwarmDroneEnemy(sx, sy);
             dep('enemies').push(drone);
-            if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
-              particles.emit(sx, sy, '#f59e0b', 4, 2.5, 2.0, 0.2);
+            if (typeof dep('particles') !== 'undefined' && dep('particles') && typeof dep('particles').emit === 'function') {
+              dep('particles').emit(sx, sy, '#f59e0b', 4, 2.5, 2.0, 0.2);
             }
           }
         }
@@ -472,7 +472,7 @@
       class VoidSiphonEnemy extends BaseEnemy {
         constructor(x, y) {
           super(x, y, 'siphon');
-          const curWave = (typeof wave !== 'undefined' ? wave : 1);
+          const curWave = (typeof dep('wave') !== 'undefined' ? dep('wave') : 1);
           this.radius = 16;
           this.maxHp = 90 + curWave * 16;
           this.hp = this.maxHp;
@@ -527,8 +527,8 @@
                   if (this.sprite) {
                     this.sprite.scale.set(Math.min(1.4, 1.0 + this.absorbedCount * 0.03));
                   }
-                  if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
-                    particles.emit(this.x, this.y, '#ec4899', 3, 2.0, 1.5, 0.15);
+                  if (typeof dep('particles') !== 'undefined' && dep('particles') && typeof dep('particles').emit === 'function') {
+                    dep('particles').emit(this.x, this.y, '#ec4899', 3, 2.0, 1.5, 0.15);
                   }
                 }
               }

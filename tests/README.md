@@ -34,7 +34,8 @@ npm run test:smoke -- --dir ../dist/ZORTEX_Cyber_Survivor
 ## 4. Mimari bütçe (`tools/arch_report.py`)
 Modül başına `window.` ve global oyun değişkeni referanslarını **AST** ile ölçer;
 fonksiyon parametreleri, yerel değişkenler, yorumlar ve metin sabitleri sayılmaz.
-`tests/arch_budget.json` sınırını aşan modülde hata verir.
+`tests/arch_budget.json` sınırını aşan modülde hata verir. Global referans bütçesi **0**'dır:
+modüller global oyun değişkenlerini `ZortexContext` üzerinden okumalıdır.
 
 ```
 npm run check:arch

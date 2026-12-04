@@ -636,10 +636,10 @@
             this.y += Math.sin(this.angle) * chaseSpeed * dtNorm;
 
             // Plazma itici partikülleri
-            if (Math.random() < 0.35 && typeof particles !== 'undefined') {
+            if (Math.random() < 0.35 && typeof dep('particles') !== 'undefined') {
               const rx = this.x - Math.cos(this.angle) * 24;
               const ry = this.y - Math.sin(this.angle) * 24;
-              particles.emit(rx, ry, '#dc2626', 2, 2.5, 2.0, 0.2);
+              dep('particles').emit(rx, ry, '#dc2626', 2, 2.5, 2.0, 0.2);
             }
           }
 

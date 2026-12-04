@@ -52,6 +52,8 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 ## Bilinen teknik borç
 - `index.html` içinde ~15.8k satır inline JS ve 40 sınıf; kademeli olarak modüllere taşınmalı.
 - Ölçüm `tools/arch_report.mjs` ile AST tabanlıdır (parametre/yerel değişken sayılmaz).
-- Modüller arası iletişim hâlâ ağırlıklı olarak global değişkenler üzerinden; `ZortexContext`
-  katmanı yeni kod için standart, mevcut modüller kademeli taşınacak.
-- Oyun döngüsü yalnızca smoke test ile doğrulanıyor; modül bazlı entegrasyon testi yok.
+- Tüm `js/` modülleri artık global oyun değişkenlerini (`player`, `enemies`, `particles`, `audio`, ...)
+  doğrudan okumuyor; erişim `ZortexContext` (`dep`) üzerinden. Bütçe 0'dır, yeni ihlal build'i kırar.
+- `window.` kullanımı modül başına sabitlenmiştir; artış `check:arch` hatası verir.
+- Oyun döngüsü smoke test ile, boss ve olay/füzyon sistemleri ayrı probe'larla doğrulanıyor;
+  inline `index.html` sınıfları için modül bazlı entegrasyon testi yok.

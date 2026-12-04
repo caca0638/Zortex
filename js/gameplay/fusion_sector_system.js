@@ -103,8 +103,8 @@
     hit(damage) {
       if (this.dead) return true;
       this.hp -= damage;
-      if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
-        particles.emit(this.x, this.y, '#38bdf8', 3, 2.0, 1.5, 0.2);
+      if (typeof dep('particles') !== 'undefined' && dep('particles') && typeof dep('particles').emit === 'function') {
+        dep('particles').emit(this.x, this.y, '#38bdf8', 3, 2.0, 1.5, 0.2);
       }
       if (this.hp <= 0) {
         this.die();
@@ -115,9 +115,9 @@
 
     die() {
       this.dead = true;
-      if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
-        particles.emit(this.x, this.y, '#38bdf8', 12, 4.0, 2.5, 0.35);
-        particles.emit(this.x, this.y, '#f59e0b', 6, 3.0, 2.0, 0.25);
+      if (typeof dep('particles') !== 'undefined' && dep('particles') && typeof dep('particles').emit === 'function') {
+        dep('particles').emit(this.x, this.y, '#38bdf8', 12, 4.0, 2.5, 0.35);
+        dep('particles').emit(this.x, this.y, '#f59e0b', 6, 3.0, 2.0, 0.25);
       }
       if (typeof dep('addShockwave') === 'function') {
         dep('addShockwave')(this.x, this.y, 110, 0.28);
@@ -269,8 +269,8 @@
         m.y += m.vy * dt;
 
         // Kuyruk partikülü
-        if (Math.random() < 0.4 && typeof particles !== 'undefined' && particles.emit) {
-          particles.emit(m.x, m.y, '#f97316', 2, 2.0, 1.5, 0.2);
+        if (Math.random() < 0.4 && typeof dep('particles') !== 'undefined' && dep('particles').emit) {
+          dep('particles').emit(m.x, m.y, '#f97316', 2, 2.0, 1.5, 0.2);
         }
 
         // Oyuncuyla temas
@@ -291,8 +291,8 @@
             const edy = e.y - m.y;
             if (edx * edx + edy * edy < (e.radius + m.radius) ** 2) {
               e.hit(120, true);
-              if (typeof particles !== 'undefined' && particles.emit) {
-                particles.emit(e.x, e.y, '#facc15', 6, 3, 2);
+              if (typeof dep('particles') !== 'undefined' && dep('particles').emit) {
+                dep('particles').emit(e.x, e.y, '#facc15', 6, 3, 2);
               }
             }
           }
@@ -570,8 +570,8 @@
           bList.push(shard);
         }
       }
-      if (typeof particles !== 'undefined' && particles.emit) {
-        particles.emit(enemy.x, enemy.y, '#00f3ff', 16, 4.0, 3.0, 0.3);
+      if (typeof dep('particles') !== 'undefined' && dep('particles').emit) {
+        dep('particles').emit(enemy.x, enemy.y, '#00f3ff', 16, 4.0, 3.0, 0.3);
       }
       if (typeof dep('addShockwave') === 'function') {
         dep('addShockwave')(enemy.x, enemy.y, 0x00f3ff, 95, 0.25, 2.8);
