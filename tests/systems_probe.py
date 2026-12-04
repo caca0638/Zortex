@@ -117,6 +117,45 @@ def main():
             page.wait_for_timeout(700)
 
             report["state"] = page.evaluate("typeof gameState !== 'undefined' ? gameState : null")
+
+            # 3. Nemesis: kaydedip spawn ettir.
+            report["nemesis"] = page.evaluate(
+                """() => {
+                    const n = window.NemesisSystem;
+                    if (!n) return null;
+                    n.recordKiller('PROBE');
+                    const before = window.enemies.length;
+                    const spawned = n.checkSpawnNemesis(5);
+                    return {
+                        spawned: Boolean(spawned),
+                        name: spawned ? spawned.name : null,
+                        enemiesDelta: window.enemies.length - before
+                    };
+                }"""
+            )
+
+            # 4. Sandik: ac, odulu al.
+            report["chest"] = page.evaluate(
+                """() => {
+                    const c = window.ChestSystem;
+                    if (!c) return null;
+                    const p = window.player;
+                    c.spawnChest(p.x + 80, p.y, 'miniboss');
+                    c.openChest('miniboss');
+                    const overlay = document.getElementById('chestRewardOverlay');
+                    return {
+                        overlay: Boolean(overlay && !overlay.classList.contains('hidden')),
+                        state: window.gameState
+                    };
+                }"""
+            )
+            page.wait_for_timeout(1500)
+            page.evaluate("() => { const c = window.ChestSystem; if (c && c.finishSpin) c.finishSpin(); }")
+            page.wait_for_timeout(400)
+            page.evaluate("() => { const c = window.ChestSystem; if (c && c.claimRewards) c.claimRewards(); }")
+            page.wait_for_timeout(400)
+            report["chest_after"] = page.evaluate("() => ({ state: window.gameState, inv: Boolean(window.inventoryManager) })")
+
             page.screenshot(path=str(ARTIFACTS / "05_systems_probe.png"))
             browser.close()
     finally:
@@ -129,11 +168,16 @@ def main():
     ctx_warnings = [w for w in warnings if "ZortexContext" in w or "eksik bagimlilik" in w]
     report["page_errors"] = errors
     report["context_warnings"] = ctx_warnings
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    print(json.dumps(report, indent=2, ensure_ascii=True))
 
     ok = (
         all(e["active"] == e["type"] for e in report["events"])
         and report["fusion_active"] is True
+        and report["nemesis"] is not None
+        and report["nemesis"]["spawned"] is True
+        and report["chest"] is not None
+        and report["chest"]["state"] == "CHEST"
+        and report["chest_after"]["inv"] is True
         and not errors
         and not ctx_warnings
     )

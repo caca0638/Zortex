@@ -62,7 +62,7 @@
       "window": 67
     },
     "js/gameplay/events_enemies_system.js": {
-      "global_refs": 109,
+      "global_refs": 75,
       "window": 28
     },
     "js/gameplay/fusion_sector_system.js": {
@@ -74,12 +74,12 @@
       "window": 44
     },
     "js/gameplay/inventory_chest_system.js": {
-      "global_refs": 152,
-      "window": 75
+      "global_refs": 148,
+      "window": 12
     },
     "js/gameplay/skill_mutations_nemesis.js": {
-      "global_refs": 260,
-      "window": 280
+      "global_refs": 82,
+      "window": 22
     },
     "js/gameplay/threat_system.js": {
       "global_refs": 23,

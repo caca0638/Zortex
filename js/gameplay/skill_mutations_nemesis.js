@@ -9,6 +9,21 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['player', 'textManager', 'audio', 'enemies', 'ZortexFX', 'particles', 'addShockwave', 'screenShake', 'showEventNotification', 'spawnXpGem', 'spawnPlayerBullet', 'checkAchievements', 'UPGRADES_POOL', 'runScrap', 'scrap', 'runStats', 'gameState'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/skill_mutations_nemesis.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   /* ==========================================================================
      1. GEMİ İMZA YETENEKLERİ (SHIP SIGNATURE ABILITIES - Bölüm 7.2)
      ========================================================================== */
@@ -35,7 +50,7 @@
       // A) INTERCEPTOR: Zaman Bükücü (Time Warp - 2 sn düşman hızını %50 düşürür)
       if (this.timeWarpTimer > 0) {
         this.timeWarpTimer -= dt;
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = 0; i < enemiesList.length; i++) {
           const e = enemiesList[i];
           if (e && !e.dead) {
@@ -59,8 +74,8 @@
               b.dead = true;
               if (b.destroy) b.destroy();
               enemyBullets.splice(i, 1);
-              if (window.particles) window.particles.emit(b.x, b.y, '#ffb300', 8, 4, 2, 0.4);
-              if (window.audio && typeof window.audio.playShieldHit === 'function') window.audio.playShieldHit();
+              if (dep('particles')) dep('particles').emit(b.x, b.y, '#ffb300', 8, 4, 2, 0.4);
+              if (dep('audio') && typeof dep('audio').playShieldHit === 'function') dep('audio').playShieldHit();
               // Titan kalkanını +2 yenile
               if (player.shield < player.maxShield) player.shield = Math.min(player.maxShield, player.shield + 2);
             }
@@ -81,15 +96,15 @@
             drone.fireCooldown = 0.85;
             const droneX = player.x + Math.cos(drone.angle) * drone.dist;
             const droneY = player.y + Math.sin(drone.angle) * drone.dist;
-            const enemiesList = window.enemies || [];
+            const enemiesList = dep('enemies') || [];
             if (enemiesList.length > 0) {
               const target = enemiesList[Math.floor(Math.random() * enemiesList.length)];
               if (target && !target.dead && Math.hypot(target.x - droneX, target.y - droneY) < 380) {
                 const aimAng = Math.atan2(target.y - droneY, target.x - droneX);
-                if (typeof window.spawnPlayerBullet === 'function') {
-                  window.spawnPlayerBullet(droneX, droneY, aimAng, 14);
+                if (typeof dep('spawnPlayerBullet') === 'function') {
+                  dep('spawnPlayerBullet')(droneX, droneY, aimAng, 14);
                 }
-                if (window.particles) window.particles.emit(droneX, droneY, '#00f3ff', 3, 2, 1, 0.2);
+                if (dep('particles')) dep('particles').emit(droneX, droneY, '#00f3ff', 3, 2, 1, 0.2);
               }
             }
           }
@@ -99,10 +114,10 @@
 
     triggerInterceptorTimeWarp() {
       this.timeWarpTimer = 2.0;
-      if (window.textManager && window.player) {
-        window.textManager.add('⏳ ZAMAN BÜKÜCÜ: YAVAŞLATMA!', window.player.x, window.player.y - 45, '#00f3ff', 16, 1.2);
+      if (dep('textManager') && dep('player')) {
+        dep('textManager').add('⏳ ZAMAN BÜKÜCÜ: YAVAŞLATMA!', dep('player').x, dep('player').y - 45, '#00f3ff', 16, 1.2);
       }
-      if (window.audio && typeof window.audio.playDash === 'function') window.audio.playDash();
+      if (dep('audio') && typeof dep('audio').playDash === 'function') dep('audio').playDash();
     },
 
     drawPixi(g, player) {
@@ -182,8 +197,8 @@
       if (mut === 'ghost') {
         player.invulnerableTimer = 0.65;
         player.dashInvulnerableTimer = 0.65;
-        if (window.textManager) {
-          window.textManager.add('👻 HAYALET DASH!', player.x, player.y - 30, '#a855f7', 15, 0.8);
+        if (dep('textManager')) {
+          dep('textManager').add('👻 HAYALET DASH!', player.x, player.y - 30, '#a855f7', 15, 0.8);
         }
       }
       // 2) Şok Dash: Arkada elektrikli şok izi bırakır
@@ -197,7 +212,7 @@
       }
       // 3) Çarpışma Dash: Düşmanları savurur ve sert hasar verir
       else if (mut === 'ram') {
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = 0; i < enemiesList.length; i++) {
           const e = enemiesList[i];
           if (e && !e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 85) {
@@ -205,12 +220,12 @@
             const a = Math.atan2(e.y - player.y, e.x - player.x);
             e.x += Math.cos(a) * 140;
             e.y += Math.sin(a) * 140;
-            if (window.particles) window.particles.emit(e.x, e.y, '#ffe600', 8, 4, 3, 0.3);
+            if (dep('particles')) dep('particles').emit(e.x, e.y, '#ffe600', 8, 4, 3, 0.3);
             if (e.hp <= 0 && typeof e.die === 'function') e.die();
           }
         }
-        if (window.textManager) {
-          window.textManager.add('💥 ÇARPIŞMA DASH!', player.x, player.y - 30, '#ffe600', 16, 0.8);
+        if (dep('textManager')) {
+          dep('textManager').add('💥 ÇARPIŞMA DASH!', player.x, player.y - 30, '#ffe600', 16, 0.8);
         }
       }
 
@@ -239,10 +254,10 @@
     onDecoyExpire(decoy) {
       const mut = this.activeMutations.decoy;
       if (mut === 'explosive') {
-        if (typeof window.ZortexFX !== 'undefined' && window.ZortexFX.triggerExplosion) {
-          window.ZortexFX.triggerExplosion(decoy.x, decoy.y, '#00f3ff', 3);
+        if (typeof dep('ZortexFX') !== 'undefined' && dep('ZortexFX').triggerExplosion) {
+          dep('ZortexFX').triggerExplosion(decoy.x, decoy.y, '#00f3ff', 3);
         }
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = 0; i < enemiesList.length; i++) {
           const e = enemiesList[i];
           if (e && !e.dead && Math.hypot(e.x - decoy.x, e.y - decoy.y) < 200) {
@@ -257,10 +272,10 @@
       const mut = this.activeMutations.anchor;
       if (mut === 'singularity') {
         // Kara delik çöküşü
-        if (typeof window.ZortexFX !== 'undefined' && window.ZortexFX.triggerExplosion) {
-          window.ZortexFX.triggerExplosion(anchor.x, anchor.y, '#a855f7', 3);
+        if (typeof dep('ZortexFX') !== 'undefined' && dep('ZortexFX').triggerExplosion) {
+          dep('ZortexFX').triggerExplosion(anchor.x, anchor.y, '#a855f7', 3);
         }
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = 0; i < enemiesList.length; i++) {
           const e = enemiesList[i];
           if (e && !e.dead && Math.hypot(e.x - anchor.x, e.y - anchor.y) < 240) {
@@ -270,15 +285,15 @@
         }
       } else if (mut === 'stardust') {
         // Yıldız Tozu: Çapaya çekilen alana zengin XP kristalleri saçar
-        if (typeof window.spawnXpGem === 'function') {
+        if (typeof dep('spawnXpGem') === 'function') {
           for (let i = 0; i < 5; i++) {
             const rx = anchor.x + (Math.random() - 0.5) * 60;
             const ry = anchor.y + (Math.random() - 0.5) * 60;
-            window.spawnXpGem(rx, ry, 12);
+            dep('spawnXpGem')(rx, ry, 12);
           }
         }
-        if (window.textManager) {
-          window.textManager.add('✨ YILDIZ TOZU XP ÇAĞLAYANI!', anchor.x, anchor.y - 30, '#ffe600', 16, 1.2);
+        if (dep('textManager')) {
+          dep('textManager').add('✨ YILDIZ TOZU XP ÇAĞLAYANI!', anchor.x, anchor.y - 30, '#ffe600', 16, 1.2);
         }
       }
     },
@@ -293,7 +308,7 @@
           continue;
         }
         // Düşmanlara temas hasarı
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let j = 0; j < enemiesList.length; j++) {
           const e = enemiesList[j];
           if (e && !e.dead && Math.hypot(e.x - trail.x, e.y - trail.y) < trail.radius) {
@@ -305,7 +320,7 @@
 
       // Tuzak Yem (Yavaşlatma aurası)
       if (this.activeMutations.decoy === 'trap' && window.activeDecoy && !window.activeDecoy.dead) {
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = 0; i < enemiesList.length; i++) {
           const e = enemiesList[i];
           if (e && !e.dead && Math.hypot(e.x - window.activeDecoy.x, e.y - window.activeDecoy.y) < 200) {
@@ -367,7 +382,7 @@
       if (document.getElementById('ultimateChoiceModal')) {
         document.getElementById('ultimateChoiceModal').remove();
       }
-      window.gameState = 'UPGRADE';
+      depSet('gameState', 'UPGRADE');
       if (window.GamepadUI) window.GamepadUI.focusIndex = 0;
 
       const overlay = document.createElement('div');
@@ -407,7 +422,7 @@
       cards.forEach(c => {
         c.onmouseenter = () => {
           c.style.transform = 'translateY(-8px) scale(1.02)';
-          if (window.audio && typeof window.audio.playCardHover === 'function') window.audio.playCardHover();
+          if (dep('audio') && typeof dep('audio').playCardHover === 'function') dep('audio').playCardHover();
         };
         c.onmouseleave = () => {
           c.style.transform = 'translateY(0) scale(1)';
@@ -424,11 +439,11 @@
       if (!player) return;
       player.chosenUltimate = ultiId;
       const found = this.ultimates.find(u => u.id === ultiId);
-      if (window.textManager) {
-        window.textManager.add('⚡ ULTİ SEÇİLDİ: ' + (found ? found.name : ultiId) + '!', player.x, player.y - 45, '#ffe600', 22, 2.5);
+      if (dep('textManager')) {
+        dep('textManager').add('⚡ ULTİ SEÇİLDİ: ' + (found ? found.name : ultiId) + '!', player.x, player.y - 45, '#ffe600', 22, 2.5);
       }
-      if (window.audio && typeof window.audio.playFanfare === 'function') window.audio.playFanfare();
-      window.gameState = 'PLAYING';
+      if (dep('audio') && typeof dep('audio').playFanfare === 'function') dep('audio').playFanfare();
+      depSet('gameState', 'PLAYING');
     },
 
     castUltimate(player) {
@@ -443,37 +458,37 @@
     },
 
     triggerOrbitalBarrage() {
-      if (window.textManager && window.player) {
-        window.textManager.add('🛰️ ORBİTAL BARAJI DEVREDE! 🛰️', window.player.x, window.player.y - 50, '#00f3ff', 24, 2.0);
+      if (dep('textManager') && dep('player')) {
+        dep('textManager').add('🛰️ ORBİTAL BARAJI DEVREDE! 🛰️', dep('player').x, dep('player').y - 50, '#00f3ff', 24, 2.0);
       }
-      if (window.audio && typeof window.audio.playExplosion === 'function') {
-        window.audio.playExplosion(2.5);
+      if (dep('audio') && typeof dep('audio').playExplosion === 'function') {
+        dep('audio').playExplosion(2.5);
       }
-      window.screenShake = Math.max(window.screenShake || 0, 20);
+      depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 20));
 
       // Haritadaki düşmanları süpür
-      const enemiesList = window.enemies || [];
+      const enemiesList = dep('enemies') || [];
       for (let i = enemiesList.length - 1; i >= 0; i--) {
         const e = enemiesList[i];
         if (e && !e.dead) {
           e.hp -= 350;
-          if (window.particles) window.particles.emit(e.x, e.y, '#00f3ff', 12, 6, 4, 0.6);
+          if (dep('particles')) dep('particles').emit(e.x, e.y, '#00f3ff', 12, 6, 4, 0.6);
           if (e.hp <= 0 && typeof e.die === 'function') e.die();
         }
       }
-      if (typeof window.addShockwave === 'function' && window.player) {
-        window.addShockwave(window.player.x, window.player.y, 0x00f3ff, 450, 0.6, 6.0);
+      if (typeof dep('addShockwave') === 'function' && dep('player')) {
+        dep('addShockwave')(dep('player').x, dep('player').y, 0x00f3ff, 450, 0.6, 6.0);
       }
     },
 
     triggerBlackHoleTempest(player) {
-      if (window.textManager && player) {
-        window.textManager.add('🌀 KARA DELİK FIRTINASI! 🌀', player.x, player.y - 50, '#a855f7', 24, 2.0);
+      if (dep('textManager') && player) {
+        dep('textManager').add('🌀 KARA DELİK FIRTINASI! 🌀', player.x, player.y - 50, '#a855f7', 24, 2.0);
       }
-      if (window.audio && typeof window.audio.playExplosion === 'function') {
-        window.audio.playExplosion(2.2);
+      if (dep('audio') && typeof dep('audio').playExplosion === 'function') {
+        dep('audio').playExplosion(2.2);
       }
-      window.screenShake = Math.max(window.screenShake || 0, 18);
+      depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 18));
 
       // 3 nokta etrafında düşmanları çek ve ez
       const offsets = [
@@ -484,10 +499,10 @@
       offsets.forEach(off => {
         const hx = player.x + off.x;
         const hy = player.y + off.y;
-        if (typeof window.addShockwave === 'function') {
-          window.addShockwave(hx, hy, 0xa855f7, 280, 0.7, 5.0);
+        if (typeof dep('addShockwave') === 'function') {
+          dep('addShockwave')(hx, hy, 0xa855f7, 280, 0.7, 5.0);
         }
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = enemiesList.length - 1; i >= 0; i--) {
           const e = enemiesList[i];
           if (e && !e.dead && Math.hypot(e.x - hx, e.y - hy) < 260) {
@@ -500,20 +515,20 @@
 
     triggerTimeStop(player) {
       this.timeStopTimer = 3.0;
-      if (window.textManager && player) {
-        window.textManager.add('⏳ EVREN DONDU: ZAMAN DURDURMA! ⏳', player.x, player.y - 50, '#ffe600', 24, 2.2);
+      if (dep('textManager') && player) {
+        dep('textManager').add('⏳ EVREN DONDU: ZAMAN DURDURMA! ⏳', player.x, player.y - 50, '#ffe600', 24, 2.2);
       }
-      if (window.audio && typeof window.audio.playTimeWarp === 'function') {
-        window.audio.playTimeWarp();
+      if (dep('audio') && typeof dep('audio').playTimeWarp === 'function') {
+        dep('audio').playTimeWarp();
       }
-      window.screenShake = Math.max(window.screenShake || 0, 15);
+      depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 15));
     },
 
     update(dt) {
       if (this.timeStopTimer > 0) {
         this.timeStopTimer -= dt;
         // Düşmanları ve mermileri tamamen dondur
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = 0; i < enemiesList.length; i++) {
           const e = enemiesList[i];
           if (e && !e.dead) {
@@ -522,14 +537,14 @@
           }
         }
         if (this.timeStopTimer <= 0) {
-          if (window.textManager && window.player) {
-            window.textManager.add('💥 ZAMAN ÇÖZÜLDÜ: KİNETİK PATLAMA!', window.player.x, window.player.y - 50, '#ffe600', 24, 2.0);
+          if (dep('textManager') && dep('player')) {
+            dep('textManager').add('💥 ZAMAN ÇÖZÜLDÜ: KİNETİK PATLAMA!', dep('player').x, dep('player').y - 50, '#ffe600', 24, 2.0);
           }
-          if (window.audio && typeof window.audio.playExplosion === 'function') {
-            window.audio.playExplosion(2.0);
+          if (dep('audio') && typeof dep('audio').playExplosion === 'function') {
+            dep('audio').playExplosion(2.0);
           }
-          if (typeof window.addShockwave === 'function' && window.player) {
-            window.addShockwave(window.player.x, window.player.y, 0xffe600, 380, 0.5, 5.0);
+          if (typeof dep('addShockwave') === 'function' && dep('player')) {
+            dep('addShockwave')(dep('player').x, dep('player').y, 0xffe600, 380, 0.5, 5.0);
           }
         }
       }
@@ -574,7 +589,7 @@
       if (!data || !data.pending) return null;
 
       this.nemesisSpawnedThisRun = true;
-      const p = window.player;
+      const p = dep('player');
       const x = p ? p.x + (Math.random() > 0.5 ? 500 : -500) : 600;
       const y = p ? p.y + (Math.random() > 0.5 ? 400 : -400) : 400;
 
@@ -601,7 +616,7 @@
           }
 
           behavior(dt) {
-            const pl = window.player;
+            const pl = dep('player');
             if (!pl || pl.hp <= 0) return;
             const dtNorm = dt * 60;
             const dx = pl.x - this.x;
@@ -708,7 +723,7 @@
           },
           update: function(dt) {
             if (this.dead) return;
-            const pl = window.player;
+            const pl = dep('player');
             if (pl) {
               const a = Math.atan2(pl.y - this.y, pl.x - this.x);
               this.angle = a;
@@ -758,11 +773,11 @@
         };
       }
 
-      if (window.enemies) window.enemies.push(nemesis);
-      if (typeof window.showEventNotification === 'function') {
-        window.showEventNotification('💀 İNTİKAM DÜŞMANI', data.name, 'GEÇMİŞ YENİLGİNİN İNTİKAMI İÇİN GELDİ', '#dc2626', 3.8);
+      if (dep('enemies')) dep('enemies').push(nemesis);
+      if (typeof dep('showEventNotification') === 'function') {
+        dep('showEventNotification')('💀 İNTİKAM DÜŞMANI', data.name, 'GEÇMİŞ YENİLGİNİN İNTİKAMI İÇİN GELDİ', '#dc2626', 3.8);
       }
-      if (window.audio && typeof window.audio.playWarning === 'function') window.audio.playWarning();
+      if (dep('audio') && typeof dep('audio').playWarning === 'function') dep('audio').playWarning();
 
       return nemesis;
     },
@@ -773,27 +788,27 @@
       this.clearNemesis();
       const bounty = (nemesis && typeof nemesis.bounty === 'number') ? nemesis.bounty : 350;
 
-      if (typeof window.runScrap !== 'undefined') {
-        window.runScrap += bounty;
-      } else if (typeof window.scrap !== 'undefined') {
-        window.scrap += bounty;
+      if (typeof dep('runScrap') !== 'undefined') {
+        depSet('runScrap', dep('runScrap') + bounty);
+      } else if (typeof dep('scrap') !== 'undefined') {
+        depSet('scrap', dep('scrap') + bounty);
       }
 
-      if (window.runStats) {
-        window.runStats.nemesisKilledThisRun = true;
+      if (dep('runStats')) {
+        dep('runStats').nemesisKilledThisRun = true;
       }
-      if (typeof window.checkAchievements === 'function') {
-        window.checkAchievements();
+      if (typeof dep('checkAchievements') === 'function') {
+        dep('checkAchievements')();
       }
 
-      if (typeof window.showEventNotification === 'function') {
-        window.showEventNotification('⭐ İNTİKAM ALINDI', `+${bounty} HURDA ÖDÜLÜ`, 'DÜŞMAN TAMAMEN İMHA EDİLDİ', '#ffe600', 3.5);
+      if (typeof dep('showEventNotification') === 'function') {
+        dep('showEventNotification')('⭐ İNTİKAM ALINDI', `+${bounty} HURDA ÖDÜLÜ`, 'DÜŞMAN TAMAMEN İMHA EDİLDİ', '#ffe600', 3.5);
       }
-      if (window.audio && typeof window.audio.playFanfare === 'function') {
-        window.audio.playFanfare();
+      if (dep('audio') && typeof dep('audio').playFanfare === 'function') {
+        dep('audio').playFanfare();
       }
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') {
-        window.ZortexFX.triggerExplosion(nemesis.x, nemesis.y, '#dc2626', 3);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') {
+        dep('ZortexFX').triggerExplosion(nemesis.x, nemesis.y, '#dc2626', 3);
       }
     }
   };
@@ -802,7 +817,7 @@
   // 5. YETENEK MUTASYONLARI KART KAYDI (MUTATION UPGRADES - Bölüm 7.1)
   // ==========================================================================
   function registerMutationUpgrades() {
-    const pool = (typeof window.UPGRADES_POOL !== 'undefined') ? window.UPGRADES_POOL : (typeof UPGRADES_POOL !== 'undefined' ? UPGRADES_POOL : null);
+    const pool = (typeof dep('UPGRADES_POOL') !== 'undefined') ? dep('UPGRADES_POOL') : (typeof UPGRADES_POOL !== 'undefined' ? UPGRADES_POOL : null);
     if (!pool || !Array.isArray(pool)) return;
 
     const mutationCards = [
@@ -814,14 +829,14 @@
         icon: '👻',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.dash)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.dash)),
         apply: () => {
           MutationsManager.setMutation('dash', 'ghost');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.dash = 'ghost';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.dash = 'ghost';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Hayalet Dash!', window.player.x, window.player.y - 40, '#a855f7', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Hayalet Dash!', dep('player').x, dep('player').y - 40, '#a855f7', 18, 1.5);
         }
       },
       {
@@ -831,14 +846,14 @@
         icon: '⚡',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.dash)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.dash)),
         apply: () => {
           MutationsManager.setMutation('dash', 'shock');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.dash = 'shock';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.dash = 'shock';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Şok Dash!', window.player.x, window.player.y - 40, '#00f3ff', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Şok Dash!', dep('player').x, dep('player').y - 40, '#00f3ff', 18, 1.5);
         }
       },
       {
@@ -848,14 +863,14 @@
         icon: '💥',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.dash)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.dash)),
         apply: () => {
           MutationsManager.setMutation('dash', 'ram');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.dash = 'ram';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.dash = 'ram';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Çarpışma Dash!', window.player.x, window.player.y - 40, '#ffe600', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Çarpışma Dash!', dep('player').x, dep('player').y - 40, '#ffe600', 18, 1.5);
         }
       },
 
@@ -867,14 +882,14 @@
         icon: '💣',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.decoy)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.decoy)),
         apply: () => {
           MutationsManager.setMutation('decoy', 'explosive');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.decoy = 'explosive';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.decoy = 'explosive';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Yıkıcı Yem!', window.player.x, window.player.y - 40, '#ff0055', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Yıkıcı Yem!', dep('player').x, dep('player').y - 40, '#ff0055', 18, 1.5);
         }
       },
       {
@@ -884,14 +899,14 @@
         icon: '👥',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.decoy)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.decoy)),
         apply: () => {
           MutationsManager.setMutation('decoy', 'triple');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.decoy = 'triple';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.decoy = 'triple';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Çoklu Yem!', window.player.x, window.player.y - 40, '#00f3ff', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Çoklu Yem!', dep('player').x, dep('player').y - 40, '#00f3ff', 18, 1.5);
         }
       },
       {
@@ -901,14 +916,14 @@
         icon: '🕸️',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.decoy)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.decoy)),
         apply: () => {
           MutationsManager.setMutation('decoy', 'trap');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.decoy = 'trap';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.decoy = 'trap';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Tuzak Yem!', window.player.x, window.player.y - 40, '#38bdf8', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Tuzak Yem!', dep('player').x, dep('player').y - 40, '#38bdf8', 18, 1.5);
         }
       },
 
@@ -920,14 +935,14 @@
         icon: '🌀',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.anchor)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.anchor)),
         apply: () => {
           MutationsManager.setMutation('anchor', 'singularity');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.anchor = 'singularity';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.anchor = 'singularity';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Kara Delik Çapa!', window.player.x, window.player.y - 40, '#a855f7', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Kara Delik Çapa!', dep('player').x, dep('player').y - 40, '#a855f7', 18, 1.5);
         }
       },
       {
@@ -937,14 +952,14 @@
         icon: '⚡',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.anchor)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.anchor)),
         apply: () => {
           MutationsManager.setMutation('anchor', 'rapid');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.anchor = 'rapid';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.anchor = 'rapid';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Hızlı Çapa!', window.player.x, window.player.y - 40, '#00f3ff', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Hızlı Çapa!', dep('player').x, dep('player').y - 40, '#00f3ff', 18, 1.5);
         }
       },
       {
@@ -954,14 +969,14 @@
         icon: '✨',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.anchor)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.anchor)),
         apply: () => {
           MutationsManager.setMutation('anchor', 'stardust');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.anchor = 'stardust';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.anchor = 'stardust';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Yıldız Tozu!', window.player.x, window.player.y - 40, '#ffe600', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Yıldız Tozu!', dep('player').x, dep('player').y - 40, '#ffe600', 18, 1.5);
         }
       },
 
@@ -973,14 +988,14 @@
         icon: '🔥',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.overdrive)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.overdrive)),
         apply: () => {
           MutationsManager.setMutation('overdrive', 'bullet_storm');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.overdrive = 'bullet_storm';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.overdrive = 'bullet_storm';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Ateş Seli!', window.player.x, window.player.y - 40, '#ff7700', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Ateş Seli!', dep('player').x, dep('player').y - 40, '#ff7700', 18, 1.5);
         }
       },
       {
@@ -990,14 +1005,14 @@
         icon: '🛡️',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.overdrive)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.overdrive)),
         apply: () => {
           MutationsManager.setMutation('overdrive', 'ironclad');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.overdrive = 'ironclad';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.overdrive = 'ironclad';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Zırh Modu!', window.player.x, window.player.y - 40, '#00ffcc', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Zırh Modu!', dep('player').x, dep('player').y - 40, '#00ffcc', 18, 1.5);
         }
       },
       {
@@ -1007,14 +1022,14 @@
         icon: '⏳',
         rarity: 'epic',
         isMutation: true,
-        condition: () => Boolean(window.player && (!window.player.mutatedSkills || !window.player.mutatedSkills.overdrive)),
+        condition: () => Boolean(dep('player') && (!dep('player').mutatedSkills || !dep('player').mutatedSkills.overdrive)),
         apply: () => {
           MutationsManager.setMutation('overdrive', 'chrono');
-          if (window.player) {
-            window.player.mutatedSkills = window.player.mutatedSkills || {};
-            window.player.mutatedSkills.overdrive = 'chrono';
+          if (dep('player')) {
+            dep('player').mutatedSkills = dep('player').mutatedSkills || {};
+            dep('player').mutatedSkills.overdrive = 'chrono';
           }
-          if (window.textManager) window.textManager.add('🧬 MUTASYON: Zaman Dondurucu!', window.player.x, window.player.y - 40, '#c084fc', 18, 1.5);
+          if (dep('textManager')) dep('textManager').add('🧬 MUTASYON: Zaman Dondurucu!', dep('player').x, dep('player').y - 40, '#c084fc', 18, 1.5);
         }
       }
     ];

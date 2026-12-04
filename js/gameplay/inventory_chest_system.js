@@ -8,6 +8,21 @@
 (() => {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['inventoryManager', 'swapAndPop', 'player', 'UPGRADES_POOL', 'weaponManager', 'gameState'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/inventory_chest_system.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   // ==============================================================
   // 1. SİLAH VERİ TABLOSU (WEAPONS DATA - 4 ANA + 8 MODÜL = 12 SİLAH)
   // Bölüm 5 & Bölüm 16.3 İki Dallı Evrim Mimarisi
@@ -1210,7 +1225,7 @@
             if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.9, m.x, m.y);
             if (typeof particles !== 'undefined') particles.emit(m.x, m.y, m.isVortex ? '#a855f7' : '#ff3366', 28, 6, 4, 0.8);
             if (typeof addShockwave === 'function') addShockwave(m.x, m.y, m.isVortex ? 0xa855f7 : 0xff3366, blastRadius, 0.25, 3.0);
-            if (typeof window.swapAndPop === 'function') window.swapAndPop(this.activeMines, i);
+            if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.activeMines, i);
             else this.activeMines.splice(i, 1);
           }
         }
@@ -1331,7 +1346,7 @@
           if (pr.life <= 0) {
             // Prizma patlaması
             if (typeof addShockwave === 'function') addShockwave(pr.x, pr.y, 0x38bdf8, 120, 0.25, 2.5);
-            if (typeof window.swapAndPop === 'function') window.swapAndPop(this.activePrisms, i);
+            if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.activePrisms, i);
             else this.activePrisms.splice(i, 1);
           }
         }
@@ -1383,7 +1398,7 @@
           if (g.life <= 0) {
             if (typeof addShockwave === 'function') addShockwave(g.x, g.y, 0xc084fc, g.pullRadius * 1.2, 0.3, 3.5);
             if (typeof particles !== 'undefined') particles.emit(g.x, g.y, '#c084fc', 35, 7, 5, 1.0);
-            if (typeof window.swapAndPop === 'function') window.swapAndPop(this.activeGravities, i);
+            if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.activeGravities, i);
             else this.activeGravities.splice(i, 1);
           }
         }
@@ -1453,7 +1468,7 @@
             const evoLabel = w.evolved ? `👑 ${w.evoBranch === 'branchB' ? 'EVO-B' : 'EVO-A'}` : `Lv.${w.level}`;
             html += `
               <div class="inv-slot weapon-slot ${isActive ? 'active' : ''} ${w.evolved ? 'evolved' : ''}" 
-                   onclick="if(window.weaponManager) window.weaponManager.selectWeapon('${w.id}');"
+                   onclick="if(dep('weaponManager')) dep('weaponManager').selectWeapon('${w.id}');"
                    title="${data.name} (Seviye ${w.level}/${data.maxLvl})">
                 <span class="slot-num">${i + 1}</span>
                 <span class="slot-icon">${data.icon}</span>
@@ -1684,7 +1699,7 @@
 
       const prevGameState = (typeof gameState !== 'undefined') ? gameState : 'PLAYING';
       window.__prevGameStateBeforeChest = prevGameState;
-      window.gameState = 'CHEST';
+      depSet('gameState', 'CHEST');
       if (typeof gameState !== 'undefined') gameState = 'CHEST';
 
       let count = 1;
@@ -1693,7 +1708,7 @@
       this.rewardCount = count;
 
       // Çifte Bahis pasifi kontrolü (Double Bet)
-      if (window.player && window.player.hasDoubleBet && count < 5) {
+      if (dep('player') && dep('player').hasDoubleBet && count < 5) {
         count = Math.min(5, count * 2);
         this.rewardCount = count;
       }
@@ -1821,7 +1836,7 @@
     },
 
     generateRewards(count, tier) {
-      const inv = window.inventoryManager;
+      const inv = dep('inventoryManager');
       const rewards = [];
       const hasEvolutionRight = (tier === 'boss' || tier === 'miniboss');
 
@@ -1989,7 +2004,7 @@
     },
 
     claimRewards() {
-      const inv = window.inventoryManager;
+      const inv = dep('inventoryManager');
       for (const r of this.rewards) {
         if (r.type === 'weapon_upgrade' && inv) {
           inv.upgradeWeapon(r.id);
@@ -2011,7 +2026,7 @@
       if (overlay) overlay.classList.add('hidden');
 
       const prev = window.__prevGameStateBeforeChest || 'PLAYING';
-      window.gameState = prev;
+      depSet('gameState', prev);
       if (typeof gameState !== 'undefined') gameState = prev;
 
       if (inv) inv.renderHUD();
@@ -2066,7 +2081,7 @@
   // 6. HAVUZA 12 SİLAH VE 42 PASİF EŞYA KAYDETME (POOL REGISTRATION)
   // ==============================================================
   function registerInventoryUpgrades() {
-    const pool = (typeof window.UPGRADES_POOL !== 'undefined') ? window.UPGRADES_POOL : (typeof UPGRADES_POOL !== 'undefined' ? UPGRADES_POOL : null);
+    const pool = (typeof dep('UPGRADES_POOL') !== 'undefined') ? dep('UPGRADES_POOL') : (typeof UPGRADES_POOL !== 'undefined' ? UPGRADES_POOL : null);
     if (!pool || !Array.isArray(pool)) return;
 
     // 8 Modül Silah Kartı
@@ -2079,7 +2094,7 @@
         rarity: 'rare',
         weaponId: 'orbit_blades',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('orbit_blades');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('orbit_blades');
         }
       },
       {
@@ -2090,7 +2105,7 @@
         rarity: 'rare',
         weaponId: 'mine_layer',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('mine_layer');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('mine_layer');
         }
       },
       {
@@ -2101,7 +2116,7 @@
         rarity: 'rare',
         weaponId: 'homing_missiles',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('homing_missiles');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('homing_missiles');
         }
       },
       {
@@ -2112,7 +2127,7 @@
         rarity: 'rare',
         weaponId: 'tesla_coil',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('tesla_coil');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('tesla_coil');
         }
       },
       {
@@ -2123,7 +2138,7 @@
         rarity: 'rare',
         weaponId: 'shadow_clone',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('shadow_clone');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('shadow_clone');
         }
       },
       {
@@ -2134,7 +2149,7 @@
         rarity: 'rare',
         weaponId: 'hologram_prism',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('hologram_prism');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('hologram_prism');
         }
       },
       {
@@ -2145,7 +2160,7 @@
         rarity: 'epic',
         weaponId: 'gravity_cannon',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('gravity_cannon');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('gravity_cannon');
         }
       },
       {
@@ -2156,7 +2171,7 @@
         rarity: 'epic',
         weaponId: 'orbital_satellite',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addWeapon('orbital_satellite');
+          if (dep('inventoryManager')) dep('inventoryManager').addWeapon('orbital_satellite');
         }
       }
     ];
@@ -2177,7 +2192,7 @@
         rarity: r,
         passiveId: p.id,
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.addPassive(p.id);
+          if (dep('inventoryManager')) dep('inventoryManager').addPassive(p.id);
         }
       };
     });
@@ -2194,7 +2209,7 @@
         weaponId: 'blaster',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('blaster', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('blaster', 'branchA');
         }
       },
       {
@@ -2207,7 +2222,7 @@
         weaponId: 'blaster',
         branch: 'branchB',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('blaster', 'branchB');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('blaster', 'branchB');
         }
       },
       {
@@ -2220,7 +2235,7 @@
         weaponId: 'spread',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('spread', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('spread', 'branchA');
         }
       },
       {
@@ -2233,7 +2248,7 @@
         weaponId: 'spread',
         branch: 'branchB',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('spread', 'branchB');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('spread', 'branchB');
         }
       },
       {
@@ -2246,7 +2261,7 @@
         weaponId: 'plasma_beam',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('plasma_beam', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('plasma_beam', 'branchA');
         }
       },
       {
@@ -2259,7 +2274,7 @@
         weaponId: 'plasma_beam',
         branch: 'branchB',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('plasma_beam', 'branchB');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('plasma_beam', 'branchB');
         }
       },
       {
@@ -2272,7 +2287,7 @@
         weaponId: 'railgun',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('railgun', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('railgun', 'branchA');
         }
       },
       {
@@ -2285,7 +2300,7 @@
         weaponId: 'railgun',
         branch: 'branchB',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('railgun', 'branchB');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('railgun', 'branchB');
         }
       },
       {
@@ -2298,7 +2313,7 @@
         weaponId: 'orbit_blades',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('orbit_blades', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('orbit_blades', 'branchA');
         }
       },
       {
@@ -2311,7 +2326,7 @@
         weaponId: 'mine_layer',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('mine_layer', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('mine_layer', 'branchA');
         }
       },
       {
@@ -2324,7 +2339,7 @@
         weaponId: 'homing_missiles',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('homing_missiles', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('homing_missiles', 'branchA');
         }
       },
       {
@@ -2337,7 +2352,7 @@
         weaponId: 'tesla_coil',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('tesla_coil', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('tesla_coil', 'branchA');
         }
       },
       {
@@ -2350,7 +2365,7 @@
         weaponId: 'shadow_clone',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('shadow_clone', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('shadow_clone', 'branchA');
         }
       },
       {
@@ -2363,7 +2378,7 @@
         weaponId: 'hologram_prism',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('hologram_prism', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('hologram_prism', 'branchA');
         }
       },
       {
@@ -2376,7 +2391,7 @@
         weaponId: 'gravity_cannon',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('gravity_cannon', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('gravity_cannon', 'branchA');
         }
       },
       {
@@ -2389,7 +2404,7 @@
         weaponId: 'orbital_satellite',
         branch: 'branchA',
         apply: () => {
-          if (window.inventoryManager) window.inventoryManager.evolveWeapon('orbital_satellite', 'branchA');
+          if (dep('inventoryManager')) dep('inventoryManager').evolveWeapon('orbital_satellite', 'branchA');
         }
       }
     ];

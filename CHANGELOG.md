@@ -1,5 +1,17 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.5 — Skill/Mutation ve Envanter Modülleri
+
+### Mimari
+- `skill_mutations_nemesis.js`: 260 → **82** global referans (251 okuma context'e taşındı).
+- `inventory_chest_system.js`: 152 → **148** (65 okuma taşındı; kalan ağırlık `gameState`/`player`).
+- Toplam global referans 1.017 → **801**.
+- `gameState` ve `screenShake` yazımları `depSet()` üzerinden; okuma ve yazma tek noktada.
+
+### Testler
+- `systems_probe` genişletildi: Nemesis kaydı + spawn, sandık açma + ödül alma.
+- Tümü PASS: 6 olay tipi, füzyon meteor/warp, nemesis, sandık; 0 hata, 0 context uyarısı.
+
 ## 1.1.4 — Olay ve Füzyon Modülleri
 
 ### Mimari
