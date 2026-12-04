@@ -11,6 +11,7 @@ const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
+const { validate: isValidSaveSchema } = require('./save_schema.cjs');
 
 // -----------------------------------------------------------------------------
 // 1. GPU & 144Hz+ HIGH-REFRESH HARDWARE ACCELERATION FLAGS
@@ -27,6 +28,11 @@ app.commandLine.appendSwitch('disable-background-timer-throttling');
 app.commandLine.appendSwitch('force_high_performance_gpu');
 
 const APP_ROOT = path.resolve(__dirname, '..');
+
+let APP_VERSION = '0.0.0';
+try {
+  APP_VERSION = fs.readFileSync(path.join(APP_ROOT, 'VERSION'), 'utf8').trim() || APP_VERSION;
+} catch (_) {}
 
 // -----------------------------------------------------------------------------
 // 2. EXTERNAL PERSISTENT PROFILE & ATOMIC SAVE DIRECTORY
@@ -47,19 +53,6 @@ function ensureProfileDir() {
   if (!fs.existsSync(PROFILE_DIR)) {
     fs.mkdirSync(PROFILE_DIR, { recursive: true });
   }
-}
-
-function isValidSaveSchema(data) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
-  if (!data.profiles || typeof data.profiles !== 'object' || Array.isArray(data.profiles)) return false;
-  if ('activeProfile' in data && data.activeProfile !== null && typeof data.activeProfile !== 'string') {
-    return false;
-  }
-  if ('savedAt' in data && typeof data.savedAt !== 'number') return false;
-  for (const [k, v] of Object.entries(data.profiles)) {
-    if (typeof k !== 'string' || !v || typeof v !== 'object' || Array.isArray(v)) return false;
-  }
-  return true;
 }
 
 function readSaveDataSync() {
@@ -127,7 +120,7 @@ function startEmbeddedServer() {
       // API Endpoints (/api/save & /api/health)
       if (cleanPath === '/api/health' && req.method === 'GET') {
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ status: 'ok', server: 'Zortex Native Engine 1.1.0' }));
+        res.end(JSON.stringify({ status: 'ok', server: `Zortex Native Engine ${APP_VERSION}` }));
         return;
       }
 

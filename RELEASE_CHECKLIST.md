@@ -1,12 +1,15 @@
 # Yayın Kontrol Listesi
 
-Tek kaynak depo: **`ZORTEX_Standalone_Oyun/`**. `zort/` geliştirici deposu,
-`zort_backup_144hz/` arşivdir; release bunlardan üretilmez.
+Tek kaynak depo: **`zort/`** (git). `zort_backup_144hz/` arşivdir; release bundan üretilmez.
+Yayın kopyası yalnızca `python tools/build_release.py` ile üretilir; elle düzenlenmez.
 
 ## 1. Kod doğrulama
-- [ ] `python tools/check_syntax.py` → `PASS`
-- [ ] `python tests/smoke_test.py` → `PASS`
-- [ ] `run_checks.bat` (ikisini birlikte çalıştırır)
+- [ ] `npm run check` → `PASS`
+- [ ] `npm run check:arch` → `PASS`
+- [ ] `npm run test:unit` → 14/14
+- [ ] `npm run test:schema` → `PASS (14 fixture)`
+- [ ] `npm run test:smoke` → `PASS`
+- [ ] `npm run test:smoke -- --dir ../dist/ZORTEX_Cyber_Survivor` → `PASS`
 
 ## 2. Build
 - [ ] `VERSION` güncel
@@ -36,13 +39,12 @@ Tek kaynak depo: **`ZORTEX_Standalone_Oyun/`**. `zort/` geliştirici deposu,
 - [ ] Save yazımı atomik (`os.replace`)
 
 ## 6. Windows EXE (Electron)
-- [ ] `zort\` kaynağı yayın sürümüyle aynı (`index.html`, `js/`, `assets/`)
-- [ ] `zort\dist\win-unpacked\Zortex.exe` güncel sürümden üretildi (asar içinde `VERSION` ile aynı `index.html`)
-- [ ] `Zortex.exe --verify-exe` → `[ZORTEX_EXE_VERIFY_PASS]`
-- [ ] EXE dosya sürümü `1.1.0`, ürün adı `Zortex: Cyber Survivor`
-- [ ] `zort\dist\Zortex-Windows-v1.1.0.zip` üretildi ve açılıp test edildi
+- [ ] `npm run build:exe` → `[ZORTEX_EXE_VERIFY_PASS]`
+- [ ] `Zortex.exe --verify-exe` → health içinde `VERSION` ile aynı sürüm
+- [ ] EXE dosya sürümü `VERSION` ile aynı, ürün adı `Zortex: Cyber Survivor`
+- [ ] `zort\dist\Zortex-Windows-v<version>.zip` üretildi ve açılıp test edildi
 
 ## 7. Paket
-- [ ] `tools/` ve `tests/` release ZIP'ine dahil değil
-- [ ] Kullanılmayan asset arşivi (`_asset_archive_*`) ZIP dışında
-- [ ] Lisans dosyaları (`License.txt`) korunuyor
+- [ ] `tools/`, `tests/`, `docs/`, `scripts/`, `node_modules/` release ZIP'ine dahil değil
+- [ ] `js/` yerine tek `js/zortex.bundle.js` var (release)
+- [ ] Lisans dosyaları (`LICENSE`) korunuyor

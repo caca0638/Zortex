@@ -4232,6 +4232,8 @@
   <script src="js/core/asset_loader_core.js"></script>
   <!-- [CORE] AAA Object Pool Core (Sıfır-Tahsis Zero-GC & Pixi Sprite Recycle) -->
   <script src="js/core/object_pool.js"></script>
+  <!-- [CORE] Save semasi (tek kaynak: save_schema.json) -->
+  <script src="js/core/save_schema.js"></script>
   <!-- [CORE] AAA Camera & Trauma System 2.0 (Directional Trauma & Dynamic FOV) -->
   <script src="js/core/camera_system.js?v=2.2_endless"></script>
   <!-- [CORE] Çoklu Dil & Yerelleştirme Motoru (TR / EN - FAZ 3 / CHECKPOINT 3) -->
@@ -8345,15 +8347,20 @@
       // Güvenli Asenkron Python API senkronizasyonu (/api/save)
       if (typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
         try {
-          fetch('/api/save', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              profiles: allProfiles,
-              activeProfile: activeProfileName,
-              savedAt: Date.now()
-            })
-          }).catch(() => {});
+          const savePayload = {
+            profiles: allProfiles,
+            activeProfile: activeProfileName,
+            savedAt: Date.now()
+          };
+          if (window.ZortexSaveSchema && !window.ZortexSaveSchema.validate(savePayload)) {
+            console.warn('[Zortex] Save payload semasi gecersiz; sunucuya gonderilmedi.');
+          } else {
+            fetch('/api/save', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(savePayload)
+            }).catch(() => {});
+          }
         } catch (e) {}
       }
     }

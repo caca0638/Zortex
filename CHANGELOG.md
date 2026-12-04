@@ -1,5 +1,26 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.1 — Mimari ve Test Altyapısı
+
+### Düzeltmeler
+- Günlük koşu tamamlama kaydı: `dateKey` boşken üretilen anahtar (sayısal tohum) ile
+  okunan anahtar (tarih) uyuşmuyordu; tamamlama hiç kaydedilmiyordu. `getDayKey()` eklendi.
+- `savedAt: true` Python doğrulayıcısında kabul ediliyordu (bool/int karışması); reddediliyor.
+
+### Mimari
+- Tek kaynak depo: `zort/` (git). `ZORTEX_Standalone_Oyun/` kopyası kaldırıldı.
+- Save şeması tek kaynak: `save_schema.json` + `js/core/save_schema.js` + `desktop/save_schema.cjs`;
+  üç doğrulayıcı ortak fixture setiyle test ediliyor.
+- Release build allowlist'e geçti: yalnızca yayın dosyaları kopyalanıyor.
+- JS modülleri yayın kopyasında tek `js/zortex.bundle.js` dosyasında birleştiriliyor (esbuild minify).
+- `tools/arch_report.py` + `tests/arch_budget.json`: global bağımlılık bütçesi.
+
+### Testler
+- `tests/unit/` (node:test): RNG, ObjectPool/PixiSpritePool, save şeması — 14 test.
+- `tests/test_save_schema.py`: Python/JS/Electron şema parity (14 fixture).
+- `npm run test`: syntax + mimari + unit + şema + smoke.
+- `tests/smoke_test.py --dir <klasör>`: dist çıktısını doğrudan test eder.
+
 ## 1.1.0 — Performans ve Yayın Hazırlığı
 
 ### Performans

@@ -94,7 +94,9 @@ def is_valid_save_schema(data):
         return False
     if "activeProfile" in data and not (isinstance(data["activeProfile"], str) or data["activeProfile"] is None):
         return False
-    if "savedAt" in data and not isinstance(data["savedAt"], (int, float)):
+    if "savedAt" in data and (
+        isinstance(data["savedAt"], bool) or not isinstance(data["savedAt"], (int, float))
+    ):
         return False
     for pname, pdata in data["profiles"].items():
         if not isinstance(pname, str) or not isinstance(pdata, dict):

@@ -1,0 +1,48 @@
+# ZORTEX Architecture
+
+## Tek kaynak kuralı
+Yayın kaynağı **`zort/`** (git deposu). Başka bir oyun kopyası tutulmaz.
+`dist/` yalnızca `tools/build_release.py` çıktısıdır, elle düzenlenmez.
+
+## Katmanlar
+```
+index.html
+├── inline <script>        # oyun döngüsü, Player, Wave, HUD (15.8k satır — teknik borç)
+└── js/ (IIFE modülleri, window üzerinden kayıt)
+    ├── core/       # pool, kamera, profiler, RNG, save şeması, asset loader
+    ├── audio/      # broker + motor
+    ├── fx/         # post-process, bloom, partikül
+    └── gameplay/   # düşman, dalga, meta ilerleme, envanter, olaylar
+```
+
+Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
+(kaynak sırası korunur, esbuild ile minify edilir). Geliştirmede ayrı dosyalar yüklenir.
+
+## Kurallar
+1. Yeni sistem `js/` altına modül olarak eklenir; `index.html` yalnızca ince kancalar içerir.
+2. Global (`window.X`) yalnızca modül kökünde tanımlanır; modül içinde başka modülün
+   globaline doğrudan yazılmaz. Mevcut borç `tests/arch_budget.json` ile sabitlenmiştir.
+3. Kayıt (save) şeması tek kaynaktan türetilir:
+   - sözleşme: `save_schema.json`
+   - tarayıcı: `js/core/save_schema.js`
+   - Electron: `desktop/save_schema.cjs`
+   - Python: `app.py` → `is_valid_save_schema`
+   Üçü de `tests/fixtures/save_cases.json` ile test edilir; kurallar ayrışırsa test kırılır.
+4. Save yazımı atomiktir (`os.replace` / tmp + rename); 1 MB gövde limiti korunur.
+5. Yeni bağımlılık eklenmez; her şey offline çalışır.
+
+## Komutlar
+| Komut | İş |
+|---|---|
+| `npm test` | syntax + mimari + unit + şema + smoke |
+| `npm run test:unit` | node:test (RNG, pool, save) |
+| `npm run test:schema` | Python/JS/Electron şema parity |
+| `npm run test:smoke` | gerçek `app.py` + headless Chromium |
+| `npm run check:arch` | modül başına global referans bütçesi |
+| `npm run build:web` | `dist/ZORTEX_Cyber_Survivor` + ZIP |
+| `npm run build:exe` | `dist/win-unpacked/Zortex.exe` + self-test |
+
+## Bilinen teknik borç
+- `index.html` içinde ~15.8k satır inline JS ve 40 sınıf; kademeli olarak modüllere taşınmalı.
+- Modüller arası iletişim hâlâ global değişkenler üzerinden (ortalama ~59 referans/modül).
+- Birim testleri saf mantığı kapsıyor; oyun döngüsü yalnızca smoke test ile doğrulanıyor.

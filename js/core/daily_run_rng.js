@@ -83,13 +83,18 @@
       }
     }
 
+    getDayKey() {
+      if (!this.dateKey) this.getTodaySeed();
+      return this.dateKey;
+    }
+
     isDailyCompletedToday() {
-      const key = `zortex_daily_done_${this.dateKey || this.getTodaySeed()}`;
+      const key = `zortex_daily_done_${this.getDayKey()}`;
       return localStorage.getItem(key) === '1';
     }
 
     recordDailyCompletion(score = 0) {
-      const key = `zortex_daily_done_${this.dateKey || this.getTodaySeed()}`;
+      const key = `zortex_daily_done_${this.getDayKey()}`;
       localStorage.setItem(key, '1');
       const bestScoreKey = `zortex_daily_score_${this.dateKey}`;
       const prev = parseInt(localStorage.getItem(bestScoreKey) || '0', 10);

@@ -1,6 +1,6 @@
 {
   "name": "zortex-cyber-survivor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "2.5D Retro Arcade Space Combat Rogue-Lite powered by PixiJS v8",
   "main": "desktop/main.cjs",
   "scripts": {
@@ -9,6 +9,13 @@
     "desktop": "electron .",
     "build:exe": "node scripts/build_native_exe.cjs",
     "build:itch": "python scripts/build_distributions.py",
+    "build:web": "python tools/build_release.py",
+    "check": "python tools/check_syntax.py",
+    "check:arch": "python tools/arch_report.py",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:schema": "python tests/test_save_schema.py",
+    "test:smoke": "python tests/smoke_test.py",
+    "test": "npm run check && npm run check:arch && npm run test:unit && npm run test:schema && npm run test:smoke",
     "audit:secrets": "python scripts/audit_secret_leakage.py",
     "update-map": "node scripts/update_codebase_map.mjs",
     "watch-map": "node scripts/update_codebase_map.mjs --watch"
@@ -24,6 +31,7 @@
     },
     "files": [
       "index.html",
+      "VERSION",
       "pixi.v8.min.js",
       "desktop/**/*",
       "js/**/*",

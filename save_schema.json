@@ -1,0 +1,16 @@
+{
+  "$comment": "ZORTEX save semasi - tek kaynak. app.py, desktop/main.cjs ve js/core/save_schema.js bu kurallara uyar; tests/fixtures/save_cases.json ile parity dogrulanir.",
+  "version": 1,
+  "root": {
+    "required": ["profiles"],
+    "optional": ["activeProfile", "savedAt"],
+    "types": {
+      "profiles": "object<string, object>",
+      "activeProfile": "string|null",
+      "savedAt": "number"
+    }
+  },
+  "limits": {
+    "max_body_bytes": 1048576
+  }
+}

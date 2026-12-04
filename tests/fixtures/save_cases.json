@@ -1,0 +1,79 @@
+{
+  "$comment": "Uc dogrulayicinin (JS, Node/Electron, Python) ayni sonucu vermesi gereken ortak fixture seti.",
+  "cases": [
+    {
+      "name": "minimal",
+      "valid": true,
+      "data": { "profiles": {} }
+    },
+    {
+      "name": "full",
+      "valid": true,
+      "data": {
+        "profiles": { "Ajan Alpha": { "lastPlayed": 1700000000, "meta": { "scrap": 10 } } },
+        "activeProfile": "Ajan Alpha",
+        "savedAt": 1700000000000
+      }
+    },
+    {
+      "name": "activeProfile-null",
+      "valid": true,
+      "data": { "profiles": {}, "activeProfile": null }
+    },
+    {
+      "name": "extra-keys-allowed",
+      "valid": true,
+      "data": { "profiles": {}, "engine": "web", "schema": 1 }
+    },
+    {
+      "name": "missing-profiles",
+      "valid": false,
+      "data": {}
+    },
+    {
+      "name": "profiles-array",
+      "valid": false,
+      "data": { "profiles": [] }
+    },
+    {
+      "name": "profiles-null",
+      "valid": false,
+      "data": { "profiles": null }
+    },
+    {
+      "name": "profile-value-string",
+      "valid": false,
+      "data": { "profiles": { "Ajan Alpha": "bozuk" } }
+    },
+    {
+      "name": "profile-value-array",
+      "valid": false,
+      "data": { "profiles": { "Ajan Alpha": [] } }
+    },
+    {
+      "name": "activeProfile-number",
+      "valid": false,
+      "data": { "profiles": {}, "activeProfile": 5 }
+    },
+    {
+      "name": "savedAt-string",
+      "valid": false,
+      "data": { "profiles": {}, "savedAt": "1700000000" }
+    },
+    {
+      "name": "savedAt-bool",
+      "valid": false,
+      "data": { "profiles": {}, "savedAt": true }
+    },
+    {
+      "name": "root-array",
+      "valid": false,
+      "data": []
+    },
+    {
+      "name": "root-null",
+      "valid": false,
+      "data": null
+    }
+  ]
+}
