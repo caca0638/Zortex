@@ -1,6 +1,6 @@
 {
   "name": "zortex-cyber-survivor",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "2.5D Retro Arcade Space Combat Rogue-Lite powered by PixiJS v8",
   "main": "desktop/main.cjs",
   "scripts": {

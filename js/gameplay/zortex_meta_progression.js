@@ -14,6 +14,21 @@
 (function (window) {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['audio', 'meta', 'weaponManager', 'gameState', 'getActiveProfile', 'saveAllProfiles', 'saveMeta', 'startGame', 'selectedShipClass', 'ZortexSave', 'GamepadUI'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/zortex_meta_progression.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   // ============================================================================
   // 1. GEMİ KATALOĞU (10 SAVAŞ GEMİSİ)
   // ============================================================================
@@ -625,9 +640,9 @@
   function saveProgression(data) {
     // Öncelik: profil mağazası (tek otorite). Yoksa eski anahtara yaz (fallback).
     let savedToProfile = false;
-    if (window.ZortexSave && typeof window.ZortexSave.saveLoadout === 'function') {
+    if (dep('ZortexSave') && typeof dep('ZortexSave').saveLoadout === 'function') {
       try {
-        window.ZortexSave.saveLoadout(data);
+        dep('ZortexSave').saveLoadout(data);
         savedToProfile = true;
       } catch (e) {
         console.warn('[ZortexMetaProgression] Profile loadout save failed:', e);
@@ -646,11 +661,11 @@
 
   // [P1-9] Aktif profildeki Hurda miktarına tek otorite (ZortexSave / zortex_profiles) üzerinden erişim
   function getScrap() {
-    if (window.ZortexSave && typeof window.ZortexSave.getScrap === 'function') {
-      return window.ZortexSave.getScrap();
+    if (dep('ZortexSave') && typeof dep('ZortexSave').getScrap === 'function') {
+      return dep('ZortexSave').getScrap();
     }
-    if (typeof window.meta !== 'undefined' && window.meta && typeof window.meta.scrap === 'number') {
-      return window.meta.scrap;
+    if (typeof dep('meta') !== 'undefined' && dep('meta') && typeof dep('meta').scrap === 'number') {
+      return dep('meta').scrap;
     }
     try {
       const activeName = localStorage.getItem('zortex_active_profile');
@@ -667,14 +682,14 @@
 
   function modifyScrap(delta) {
     let n;
-    if (window.ZortexSave && typeof window.ZortexSave.addScrap === 'function') {
-      n = window.ZortexSave.addScrap(delta);
+    if (dep('ZortexSave') && typeof dep('ZortexSave').addScrap === 'function') {
+      n = dep('ZortexSave').addScrap(delta);
     } else {
       let cur = getScrap();
       n = Math.max(0, cur + delta);
-      if (typeof window.meta !== 'undefined' && window.meta) {
-        window.meta.scrap = n;
-        if (typeof window.saveMeta === 'function') window.saveMeta();
+      if (typeof dep('meta') !== 'undefined' && dep('meta')) {
+        dep('meta').scrap = n;
+        if (typeof dep('saveMeta') === 'function') dep('saveMeta')();
       }
     }
 
@@ -1520,10 +1535,10 @@
   function handleBack() {
     if (currentTab === 'chips') {
       switchTab('weapons');
-      if (window.audio && typeof window.audio.playCancel === 'function') window.audio.playCancel();
+      if (dep('audio') && typeof dep('audio').playCancel === 'function') dep('audio').playCancel();
     } else if (currentTab === 'weapons') {
       switchTab('ships');
-      if (window.audio && typeof window.audio.playCancel === 'function') window.audio.playCancel();
+      if (dep('audio') && typeof dep('audio').playCancel === 'function') dep('audio').playCancel();
     } else {
       closeRunSetup();
     }
@@ -1737,7 +1752,7 @@
       selectBtn.addEventListener('click', () => {
         state.selectedShip = inspecting.id;
         saveProgression(state);
-        if (window.audio && window.audio.playConfirm) window.audio.playConfirm();
+        if (dep('audio') && dep('audio').playConfirm) dep('audio').playConfirm();
         renderShipsTab(container);
         updateFooterSummary();
       });
@@ -1755,7 +1770,7 @@
       selectAndGoBtn.addEventListener('click', () => {
         state.selectedShip = inspecting.id;
         saveProgression(state);
-        if (window.audio && window.audio.playConfirm) window.audio.playConfirm();
+        if (dep('audio') && dep('audio').playConfirm) dep('audio').playConfirm();
         switchTab('weapons');
       });
     }
@@ -1767,7 +1782,7 @@
           state.unlockedShips.push(inspecting.id);
           state.selectedShip = inspecting.id;
           saveProgression(state);
-          if (window.audio && window.audio.playUpgrade) window.audio.playUpgrade();
+          if (dep('audio') && dep('audio').playUpgrade) dep('audio').playUpgrade();
           renderShipsTab(container);
           updateFooterSummary();
         }
@@ -1881,7 +1896,7 @@
       selectBtn.addEventListener('click', () => {
         state.selectedWeapon = inspecting.id;
         saveProgression(state);
-        if (window.audio && window.audio.playConfirm) window.audio.playConfirm();
+        if (dep('audio') && dep('audio').playConfirm) dep('audio').playConfirm();
         renderWeaponsTab(container);
         updateFooterSummary();
       });
@@ -1899,7 +1914,7 @@
       selectWAndGoBtn.addEventListener('click', () => {
         state.selectedWeapon = inspecting.id;
         saveProgression(state);
-        if (window.audio && window.audio.playConfirm) window.audio.playConfirm();
+        if (dep('audio') && dep('audio').playConfirm) dep('audio').playConfirm();
         switchTab('chips');
       });
     }
@@ -1911,7 +1926,7 @@
           state.unlockedWeapons.push(inspecting.id);
           state.selectedWeapon = inspecting.id;
           saveProgression(state);
-          if (window.audio && window.audio.playUpgrade) window.audio.playUpgrade();
+          if (dep('audio') && dep('audio').playUpgrade) dep('audio').playUpgrade();
           renderWeaponsTab(container);
           updateFooterSummary();
         }
@@ -2076,20 +2091,20 @@
             state.unlockedChips.push(chip.id);
             state.equippedChips[chip.branch][chip.tier] = chip.id;
             saveProgression(state);
-            if (window.audio && window.audio.playUpgrade) window.audio.playUpgrade();
+            if (dep('audio') && dep('audio').playUpgrade) dep('audio').playUpgrade();
             renderChipsTab(container);
             updateFooterSummary();
           }
         } else if (act === 'equip') {
           state.equippedChips[chip.branch][chip.tier] = chip.id;
           saveProgression(state);
-          if (window.audio && window.audio.playPickup) window.audio.playPickup();
+          if (dep('audio') && dep('audio').playPickup) dep('audio').playPickup();
           renderChipsTab(container);
           updateFooterSummary();
         } else if (act === 'unequip') {
           state.equippedChips[chip.branch][chip.tier] = null;
           saveProgression(state);
-          if (window.audio && window.audio.playConfirm) window.audio.playConfirm();
+          if (dep('audio') && dep('audio').playConfirm) dep('audio').playConfirm();
           renderChipsTab(container);
           updateFooterSummary();
         }
@@ -2125,7 +2140,7 @@
     const idx = tabs.indexOf(currentTab || 'ships');
     const nextIdx = (idx + dir + tabs.length) % tabs.length;
     switchTab(tabs[nextIdx]);
-    if (window.audio && typeof window.audio.playFocusTick === 'function') window.audio.playFocusTick();
+    if (dep('audio') && typeof dep('audio').playFocusTick === 'function') dep('audio').playFocusTick();
   }
 
   function openRunSetup(targetTab = 'ships') {
@@ -2140,26 +2155,26 @@
     const menu = document.getElementById('menuOverlay');
     if (menu) menu.classList.add('hidden');
 
-    window.gameState = 'RUN_SETUP';
-    if (typeof window.GamepadUI !== 'undefined' && window.GamepadUI && typeof window.GamepadUI.clearFocus === 'function') {
-      window.GamepadUI.focusIndex = 0;
-      window.GamepadUI.clearFocus();
+    depSet('gameState', 'RUN_SETUP');
+    if (typeof dep('GamepadUI') !== 'undefined' && dep('GamepadUI') && typeof dep('GamepadUI').clearFocus === 'function') {
+      dep('GamepadUI').focusIndex = 0;
+      dep('GamepadUI').clearFocus();
     }
 
     switchTab(targetTab || 'ships');
-    if (window.audio && window.audio.playConfirm) window.audio.playConfirm();
+    if (dep('audio') && dep('audio').playConfirm) dep('audio').playConfirm();
   }
 
   function closeRunSetup() {
     const overlay = document.getElementById('runSetupOverlay');
     if (overlay) overlay.classList.add('hidden');
 
-    window.gameState = 'MENU';
+    depSet('gameState', 'MENU');
     const menu = document.getElementById('menuOverlay');
     if (menu) {
       menu.classList.remove('hidden');
     }
-    if (window.audio && window.audio.playCancel) window.audio.playCancel();
+    if (dep('audio') && dep('audio').playCancel) dep('audio').playCancel();
   }
 
   function launchRun() {
@@ -2167,21 +2182,21 @@
     if (overlay) overlay.classList.add('hidden');
 
     // 1) Gemi sınıfını senkronize et
-    window.selectedShipClass = state.selectedShip;
+    depSet('selectedShipClass', state.selectedShip);
     localStorage.setItem('zortex_ship', state.selectedShip);
 
     // 2) Aktif profili güncelle
-    if (typeof window.getActiveProfile === 'function' && typeof window.saveAllProfiles === 'function') {
-      const prof = window.getActiveProfile();
+    if (typeof dep('getActiveProfile') === 'function' && typeof dep('saveAllProfiles') === 'function') {
+      const prof = dep('getActiveProfile')();
       if (prof) {
         prof.selectedShip = state.selectedShip;
-        window.saveAllProfiles();
+        dep('saveAllProfiles')();
       }
     }
 
     // 3) Oyunu başlat!
-    if (typeof window.startGame === 'function') {
-      window.startGame();
+    if (typeof dep('startGame') === 'function') {
+      dep('startGame')();
     }
   }
 
@@ -2239,8 +2254,8 @@
 
     // B) Başlangıç Silahı Ayarlaması
     player.activeWeaponId = starterWeaponId;
-    if (window.weaponManager && typeof window.weaponManager.selectWeapon === 'function') {
-      window.weaponManager.selectWeapon(starterWeaponId);
+    if (dep('weaponManager') && typeof dep('weaponManager').selectWeapon === 'function') {
+      dep('weaponManager').selectWeapon(starterWeaponId);
     }
 
     // C) Donatılmış Nöral Yongaların Uygulanması
@@ -2268,8 +2283,8 @@
    * index.html profil seçimi / yedek içe aktarma sonrası çağırır.
    */
   function reloadForActiveProfile() {
-    if (window.ZortexSave && typeof window.ZortexSave.migrateLegacyLoadoutOnce === 'function') {
-      try { window.ZortexSave.migrateLegacyLoadoutOnce(); } catch (e) {}
+    if (dep('ZortexSave') && typeof dep('ZortexSave').migrateLegacyLoadoutOnce === 'function') {
+      try { dep('ZortexSave').migrateLegacyLoadoutOnce(); } catch (e) {}
     }
     state = loadProgression();
     inspectingShipId = state.selectedShip;
@@ -2311,8 +2326,8 @@
     reloadForActiveProfile,
     init: () => {
       // Eski v2 loadout'unu aktif profile tek seferlik taşı.
-      if (window.ZortexSave && typeof window.ZortexSave.migrateLegacyLoadoutOnce === 'function') {
-        try { window.ZortexSave.migrateLegacyLoadoutOnce(); } catch (e) {}
+      if (dep('ZortexSave') && typeof dep('ZortexSave').migrateLegacyLoadoutOnce === 'function') {
+        try { dep('ZortexSave').migrateLegacyLoadoutOnce(); } catch (e) {}
       }
       state = loadProgression();
       inspectingShipId = state.selectedShip;

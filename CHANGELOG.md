@@ -1,5 +1,14 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.6 — FX ve Meta İlerleme Modülleri
+
+### Mimari
+- `zortex_meta_progression.js`: 78 → **34** global referans; `window.` kullanımı 84 → **2**.
+- `zortex_fx.js`: 84 → **59** global referans; `window.` kullanımı 209 → **153**.
+- Toplam global referans 801 → **732**.
+- `gameState`, `selectedShipClass`, `hitStopTimer`, `screenShake` yazımları `depSet()` üzerinden.
+- `zortex_fx` içindeki relic sesi `typeof audio` koruması `dep('audio')` oldu.
+
 ## 1.1.5 — Skill/Mutation ve Envanter Modülleri
 
 ### Mimari

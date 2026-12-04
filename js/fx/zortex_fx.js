@@ -6,6 +6,21 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['player', 'particles', 'audio', 'gameSettings', 'addShockwave', 'showEventNotification', 'gameState', 'bullets', 'pixiTextures', 'hitStopTimer', 'screenShake', 'saveSettings'].forEach(
+      (n) => ctx.expect(n, 'js/fx/zortex_fx.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   class QualityManager {
     constructor() {
       this.tiers = ['low', 'medium', 'high', 'ultra'];
@@ -85,9 +100,9 @@
       if (this.configs[tier]) {
         this.currentTier = tier;
         this.applyTierConfig();
-        if (window.gameSettings && window.gameSettings.graphicsQuality !== tier) {
-          window.gameSettings.graphicsQuality = tier;
-          if (typeof window.saveSettings === 'function') window.saveSettings();
+        if (dep('gameSettings') && dep('gameSettings').graphicsQuality !== tier) {
+          dep('gameSettings').graphicsQuality = tier;
+          if (typeof dep('saveSettings') === 'function') dep('saveSettings')();
         }
       }
     }
@@ -513,7 +528,7 @@
       this.container = container;
 
       try {
-        if (typeof PIXI.MeshRope !== 'function' || !window.pixiTextures || !window.pixiTextures.trail_ribbon) {
+        if (typeof PIXI.MeshRope !== 'function' || !dep('pixiTextures') || !dep('pixiTextures').trail_ribbon) {
           console.warn('[ZortexFX] MeshRope or trail_ribbon texture unavailable. Skipping MeshRope trails.');
           return;
         }
@@ -525,7 +540,7 @@
         }
 
         this.playerRope = new PIXI.MeshRope({
-          texture: window.pixiTextures.trail_ribbon,
+          texture: dep('pixiTextures').trail_ribbon,
           points: this.playerPoints,
           width: this.playerBaseWidth
         });
@@ -605,8 +620,8 @@
         this.lightSpots = [];
         for (let i = 0; i < this.maxLightSpots; i++) {
           let sp = null;
-          if (window.pixiTextures && window.pixiTextures.light_scorch) {
-            sp = new PIXI.Sprite(window.pixiTextures.light_scorch);
+          if (dep('pixiTextures') && dep('pixiTextures').light_scorch) {
+            sp = new PIXI.Sprite(dep('pixiTextures').light_scorch);
             sp.anchor.set(0.5);
             sp.visible = false;
             sp.blendMode = 'add';
@@ -635,27 +650,27 @@
       const c = (typeof hexToPixiColor === 'function') ? hexToPixiColor(color) : 0xff3b30;
 
       // 1. PARLAK FLASH (Flash Core) & 2. GENİŞLEYEN ŞOK HALKASI (Shockwave)
-      if (typeof window.addShockwave === 'function') {
+      if (typeof dep('addShockwave') === 'function') {
         if (tier === 3) {
           // Boss: 3 Kademeli Rezonans Halkaları + Devasa Plazma Flash
-          window.addShockwave(x, y, 0xffffff, 160, 0.35, 6.0);
-          window.addShockwave(x, y, c, 260, 0.55, 5.0);
-          window.addShockwave(x, y, 0x00f3ff, 360, 0.70, 4.0);
+          dep('addShockwave')(x, y, 0xffffff, 160, 0.35, 6.0);
+          dep('addShockwave')(x, y, c, 260, 0.55, 5.0);
+          dep('addShockwave')(x, y, 0x00f3ff, 360, 0.70, 4.0);
         } else if (tier === 2) {
           // Elite: Çift Şok Halkası
-          window.addShockwave(x, y, 0xffffff, 90, 0.22, 4.0);
-          window.addShockwave(x, y, c, 180, 0.45, 3.5);
+          dep('addShockwave')(x, y, 0xffffff, 90, 0.22, 4.0);
+          dep('addShockwave')(x, y, c, 180, 0.45, 3.5);
         } else {
           // Normal: Hızlı Kompakt Şok Halkası
-          window.addShockwave(x, y, c, 85, 0.28, 2.8);
+          dep('addShockwave')(x, y, c, 85, 0.28, 2.8);
         }
       }
 
       // 3. KIVILCIMLAR (Sparks) & 4. KISA ÖMÜRLÜ DUMAN (Smoke) & Enkaz (Debris)
-      if (typeof window.particles !== 'undefined' && window.particles) {
+      if (typeof dep('particles') !== 'undefined' && dep('particles')) {
         const scale = (tier === 3 ? 2.6 : (tier === 2 ? 1.6 : 1.0));
-        if (typeof window.particles.emitExplosionBurst === 'function') {
-          window.particles.emitExplosionBurst(x, y, color, scale);
+        if (typeof dep('particles').emitExplosionBurst === 'function') {
+          dep('particles').emitExplosionBurst(x, y, color, scale);
         }
       }
 
@@ -961,7 +976,7 @@
     triggerDamageAberration(intensity = 1.0) {
       if (!this.rgbSplitFilter) return;
       const reduce = Boolean(
-        (window.gameSettings && window.gameSettings.reduceFlashing) ||
+        (dep('gameSettings') && dep('gameSettings').reduceFlashing) ||
         (window.ZortexFX && window.ZortexFX.quality && window.ZortexFX.quality.reduceFlashing)
       );
 
@@ -985,7 +1000,7 @@
       if (q === 'low') return;
 
       const reduce = Boolean(
-        (window.gameSettings && window.gameSettings.reduceFlashing) ||
+        (dep('gameSettings') && dep('gameSettings').reduceFlashing) ||
         (window.ZortexFX && window.ZortexFX.quality && window.ZortexFX.quality.reduceFlashing)
       );
 
@@ -1123,9 +1138,9 @@
     initPool() {
       if (!this.container || typeof PIXI === 'undefined') return;
       if (this.pool && this.pool.length > 0) return;
-      const tex = (window.pixiTextures && window.pixiTextures.radial_point_light)
-        ? window.pixiTextures.radial_point_light
-        : ((window.pixiTextures && window.pixiTextures.light_scorch) ? window.pixiTextures.light_scorch : null);
+      const tex = (dep('pixiTextures') && dep('pixiTextures').radial_point_light)
+        ? dep('pixiTextures').radial_point_light
+        : ((dep('pixiTextures') && dep('pixiTextures').light_scorch) ? dep('pixiTextures').light_scorch : null);
 
       if (!tex) return;
 
@@ -1794,7 +1809,7 @@
 
     trigger(evolutionId, player) {
       this.initDOM();
-      const p = player || window.player;
+      const p = player || dep('player');
       const px = p ? p.x : (window.innerWidth / 2);
       const py = p ? p.y : (window.innerHeight / 2);
 
@@ -1836,8 +1851,8 @@
       const data = evoData[evolutionId] || evoData.gatling_laser;
 
       // 1. Kısa hit-stop (0.12 sn oyun dondurması)
-      if (typeof window.hitStopTimer !== 'undefined') {
-        window.hitStopTimer = 0.12;
+      if (typeof dep('hitStopTimer') !== 'undefined') {
+        depSet('hitStopTimer', 0.12);
       }
 
       // 2. Ekran flaşı (reduceFlashing ayarına tam saygılı)
@@ -1882,14 +1897,14 @@
       }
 
       // Ses & Sarsıntı
-      if (typeof audio !== 'undefined' && audio.playRelicFound) {
-        audio.playRelicFound();
+      if (dep('audio') && dep('audio').playRelicFound) {
+        dep('audio').playRelicFound();
       }
       if (typeof triggerRumble === 'function') {
         triggerRumble('heavy');
       }
       if (typeof screenShake !== 'undefined') {
-        window.screenShake = 16;
+        depSet('screenShake', 16);
       }
 
       // 5. Ekran ortasında siberpunk "SİLAH EVRİMİ" banner'ı
@@ -2041,8 +2056,8 @@
       try {
         localStorage.setItem('zortex_show_fps_hud', this.hudVisible ? 'true' : 'false');
       } catch (_) {}
-      if (typeof window.showEventNotification === 'function' && window.gameState === 'PLAYING') {
-        window.showEventNotification('⚡ FX/FPS HUD', this.hudVisible ? 'AÇIK (F8)' : 'KAPALI (F8)', 'PERFORMANS VE DONANIM TELEMETRİSİ', '#00f3ff', 1.8);
+      if (typeof dep('showEventNotification') === 'function' && dep('gameState') === 'PLAYING') {
+        dep('showEventNotification')('⚡ FX/FPS HUD', this.hudVisible ? 'AÇIK (F8)' : 'KAPALI (F8)', 'PERFORMANS VE DONANIM TELEMETRİSİ', '#00f3ff', 1.8);
       }
       return this.hudVisible;
     }
@@ -2135,7 +2150,7 @@
           });
           fx3Folder.addBinding(fx3Params, 'maxParticles', { min: 50, max: 800, step: 25 }).on('change', (ev) => {
             window.ZortexFX.quality.config.maxParticles = ev.value;
-            if (window.particles) window.particles.maxLimit = ev.value;
+            if (dep('particles')) dep('particles').maxLimit = ev.value;
           });
 
           // [FX] FAZ 4: Post-Process & Juice Tweakpane Kontrolleri
@@ -2173,14 +2188,14 @@
           });
           fx4Folder.addBinding(fx4Params, 'reduceFlashing').on('change', (ev) => {
             window.ZortexFX.quality.reduceFlashing = ev.value;
-            if (window.gameSettings) window.gameSettings.reduceFlashing = ev.value;
+            if (dep('gameSettings')) dep('gameSettings').reduceFlashing = ev.value;
           });
           fx4Folder.addButton({ title: '💥 Test Kromatik Hasar (RGB)' }).on('click', () => {
             window.ZortexFX.triggerDamageAberration(1.2);
           });
           fx4Folder.addButton({ title: '🌊 Test Şok Dalgası' }).on('click', () => {
-            const px = window.player ? window.player.x : 640;
-            const py = window.player ? window.player.y : 360;
+            const px = dep('player') ? dep('player').x : 640;
+            const py = dep('player') ? dep('player').y : 360;
             window.ZortexFX.triggerShockwave(px, py, 380, 0.6);
           });
 
@@ -2205,8 +2220,8 @@
             if (window.ZortexFX.rimGlow) window.ZortexFX.rimGlow.uGlowIntensity = ev.value;
           });
           fx6Folder.addButton({ title: '💡 Test Noktasal Işık Patlaması' }).on('click', () => {
-            const px = window.player ? window.player.x : 640;
-            const py = window.player ? window.player.y : 360;
+            const px = dep('player') ? dep('player').x : 640;
+            const py = dep('player') ? dep('player').y : 360;
             window.ZortexFX.addLight(px, py, 0x00f3ff, 260, 0.75, 1.2);
           });
 
@@ -2404,16 +2419,16 @@
       this.quality.updateWatchdog(rawDt, metrics.fps);
       this.debug.recordFrame(rawDt);
       this.debug.updateDomHUD(metrics, this.quality.currentTier);
-      if (this.trails) this.trails.update(rawDt, player || window.player, bullets || window.bullets);
+      if (this.trails) this.trails.update(rawDt, player || dep('player'), bullets || dep('bullets'));
       if (this.explosions) this.explosions.update(rawDt);
       if (this.postProcess) this.postProcess.update(rawDt, camX, camY, zoom, shakeX, shakeY);
       if (this.lights) this.lights.update(rawDt);
-      if (this.rimGlow) this.rimGlow.update(rawDt, player || window.player);
+      if (this.rimGlow) this.rimGlow.update(rawDt, player || dep('player'));
       // NOT: gatlingBeams.update() burada çağrılmaz; gameLoop içinde player.update(dt) sonrasında
       // çağrılır. Aksi halde ışın gemi dönüşünün 1 kare gerisinde kalır.
 
       // [FX] FAZ 7: Ses-Görsel Senkronizasyon (Sub-Bass Modülasyonu)
-      const rawPulse = (window.audio && typeof window.audio.getBassEnergy === 'function') ? window.audio.getBassEnergy() : 0.0;
+      const rawPulse = (dep('audio') && typeof dep('audio').getBassEnergy === 'function') ? dep('audio').getBassEnergy() : 0.0;
       const audioPulse = this.audioSyncEnabled ? (rawPulse * this.bassSensitivity) : 0.0;
       const isBoss = Boolean(typeof isBossWave !== 'undefined' && isBossWave);
       if (this.bloom && typeof this.bloom.modulateAudio === 'function') {

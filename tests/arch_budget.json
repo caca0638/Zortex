@@ -50,8 +50,8 @@
       "window": 1
     },
     "js/fx/zortex_fx.js": {
-      "global_refs": 84,
-      "window": 209
+      "global_refs": 59,
+      "window": 153
     },
     "js/gameplay/biome_bosses.js": {
       "global_refs": 5,
@@ -86,8 +86,8 @@
       "window": 8
     },
     "js/gameplay/zortex_meta_progression.js": {
-      "global_refs": 78,
-      "window": 84
+      "global_refs": 34,
+      "window": 2
     }
   }
 }
