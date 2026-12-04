@@ -49,6 +49,10 @@
       "global_refs": 0,
       "window": 1
     },
+    "js/core/text_manager.js": {
+      "global_refs": 0,
+      "window": 4
+    },
     "js/fx/zortex_fx.js": {
       "global_refs": 0,
       "window": 156

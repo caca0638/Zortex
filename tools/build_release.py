@@ -47,6 +47,7 @@ REQUIRED = [
     "index.html",
     "pixi.v8.min.js",
     "js/core/camera_system.js",
+    "js/core/text_manager.js",
     "js/gameplay/zortex_meta_progression.js",
     "vendor/tweakpane.min.js",
     "assets/fonts/oxanium-latin.woff2",

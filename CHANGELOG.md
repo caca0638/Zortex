@@ -1,5 +1,19 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.9 — TextManager Modüle Taşındı
+
+### Mimari
+- `TextManager` (hasar sayısı / bildirim metni havuzu, ~160 satır) `index.html`'den
+  `js/core/text_manager.js` modülüne taşındı. Davranış birebir korundu.
+- Bağımlılıklar `ZortexContext` üzerinden: `pixiTextContainer`, `hexToPixiColor`.
+  Modül `window.TextManager` olarak kaydedilir; `index.html` aynı isimle kullanmaya devam eder.
+- `index.html` 162 satır kısaldı; inline monolit borcu azaldı.
+- `tools/build_release.py` REQUIRED listesine yeni modül eklendi.
+
+### Testler
+- `TextManager` için 4 unit test: sprite havuzu, yakın hasar birleştirme,
+  uzak hasar ayrımı, süre bitince havuza dönüş. Unit test 20 → **24**.
+
 ## 1.1.8 — Sıfır Global Referans
 
 ### Mimari

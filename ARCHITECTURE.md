@@ -50,7 +50,8 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 | `npm run build:exe` | `dist/win-unpacked/Zortex.exe` + self-test |
 
 ## Bilinen teknik borç
-- `index.html` içinde ~15.8k satır inline JS ve 40 sınıf; kademeli olarak modüllere taşınmalı.
+- `index.html` içinde ~15.6k satır inline JS ve ~39 sınıf; kademeli olarak modüllere taşınmalı.
+  Taşınanlar: `TextManager` (`js/core/text_manager.js`).
 - Ölçüm `tools/arch_report.mjs` ile AST tabanlıdır (parametre/yerel değişken sayılmaz).
 - Tüm `js/` modülleri artık global oyun değişkenlerini (`player`, `enemies`, `particles`, `audio`, ...)
   doğrudan okumuyor; erişim `ZortexContext` (`dep`) üzerinden. Bütçe 0'dır, yeni ihlal build'i kırar.

@@ -9,7 +9,7 @@ npm run test:unit
 ```
 
 Kapsam: RNG (mulberry32, günlük koşu), ObjectPool, PixiSpritePool,
-save şeması (JS + Electron parity), game context.
+save şeması (JS + Electron parity), game context, TextManager.
 
 ## 2. Save şema parity (`tests/test_save_schema.py`)
 `tests/fixtures/save_cases.json` fixture'ları üç doğrulayıcıya uygulanır:
