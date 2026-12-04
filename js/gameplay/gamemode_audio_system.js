@@ -8,6 +8,21 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['audio', 'addShockwave', 'wave', 'showEventNotification', 'runScrap', 'gameState', 'bankRunScrap', 'meta', 'kills', 'renderWeaponDamageBreakdown'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/gamemode_audio_system.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   /* ==========================================================================
      1. DINAMIK KATMANLI MÜZİK SİSTEMİ (4 Dynamic Synth Stems)
      ========================================================================== */
@@ -320,8 +335,8 @@
     togglePact(pactId) {
       this.activePacts[pactId] = !this.activePacts[pactId];
       this.syncUI();
-      if (window.audio && typeof window.audio.playPickup === 'function') {
-        window.audio.playPickup();
+      if (dep('audio') && typeof dep('audio').playPickup === 'function') {
+        dep('audio').playPickup();
       }
       this.openHeatPactsModal();
     }
@@ -329,8 +344,8 @@
     cycleHeat() {
       this.currentHeatIndex = (this.currentHeatIndex + 1) % HEAT_LEVELS.length;
       this.syncUI();
-      if (window.audio && typeof window.audio.playPickup === 'function') {
-        window.audio.playPickup();
+      if (dep('audio') && typeof dep('audio').playPickup === 'function') {
+        dep('audio').playPickup();
       }
       return this.currentHeat;
     }
@@ -339,8 +354,8 @@
       if (typeof level === 'number' && level >= 0 && level < HEAT_LEVELS.length) {
         this.currentHeatIndex = level;
         this.syncUI();
-        if (window.audio && typeof window.audio.playPickup === 'function') {
-          window.audio.playPickup();
+        if (dep('audio') && typeof dep('audio').playPickup === 'function') {
+          dep('audio').playPickup();
         }
       }
       return this.currentHeat;
@@ -444,8 +459,8 @@
       const nextIdx = (modes.indexOf(this.mode) + 1) % modes.length;
       this.mode = modes[nextIdx];
       this.syncUI();
-      if (window.audio && typeof window.audio.playPickup === 'function') {
-        window.audio.playPickup();
+      if (dep('audio') && typeof dep('audio').playPickup === 'function') {
+        dep('audio').playPickup();
       }
       return this.mode;
     }
@@ -507,8 +522,8 @@
       }
 
       // [FAZ 5] Bölüm 11.2: Sonsuz Mod Ölçekleme (Dalga 10'dan sonra her dalga can +%12)
-      if (window.wave && window.wave > 10) {
-        const endlessHp = Math.pow(1.12, window.wave - 10);
+      if (dep('wave') && dep('wave') > 10) {
+        const endlessHp = Math.pow(1.12, dep('wave') - 10);
         hpMult *= endlessHp;
       }
 
@@ -539,7 +554,7 @@
 
     triggerVictory() {
       this.hasTriggeredVictory = true;
-      window.gameState = 'VICTORY';
+      depSet('gameState', 'VICTORY');
 
       if (window.ZortexDynamicAudio) {
         window.ZortexDynamicAudio.playVictoryFanfare();
@@ -547,20 +562,20 @@
 
       // 500 Zafer Hurda Bonusu
       const victoryBonusScrap = Math.round(500 * this.getScrapMultiplier());
-      if (typeof window.runScrap !== 'undefined') {
-        window.runScrap += victoryBonusScrap;
+      if (typeof dep('runScrap') !== 'undefined') {
+        depSet('runScrap', dep('runScrap') + victoryBonusScrap);
       }
-      if (typeof window.bankRunScrap === 'function') {
-        window.bankRunScrap();
+      if (typeof dep('bankRunScrap') === 'function') {
+        dep('bankRunScrap')();
       }
 
       // Kutlama Patlamaları & Şok Dalgaları
       const W = window.W || 1280;
       const H = window.H || 720;
-      if (typeof window.addShockwave === 'function') {
-        window.addShockwave(W / 2, H / 2, 0xffe600, 420, 0.75, 6.0);
-        window.addShockwave(W / 2 - 200, H / 2, 0x00f3ff, 280, 0.60, 4.0);
-        window.addShockwave(W / 2 + 200, H / 2, 0xff00ea, 280, 0.60, 4.0);
+      if (typeof dep('addShockwave') === 'function') {
+        dep('addShockwave')(W / 2, H / 2, 0xffe600, 420, 0.75, 6.0);
+        dep('addShockwave')(W / 2 - 200, H / 2, 0x00f3ff, 280, 0.60, 4.0);
+        dep('addShockwave')(W / 2 + 200, H / 2, 0xff00ea, 280, 0.60, 4.0);
       }
       if (typeof particles !== 'undefined' && particles.emit) {
         particles.emit(W / 2, H / 2, '#ffe600', 80, 8.0, 5.0, 1.5);
@@ -571,12 +586,12 @@
       const overlay = document.getElementById('victoryOverlay');
       if (overlay) {
         document.getElementById('vicTime').textContent = document.getElementById('statTime') ? document.getElementById('statTime').textContent : '10:00';
-        document.getElementById('vicKills').textContent = window.kills || 0;
+        document.getElementById('vicKills').textContent = dep('kills') || 0;
         document.getElementById('vicScore').textContent = window.score || 0;
         document.getElementById('vicBonusScrap').textContent = `+${victoryBonusScrap}`;
-        document.getElementById('vicTotalScrap').textContent = (window.meta ? window.meta.scrap : 0);
-        if (typeof window.renderWeaponDamageBreakdown === 'function') {
-          window.renderWeaponDamageBreakdown('vicWeaponDamageBar', 'vicWeaponDamageLegend');
+        document.getElementById('vicTotalScrap').textContent = (dep('meta') ? dep('meta').scrap : 0);
+        if (typeof dep('renderWeaponDamageBreakdown') === 'function') {
+          dep('renderWeaponDamageBreakdown')('vicWeaponDamageBar', 'vicWeaponDamageLegend');
         }
         overlay.classList.remove('hidden');
       }
@@ -590,9 +605,9 @@
       if (overlay) overlay.classList.add('hidden');
       this.mode = 'endless';
       this.syncUI();
-      window.gameState = 'PLAYING';
-      if (typeof window.showEventNotification === 'function') {
-        window.showEventNotification('♾️ MOD GEÇİŞİ', 'SONSUZ MOD ETKİN', 'DERİN UZAYA VE ZORLU DALGALARA DEVAM EDİLİYOR', '#00f3ff', 3.5);
+      depSet('gameState', 'PLAYING');
+      if (typeof dep('showEventNotification') === 'function') {
+        dep('showEventNotification')('♾️ MOD GEÇİŞİ', 'SONSUZ MOD ETKİN', 'DERİN UZAYA VE ZORLU DALGALARA DEVAM EDİLİYOR', '#00f3ff', 3.5);
       }
     }
 

@@ -13,6 +13,16 @@
 (function (window) {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['gameSettings'].forEach(
+      (n) => ctx.expect(n, 'js/core/camera_system.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+
   class CameraTraumaSystem {
     constructor() {
       // Trauma Parametreleri (Görsel Rahatlık İçin Yumuşatılmış & Kısılmış)
@@ -62,8 +72,8 @@
      * @param {number} [kickForce=0] Yönlü kinetik itme kuvveti
      */
     addTrauma(amount, dirAngle = null, kickForce = 0) {
-      const mult = (typeof window.gameSettings !== 'undefined' && typeof window.gameSettings.screenShake === 'number')
-        ? window.gameSettings.screenShake
+      const mult = (typeof dep('gameSettings') !== 'undefined' && typeof dep('gameSettings').screenShake === 'number')
+        ? dep('gameSettings').screenShake
         : 1.0;
 
       if (mult <= 0) return;
@@ -84,8 +94,8 @@
      * @param {number} amount Yakınlaşma miktarı (Örn: 0.04 - 0.08)
      */
     punchZoom(amount) {
-      const mult = (typeof window.gameSettings !== 'undefined' && typeof window.gameSettings.screenShake === 'number')
-        ? window.gameSettings.screenShake
+      const mult = (typeof dep('gameSettings') !== 'undefined' && typeof dep('gameSettings').screenShake === 'number')
+        ? dep('gameSettings').screenShake
         : 1.0;
       if (mult <= 0) return;
       this.zoomPunch = Math.min(0.04, this.zoomPunch + amount * 0.35 * mult);

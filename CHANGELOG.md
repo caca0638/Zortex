@@ -1,5 +1,21 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.7 — Ölçüm Doğruluğu ve Kalan Modüller
+
+### Ölçüm
+- `tools/arch_report.mjs`: mimari ölçüm artık **AST tabanlı** (ESLint kapsam analizi).
+  Fonksiyon parametreleri, yerel değişkenler, yorumlar ve metin sabitleri global
+  referans sayılmıyor. Önceki regex ölçümü örneğin `player` parametresini global sayıyordu.
+- Gerçek global referans: **248** (önceki regex ölçümü 732, yanlış pozitifler dahil).
+- `tools/arch_report.py` artık yeni araca delege eden uyumluluk sarmalayıcısı.
+
+### Mimari
+- `gamemode_audio_system.js`: 46 → **4** global referans.
+- `profiler_system.js`: 39 → **0**.
+- `camera_system.js`: 15 → **0**.
+- `cyber_audio_engine.js`: 63 → **0**.
+- Toplam (AST): **248**.
+
 ## 1.1.6 — FX ve Meta İlerleme Modülleri
 
 ### Mimari

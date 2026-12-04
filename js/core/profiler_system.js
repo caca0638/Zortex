@@ -21,6 +21,21 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['bullets', 'enemies', 'pixiApp', 'particles', 'enemyBullets', 'pixiShadowsContainer'].forEach(
+      (n) => ctx.expect(n, 'js/core/profiler_system.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   // ============================================================================
   // 1. KADEMELİ KALİTE MERDİVENİ (6 AŞAMA DYNAMIC QUALITY LADDER)
   // ============================================================================
@@ -72,12 +87,12 @@
       window.damageNumbersSimplified = (step >= 1);
 
       // 2. Aşama: Parçacık sınırı yarıya iner
-      if (typeof window.particles !== 'undefined' && window.particles) {
+      if (typeof dep('particles') !== 'undefined' && dep('particles')) {
         if (step >= 2) {
-          window.particles.maxLimit = 200;
-          if (window.particles.activeCount > 200) window.particles.activeCount = 200;
+          dep('particles').maxLimit = 200;
+          if (dep('particles').activeCount > 200) dep('particles').activeCount = 200;
         } else {
-          window.particles.maxLimit = 400;
+          dep('particles').maxLimit = 400;
         }
       }
 
@@ -100,24 +115,24 @@
       }
 
       // 4. Aşama: Gölgeler ve ışık sprite'ları kapanır
-      if (typeof window.pixiShadowsContainer !== 'undefined' && window.pixiShadowsContainer) {
-        window.pixiShadowsContainer.visible = (step < 4);
+      if (typeof dep('pixiShadowsContainer') !== 'undefined' && dep('pixiShadowsContainer')) {
+        dep('pixiShadowsContainer').visible = (step < 4);
       }
       if (window.ZortexFX && window.ZortexFX.lights) {
         window.ZortexFX.lights.enabled = (step < 4);
       }
 
       // 5. Aşama: Dinamik render ölçeği %100 -> %85 -> %70
-      if (window.pixiApp && window.pixiApp.renderer) {
+      if (dep('pixiApp') && dep('pixiApp').renderer) {
         let targetRes = 1.0;
         if (step === 5) targetRes = 0.85;
         else if (step >= 6) targetRes = 0.70;
 
-        if (window.pixiApp.renderer.resolution !== targetRes && typeof window.pixiApp.renderer.resolution === 'number') {
+        if (dep('pixiApp').renderer.resolution !== targetRes && typeof dep('pixiApp').renderer.resolution === 'number') {
           try {
-            window.pixiApp.renderer.resolution = targetRes;
-            if (typeof window.pixiApp.renderer.resize === 'function') {
-              window.pixiApp.renderer.resize(window.innerWidth || 1280, window.innerHeight || 720);
+            dep('pixiApp').renderer.resolution = targetRes;
+            if (typeof dep('pixiApp').renderer.resize === 'function') {
+              dep('pixiApp').renderer.resize(window.innerWidth || 1280, window.innerHeight || 720);
             }
           } catch (_) {}
         }
@@ -340,8 +355,8 @@
       }
 
       // Draw call kancasını bağla (yalnızca panel görünürken)
-      if (!this.drawTracker.hooked && window.pixiApp && window.pixiApp.renderer) {
-        this.drawTracker.attach(window.pixiApp.renderer);
+      if (!this.drawTracker.hooked && dep('pixiApp') && dep('pixiApp').renderer) {
+        this.drawTracker.attach(dep('pixiApp').renderer);
       }
       this.drawTracker.beginFrame();
 
@@ -433,10 +448,10 @@
       }
 
       // 2. Metin Bilgilerini Güncelle
-      const enemiesCount = (typeof window.enemies !== 'undefined' && Array.isArray(window.enemies)) ? window.enemies.length : 0;
-      const bulletsCount = (typeof window.bullets !== 'undefined' && Array.isArray(window.bullets)) ? window.bullets.length : 0;
-      const eBulletsCount = (typeof window.enemyBullets !== 'undefined' && Array.isArray(window.enemyBullets)) ? window.enemyBullets.length : 0;
-      const particlesCount = (window.particles && typeof window.particles.activeCount === 'number') ? window.particles.activeCount : 0;
+      const enemiesCount = (typeof dep('enemies') !== 'undefined' && Array.isArray(dep('enemies'))) ? dep('enemies').length : 0;
+      const bulletsCount = (typeof dep('bullets') !== 'undefined' && Array.isArray(dep('bullets'))) ? dep('bullets').length : 0;
+      const eBulletsCount = (typeof dep('enemyBullets') !== 'undefined' && Array.isArray(dep('enemyBullets'))) ? dep('enemyBullets').length : 0;
+      const particlesCount = (dep('particles') && typeof dep('particles').activeCount === 'number') ? dep('particles').activeCount : 0;
       const drawCalls = this.drawTracker.lastFrameDrawCalls || 0;
 
       const fpsColor = this.avgFps >= 58 ? '#00ff88' : (this.avgFps >= 45 ? '#f59e0b' : '#ef4444');
@@ -471,22 +486,22 @@
       const W = window.innerWidth || 1280;
       const H = window.innerHeight || 720;
 
-      if (window.enemies && Array.isArray(window.enemies) && typeof window.Enemy !== 'undefined') {
-        const toAdd = Math.max(0, targetEnemies - window.enemies.length);
+      if (dep('enemies') && Array.isArray(dep('enemies')) && typeof window.Enemy !== 'undefined') {
+        const toAdd = Math.max(0, targetEnemies - dep('enemies').length);
         for (let i = 0; i < toAdd; i++) {
           const x = Math.random() * W;
           const y = Math.random() * H;
           try {
             const e = new window.Enemy(x, y, 'scout', 1);
             e.__benchmarkEntity = true;
-            window.enemies.push(e);
+            dep('enemies').push(e);
             spawnedEnemies.push(e);
           } catch (_) {}
         }
       }
 
-      if (window.bullets && Array.isArray(window.bullets) && typeof window.Bullet !== 'undefined') {
-        const toAdd = Math.max(0, targetBullets - window.bullets.length);
+      if (dep('bullets') && Array.isArray(dep('bullets')) && typeof window.Bullet !== 'undefined') {
+        const toAdd = Math.max(0, targetBullets - dep('bullets').length);
         for (let i = 0; i < toAdd; i++) {
           const x = Math.random() * W;
           const y = Math.random() * H;
@@ -494,7 +509,7 @@
             const b = new window.Bullet(x, y, Math.random() * Math.PI * 2, 25, '#00f3ff', 12, false, false);
             b.__benchmarkEntity = true;
             b.life = 9999;
-            window.bullets.push(b);
+            dep('bullets').push(b);
             spawnedBullets.push(b);
           } catch (_) {}
         }
@@ -518,7 +533,7 @@
       });
 
       // 3. Geçici Test Varlıklarını Güvenle Temizle
-      if (window.enemies) {
+      if (dep('enemies')) {
         for (let i = 0; i < spawnedEnemies.length; i++) {
           const e = spawnedEnemies[i];
           if (e) {
@@ -529,16 +544,16 @@
         if (typeof window.compactEnemies === 'function') {
           window.compactEnemies();
         } else {
-          window.enemies = window.enemies.filter(e => !e.__benchmarkEntity);
+          depSet('enemies', dep('enemies').filter(e => !e.__benchmarkEntity));
         }
       }
 
-      if (window.bullets) {
+      if (dep('bullets')) {
         for (let i = 0; i < spawnedBullets.length; i++) {
           const b = spawnedBullets[i];
           if (b && typeof b.destroy === 'function') b.destroy();
         }
-        window.bullets = window.bullets.filter(b => !b.__benchmarkEntity);
+        depSet('bullets', dep('bullets').filter(b => !b.__benchmarkEntity));
       }
 
       // 4. İstatistik Raporu Hesapla

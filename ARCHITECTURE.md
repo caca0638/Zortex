@@ -45,12 +45,13 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 | `npm run test:smoke` | gerçek `app.py` + headless Chromium |
 | `npm run test:boss` | 4 biyom boss'u + faz geçişi probe'u |
 | `npm run test:systems` | 6 olay tipi + füzyon sektörü probe'u |
-| `npm run check:arch` | modül başına global referans bütçesi |
+| `npm run check:arch` | modül başına global referans bütçesi (AST) |
 | `npm run build:web` | `dist/ZORTEX_Cyber_Survivor` + ZIP |
 | `npm run build:exe` | `dist/win-unpacked/Zortex.exe` + self-test |
 
 ## Bilinen teknik borç
 - `index.html` içinde ~15.8k satır inline JS ve 40 sınıf; kademeli olarak modüllere taşınmalı.
+- Ölçüm `tools/arch_report.mjs` ile AST tabanlıdır (parametre/yerel değişken sayılmaz).
 - Modüller arası iletişim hâlâ ağırlıklı olarak global değişkenler üzerinden; `ZortexContext`
   katmanı yeni kod için standart, mevcut modüller kademeli taşınacak.
 - Oyun döngüsü yalnızca smoke test ile doğrulanıyor; modül bazlı entegrasyon testi yok.

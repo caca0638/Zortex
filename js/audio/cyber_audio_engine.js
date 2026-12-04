@@ -18,6 +18,16 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['gameSettings', 'player'].forEach(
+      (n) => ctx.expect(n, 'js/audio/cyber_audio_engine.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+
   class CyberAudioEngine {
     constructor() {
       this.audio = null;          // Reference to game's AudioEngine
@@ -191,7 +201,7 @@
       const ctx = this.ctx;
       const W = window.innerWidth || 1280;
       const H = window.innerHeight || 720;
-      const p = window.player || { x: W / 2, y: H / 2 };
+      const p = dep('player') || { x: W / 2, y: H / 2 };
 
       let panValue = 0;
       let distVol = 1.0;
@@ -247,7 +257,7 @@
      */
     triggerHaptic(profile = 'shot', strength = 1.0) {
       if (typeof window === 'undefined' || !window.navigator || !window.navigator.getGamepads) return;
-      const settings = window.gameSettings || {};
+      const settings = dep('gameSettings') || {};
       if (settings.rumbleEnabled === false || !this.rumbleEnabled) return;
 
       const gamepads = window.navigator.getGamepads();
