@@ -44,6 +44,7 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 | `npm run test:schema` | Python/JS/Electron şema parity |
 | `npm run test:smoke` | gerçek `app.py` + headless Chromium |
 | `npm run test:boss` | 4 biyom boss'u + faz geçişi probe'u |
+| `npm run test:systems` | 6 olay tipi + füzyon sektörü probe'u |
 | `npm run check:arch` | modül başına global referans bütçesi |
 | `npm run build:web` | `dist/ZORTEX_Cyber_Survivor` + ZIP |
 | `npm run build:exe` | `dist/win-unpacked/Zortex.exe` + self-test |

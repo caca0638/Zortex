@@ -7,6 +7,16 @@
 (() => {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['player', 'enemies', 'enemyMines', 'xpGems', 'weaponManager', 'spawnEnemyBullet', 'showEventNotification', 'swapAndPop', 'ZortexGameModes', 'ZortexFX'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/events_enemies_system.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+
   /* ==============================================================
      1. YENİ DÜŞMAN ARKETİPLERİ (Bölüm 8)
      ============================================================== */
@@ -31,15 +41,15 @@
       this.flash = 0;
       this.healTimer = 0;
       this.angle = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (!p || p.hp <= 0) return;
 
       // Oyuncudan 250-400px mesafede durup yaralı dostlarını takip eder
@@ -60,7 +70,7 @@
       this.healTimer += dt;
       if (this.healTimer >= 1.0) {
         this.healTimer = 0;
-        const enemiesList = window.enemies || [];
+        const enemiesList = dep('enemies') || [];
         for (let i = 0; i < enemiesList.length; i++) {
           const e = enemiesList[i];
           if (e && !e.dead && e !== this && e.hp < e.maxHp) {
@@ -99,8 +109,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#10b981', 1);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.7, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#10b981', 1);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.7, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#10b981', 25, 5, 3, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
@@ -165,15 +175,15 @@
       this.flash = 0;
       this.dropTimer = 0;
       this.angle = Math.random() * Math.PI * 2;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (p) {
         this.angle = Math.atan2(p.y - this.y, p.x - this.x);
       }
@@ -184,8 +194,8 @@
       this.dropTimer += dt;
       if (this.dropTimer >= 2.2) {
         this.dropTimer = 0;
-        if (typeof window.EnemyMine === 'function' && window.enemyMines) {
-          window.enemyMines.push(new window.EnemyMine(this.x, this.y));
+        if (typeof window.EnemyMine === 'function' && dep('enemyMines')) {
+          dep('enemyMines').push(new window.EnemyMine(this.x, this.y));
         } else if (typeof particles !== 'undefined') {
           particles.emit(this.x, this.y, '#f97316', 10, 4, 2, 0.5);
         }
@@ -213,8 +223,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#f59e0b', 1);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.8, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#f59e0b', 1);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#f97316', 30, 6, 4, 0.9);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
@@ -274,15 +284,15 @@
       this.dead = false;
       this.flash = 0;
       this.angle = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (p) {
         this.angle = Math.atan2(p.y - this.y, p.x - this.x);
         this.x += Math.cos(this.angle) * this.speed * dt * 60;
@@ -311,14 +321,14 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(this.isMini ? 0.5 : 0.8, this.x, this.y);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(this.isMini ? 0.5 : 0.8, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#a855f7', 20, 5, 3, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
 
       // Ana küre öldüğünde 2 mini küre doğurur
-      if (!this.isMini && Array.isArray(window.enemies)) {
-        window.enemies.push(new SplitterEnemy(this.x - 15, this.y, true));
-        window.enemies.push(new SplitterEnemy(this.x + 15, this.y, true));
+      if (!this.isMini && Array.isArray(dep('enemies'))) {
+        dep('enemies').push(new SplitterEnemy(this.x - 15, this.y, true));
+        dep('enemies').push(new SplitterEnemy(this.x + 15, this.y, true));
       }
     }
 
@@ -373,8 +383,8 @@
       this.flash = 0;
       this.lifeTimer = 14.0; // 14 saniye hayatta kalır
       this.angle = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
@@ -387,7 +397,7 @@
         return;
       }
 
-      const p = window.player;
+      const p = dep('player');
       if (p) {
         // Oyuncudan kaçar
         this.angle = Math.atan2(this.y - p.y, this.x - p.x);
@@ -417,7 +427,7 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (typeof audio !== 'undefined' && audio.playPickup) audio.playPickup();
+      if (dep('audio') && dep('audio').playPickup) audio.playPickup();
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#ffe600', 40, 7, 5, 1.2);
       if (typeof textManager !== 'undefined') textManager.add('⭐ ALTIN DRON İMHA EDİLDİ! +250 HURDA ⭐', this.x, this.y - 30, '#ffe600', 20, 2.0);
 
@@ -491,15 +501,15 @@
       this.aimTimer = 0;
       this.cooldown = 2.5;
       this.angle = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (!p || p.hp <= 0) return;
 
       const dx = p.x - this.x;
@@ -521,10 +531,10 @@
         if (this.cooldown <= 0) {
           this.cooldown = 3.0;
           this.aimTimer = 0;
-          if (typeof window.spawnEnemyBullet === 'function') {
-            window.spawnEnemyBullet(this.x, this.y, this.angle, 12, this.damage);
+          if (typeof dep('spawnEnemyBullet') === 'function') {
+            dep('spawnEnemyBullet')(this.x, this.y, this.angle, 12, this.damage);
           }
-          if (typeof audio !== 'undefined' && audio.playLaser) audio.playLaser();
+          if (dep('audio') && dep('audio').playLaser) audio.playLaser();
           if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#ec4899', 12, 5, 3, 0.4);
         }
       }
@@ -551,7 +561,7 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.8, this.x, this.y);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#ec4899', 25, 5, 3, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
@@ -593,7 +603,7 @@
       g.endFill();
 
       // 4. Telegraph Nişan Çizgisi (Laser Sight with Crosshair Bracket)
-      if (this.cooldown <= 0.8 && window.player) {
+      if (this.cooldown <= 0.8 && dep('player')) {
         const k = this.aimTimer / 0.8;
         const targetX = this.x + cosA * 460;
         const targetY = this.y + sinA * 460;
@@ -624,15 +634,15 @@
       this.dead = false;
       this.flash = 0;
       this.shieldPulse = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (p) {
         const a = Math.atan2(p.y - this.y, p.x - this.x);
         this.x += Math.cos(a) * (this.speed * 0.6) * dt * 60;
@@ -640,7 +650,7 @@
       }
       this.shieldPulse += dt * 3.5;
 
-      const enemiesList = window.enemies || [];
+      const enemiesList = dep('enemies') || [];
       for (let i = 0; i < enemiesList.length; i++) {
         const e = enemiesList[i];
         if (e && !e.dead && e !== this && Math.hypot(e.x - this.x, e.y - this.y) < 180) {
@@ -670,8 +680,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#a855f7', 2);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(1.0, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#a855f7', 2);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.0, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#06b6d4', 35, 6, 4, 1.0);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
       if (typeof addShockwave === 'function') addShockwave(this.x, this.y, 0x06b6d4, 180, 0.4, 4.0);
@@ -738,8 +748,8 @@
       this.eatenXpTotal = 0;
       this.angle = 0;
       this.mouthPulse = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
@@ -750,7 +760,7 @@
 
       let targetGem = null;
       let minDist = 400;
-      const gems = window.xpGems || [];
+      const gems = dep('xpGems') || [];
       for (let i = 0; i < gems.length; i++) {
         const g = gems[i];
         if (g && !g.dead && !g.collected) {
@@ -762,7 +772,7 @@
         }
       }
 
-      const target = targetGem || window.player;
+      const target = targetGem || dep('player');
       if (target) {
         this.angle = Math.atan2(target.y - this.y, target.x - this.x);
         this.x += Math.cos(this.angle) * this.speed * dt * 60;
@@ -801,8 +811,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#c026d3', 2);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.9, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#c026d3', 2);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.9, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#c026d3', 35, 6, 4, 1.0);
 
       const returnGems = Math.max(1, this.eatenCount + 2);
@@ -876,8 +886,8 @@
       this.maxHp = 18;
       this.hp = this.maxHp;
       this.speed = 2.5;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
@@ -893,7 +903,7 @@
       this.x = this.queen.x + Math.cos(this.angleOffset) * this.orbitDist;
       this.y = this.queen.y + Math.sin(this.angleOffset) * this.orbitDist;
 
-      const p = window.player;
+      const p = dep('player');
       if (p && !p.dead && Math.hypot(p.x - this.x, p.y - this.y) < (p.radius || 18) + this.radius) {
         p.takeDamage(8, 'Sürü Yavrusu');
         this.dead = true;
@@ -959,15 +969,15 @@
         const dist = 45 + (i % 2) * 15;
         this.escorts.push(new SwarmDroneChild(this, a, dist));
       }
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (p) {
         this.angle = Math.atan2(p.y - this.y, p.x - this.x);
         this.x += Math.cos(this.angle) * this.speed * dt * 60;
@@ -978,7 +988,7 @@
         const esc = this.escorts[i];
         esc.update(dt);
         if (esc.dead) {
-          if (typeof window.swapAndPop === 'function') window.swapAndPop(this.escorts, i);
+          if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.escorts, i);
           else this.escorts.splice(i, 1);
         }
       }
@@ -1005,8 +1015,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#3b82f6', 2);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(1.2, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#3b82f6', 2);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.2, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#eab308', 45, 8, 5, 1.2);
       if (typeof addShockwave === 'function') addShockwave(this.x, this.y, 0xeab308, 140, 0.35, 3.5);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
@@ -1073,8 +1083,8 @@
       this.visibilityTimer = 0;
       this.isVisible = false;
       this.alpha = 0.2;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
@@ -1089,7 +1099,7 @@
       this.isVisible = (this.visibilityTimer > 2.5);
       this.alpha = this.isVisible ? 0.95 : 0.22;
 
-      const p = window.player;
+      const p = dep('player');
       if (p) {
         const curSpeed = this.isVisible ? this.speed * 1.8 : this.speed * 0.9;
         const angle = Math.atan2(p.y - this.y, p.x - this.x);
@@ -1123,8 +1133,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#818cf8', 2);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(1.0, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#818cf8', 2);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.0, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#818cf8', 35, 7, 4, 1.0);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
@@ -1173,15 +1183,15 @@
       this.flash = 0;
       this.fireTimer = 0;
       this.angle = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (!p || p.hp <= 0) return;
 
       const dx = p.x - this.x;
@@ -1200,19 +1210,19 @@
       this.fireTimer += dt;
       if (this.fireTimer >= 2.4) {
         this.fireTimer = 0;
-        const activeWeapon = (window.weaponManager ? window.weaponManager.activeWeaponId : 'blaster');
-        if (typeof window.spawnEnemyBullet === 'function') {
+        const activeWeapon = (dep('weaponManager') ? dep('weaponManager').activeWeaponId : 'blaster');
+        if (typeof dep('spawnEnemyBullet') === 'function') {
           if (activeWeapon === 'spread') {
             for (let s = -1; s <= 1; s++) {
-              window.spawnEnemyBullet(this.x, this.y, this.angle + s * 0.25, 9, this.damage);
+              dep('spawnEnemyBullet')(this.x, this.y, this.angle + s * 0.25, 9, this.damage);
             }
           } else if (activeWeapon === 'railgun') {
-            window.spawnEnemyBullet(this.x, this.y, this.angle, 15, Math.round(this.damage * 1.5));
+            dep('spawnEnemyBullet')(this.x, this.y, this.angle, 15, Math.round(this.damage * 1.5));
           } else {
-            window.spawnEnemyBullet(this.x, this.y, this.angle, 11, this.damage);
+            dep('spawnEnemyBullet')(this.x, this.y, this.angle, 11, this.damage);
           }
         }
-        if (typeof audio !== 'undefined' && audio.playLaser) audio.playLaser();
+        if (dep('audio') && dep('audio').playLaser) audio.playLaser();
       }
     }
 
@@ -1237,8 +1247,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#e0e7ff', 2);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.8, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#e0e7ff', 2);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#e0e7ff', 30, 6, 4, 0.9);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
@@ -1298,15 +1308,15 @@
       this.dashDx = 0;
       this.dashDy = 0;
       this.angle = 0;
-      if (window.ZortexGameModes && typeof window.ZortexGameModes.applyHeatToEnemy === 'function') {
-        window.ZortexGameModes.applyHeatToEnemy(this);
+      if (dep('ZortexGameModes') && typeof dep('ZortexGameModes').applyHeatToEnemy === 'function') {
+        dep('ZortexGameModes').applyHeatToEnemy(this);
       }
     }
 
     update(dt) {
       if (this.dead) return;
       if (this.flash > 0) this.flash -= dt;
-      const p = window.player;
+      const p = dep('player');
       if (!p || p.hp <= 0) return;
 
       this.stateTimer += dt;
@@ -1328,7 +1338,7 @@
           if (typeof particles !== 'undefined') {
             particles.emit(this.x, this.y, '#f43f5e', 18, 5, 3, 0.5);
           }
-          if (typeof audio !== 'undefined' && audio.playTick) audio.playTick(0.6);
+          if (dep('audio') && dep('audio').playTick) audio.playTick(0.6);
         }
       } else if (this.state === 'telegraph') {
         this.angle = Math.atan2(p.y - this.y, p.x - this.x);
@@ -1337,7 +1347,7 @@
           this.stateTimer = 0;
           this.dashDx = Math.cos(this.angle) * 10.0;
           this.dashDy = Math.sin(this.angle) * 10.0;
-          if (typeof audio !== 'undefined' && audio.playLaser) audio.playLaser();
+          if (dep('audio') && dep('audio').playLaser) audio.playLaser();
         }
       } else if (this.state === 'dash') {
         this.x += this.dashDx * dt * 60;
@@ -1375,8 +1385,8 @@
     die() {
       if (this.dead) return;
       this.dead = true;
-      if (window.ZortexFX && typeof window.ZortexFX.triggerExplosion === 'function') window.ZortexFX.triggerExplosion(this.x, this.y, '#f43f5e', 2);
-      if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(0.8, this.x, this.y);
+      if (dep('ZortexFX') && typeof dep('ZortexFX').triggerExplosion === 'function') dep('ZortexFX').triggerExplosion(this.x, this.y, '#f43f5e', 2);
+      if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(0.8, this.x, this.y);
       if (typeof particles !== 'undefined') particles.emit(this.x, this.y, '#f43f5e', 25, 6, 4, 0.8);
       if (typeof spawnXpGem === 'function') spawnXpGem(this.x, this.y, this.xpValue);
     }
@@ -1470,23 +1480,23 @@
           m.timer -= dt;
           if (m.timer <= 0) {
             // Meteor Çarptı!
-            if (typeof audio !== 'undefined' && audio.playExplosion) audio.playExplosion(1.3, m.x, m.y);
+            if (dep('audio') && dep('audio').playExplosion) audio.playExplosion(1.3, m.x, m.y);
             if (typeof particles !== 'undefined') particles.emit(m.x, m.y, '#ff4400', 40, 8, 5, 1.4);
             if (typeof addShockwave === 'function') addShockwave(m.x, m.y, 0xff4400, 140, 0.35, 4.0);
 
             // Düşman ve oyuncuya alan hasarı
-            const p = window.player;
+            const p = dep('player');
             if (p && Math.hypot(p.x - m.x, p.y - m.y) < 90) {
               p.takeDamage(35);
             }
-            if (Array.isArray(window.enemies)) {
-              for (const e of window.enemies) {
+            if (Array.isArray(dep('enemies'))) {
+              for (const e of dep('enemies')) {
                 if (e && !e.dead && Math.hypot(e.x - m.x, e.y - m.y) < 120) {
                   e.hit(180, true);
                 }
               }
             }
-            if (typeof window.swapAndPop === 'function') window.swapAndPop(this.activeMeteors, i);
+            if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.activeMeteors, i);
             else this.activeMeteors.splice(i, 1);
           }
         }
@@ -1501,8 +1511,8 @@
     }
 
     startEvent(type) {
-      if (typeof audio !== 'undefined' && audio.playWaveAlert) audio.playWaveAlert();
-      const p = window.player;
+      if (dep('audio') && dep('audio').playWaveAlert) audio.playWaveAlert();
+      const p = dep('player');
       const W = window.W || 1280;
       const H = window.H || 720;
       const rng = (typeof gameRng === 'function') ? gameRng : Math.random;
@@ -1537,13 +1547,13 @@
             spawnTimer: 0,
             update: (dt) => {
               this.activeEvent.spawnTimer += dt;
-              if (this.activeEvent.spawnTimer >= 1.2 && Array.isArray(window.enemies)) {
+              if (this.activeEvent.spawnTimer >= 1.2 && Array.isArray(dep('enemies'))) {
                 this.activeEvent.spawnTimer = 0;
                 // Ekran kenarından 15 hızlı scout düşman dizisi
                 for (let k = 0; k < 12; k++) {
                   const ey = (k / 12) * H;
                   if (Math.abs(ey - (p ? p.y : H / 2)) > 90) { // Koridor boşluğu
-                    if (window.Enemy) window.enemies.push(new window.Enemy(-40, ey, 'scout'));
+                    if (window.Enemy) dep('enemies').push(new window.Enemy(-40, ey, 'scout'));
                   }
                 }
               }
@@ -1559,13 +1569,13 @@
             update: () => {}
           };
           // Oyuncunun etrafında 24 düşmanlık çember (1 boşluklu kapı)
-          if (p && Array.isArray(window.enemies) && window.Enemy) {
+          if (p && Array.isArray(dep('enemies')) && window.Enemy) {
             const count = 22;
             const r = 380;
             for (let i = 0; i < count; i++) {
               if (i === 5 || i === 6) continue; // Kaçış kapısı
               const a = (i * Math.PI * 2) / count;
-              window.enemies.push(new window.Enemy(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, 'scout'));
+              dep('enemies').push(new window.Enemy(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, 'scout'));
             }
           }
           break;
@@ -1577,8 +1587,8 @@
             timeLeft: 14.0,
             update: () => {}
           };
-          if (Array.isArray(window.enemies)) {
-            window.enemies.push(new GoldDroneEnemy((p ? p.x : W / 2) + 200, (p ? p.y : H / 2) + 200));
+          if (Array.isArray(dep('enemies'))) {
+            dep('enemies').push(new GoldDroneEnemy((p ? p.x : W / 2) + 200, (p ? p.y : H / 2) + 200));
           }
           break;
 
@@ -1613,14 +1623,14 @@
           break;
       }
 
-      if (typeof window.showEventNotification === 'function' && this.activeEvent) {
-        window.showEventNotification('🌟 ÖZEL KOZMİK OLAY', this.activeEvent.name, 'GÖREVİ TAMAMLAYIN VE ÖDÜLÜ KAZANIN', '#ffe600', 3.5);
+      if (typeof dep('showEventNotification') === 'function' && this.activeEvent) {
+        dep('showEventNotification')('🌟 ÖZEL KOZMİK OLAY', this.activeEvent.name, 'GÖREVİ TAMAMLAYIN VE ÖDÜLÜ KAZANIN', '#ffe600', 3.5);
       }
     }
 
     endEvent() {
-      if (this.activeEvent && typeof window.showEventNotification === 'function') {
-        window.showEventNotification('✨ OLAY BİTTİ', 'KOZMİK OLAY TAMAMLANDI', 'SEKTÖR NORMALE DÖNDÜ', '#00f3ff', 2.5);
+      if (this.activeEvent && typeof dep('showEventNotification') === 'function') {
+        dep('showEventNotification')('✨ OLAY BİTTİ', 'KOZMİK OLAY TAMAMLANDI', 'SEKTÖR NORMALE DÖNDÜ', '#00f3ff', 2.5);
       }
       this.activeEvent = null;
     }

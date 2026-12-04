@@ -49,3 +49,12 @@ olmamasını doğrular.
 ```
 npm run test:boss
 ```
+
+## 6. Sistem probe (`tests/systems_probe.py`)
+Altı zamanlanmış olay tipini (`meteor_shower`, `swarm_wall`, `containment_ring`,
+`gold_drone`, `cyber_storm`, `bonus_room`) başlatır; füzyon sektöründe meteor
+fırtınası ve sektör warp'ını tetikler.
+
+```
+npm run test:systems
+```

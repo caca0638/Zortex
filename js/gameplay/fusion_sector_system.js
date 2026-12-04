@@ -8,6 +8,21 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['player', 'audio', 'particles', 'showEventNotification', 'addShockwave', 'triggerCameraZoom', 'triggerHitStop', 'spawnXpGem', 'gems', 'bullets', 'scraps', 'UPGRADES_POOL', 'swapAndPop'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/fusion_sector_system.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   /* ==========================================================================
      1. SEKTÖR VE BİYOM TANIMLARI
      ========================================================================== */
@@ -104,25 +119,25 @@
         particles.emit(this.x, this.y, '#38bdf8', 12, 4.0, 2.5, 0.35);
         particles.emit(this.x, this.y, '#f59e0b', 6, 3.0, 2.0, 0.25);
       }
-      if (typeof window.addShockwave === 'function') {
-        window.addShockwave(this.x, this.y, 110, 0.28);
+      if (typeof dep('addShockwave') === 'function') {
+        dep('addShockwave')(this.x, this.y, 110, 0.28);
       }
-      if (window.audio && typeof window.audio.playExplosion === 'function') {
-        window.audio.playExplosion(0.8);
+      if (dep('audio') && typeof dep('audio').playExplosion === 'function') {
+        dep('audio').playExplosion(0.8);
       }
 
       // Asteroit kırılınca hurda ve XP saçar
-      if (typeof window.spawnXpGem === 'function') {
-        window.spawnXpGem(this.x - 8, this.y, 5);
-        window.spawnXpGem(this.x + 8, this.y, 5);
+      if (typeof dep('spawnXpGem') === 'function') {
+        dep('spawnXpGem')(this.x - 8, this.y, 5);
+        dep('spawnXpGem')(this.x + 8, this.y, 5);
       } else {
-        const gemList = window.gems || window.xpGems;
+        const gemList = dep('gems') || window.xpGems;
         if (gemList && typeof window.XpGem === 'function') {
           gemList.push(new window.XpGem(this.x - 8, this.y, 15));
           gemList.push(new window.XpGem(this.x + 8, this.y, 15));
         }
       }
-      const scrapList = window.scraps;
+      const scrapList = dep('scraps');
       if (scrapList) {
         if (typeof window.ScrapPickup === 'function') {
           scrapList.push(new window.ScrapPickup(this.x, this.y, 3));
@@ -204,14 +219,14 @@
       this.meteors = [];
       this.nextMeteorTime = 0.5;
 
-      if (typeof window.showEventNotification === 'function') {
-        window.showEventNotification('── ⚠️ METEOR FIRTINASI UYARISI ⚠️ ──', 'KOZMİK GÖKTAŞI GEÇİŞİ BAŞLADI!', 'GÖKTAŞI ÇARPIŞMALARINDAN KAÇININ', '#f97316', 3.5);
+      if (typeof dep('showEventNotification') === 'function') {
+        dep('showEventNotification')('── ⚠️ METEOR FIRTINASI UYARISI ⚠️ ──', 'KOZMİK GÖKTAŞI GEÇİŞİ BAŞLADI!', 'GÖKTAŞI ÇARPIŞMALARINDAN KAÇININ', '#f97316', 3.5);
       }
       if (typeof window.screenShake !== 'undefined') {
-        window.screenShake = Math.max(window.screenShake || 0, 16);
+        depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 16));
       }
-      if (window.audio && typeof window.audio.playExplosion === 'function') {
-        window.audio.playExplosion(1.5);
+      if (dep('audio') && typeof dep('audio').playExplosion === 'function') {
+        dep('audio').playExplosion(1.5);
       }
     }
 
@@ -349,12 +364,12 @@
     }
 
     triggerSectorWarp(sector, W, H) {
-      if (typeof window.showEventNotification === 'function') {
-        window.showEventNotification('🌌 YENİ SEKTÖR', sector.name, sector.subtitle || 'SEKTÖR ABLUKA PROTOKOLÜ', sector.tintHex || '#38bdf8', 3.8);
+      if (typeof dep('showEventNotification') === 'function') {
+        dep('showEventNotification')('🌌 YENİ SEKTÖR', sector.name, sector.subtitle || 'SEKTÖR ABLUKA PROTOKOLÜ', sector.tintHex || '#38bdf8', 3.8);
       }
-      if (typeof window.triggerCameraZoom === 'function') window.triggerCameraZoom(0.06);
-      if (typeof window.triggerHitStop === 'function') window.triggerHitStop(0.18);
-      if (typeof window.screenShake !== 'undefined') window.screenShake = Math.max(window.screenShake || 0, 16);
+      if (typeof dep('triggerCameraZoom') === 'function') dep('triggerCameraZoom')(0.06);
+      if (typeof dep('triggerHitStop') === 'function') dep('triggerHitStop')(0.18);
+      depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 16));
 
       // Sektör atmosferik nebula renk tonlaması (AAA Biome Palette)
       if (typeof pixiNebulaContainer !== 'undefined' && pixiNebulaContainer && pixiNebulaContainer.children) {
@@ -378,7 +393,7 @@
      * Efsanevi Füzyon Yetenek Kartlarını UPGRADES_POOL'a Kaydeder
      */
     registerFusionUpgrades() {
-      if (typeof window.UPGRADES_POOL === 'undefined') return;
+      if (typeof dep('UPGRADES_POOL') === 'undefined') return;
 
       const fusions = [
         {
@@ -389,10 +404,10 @@
           rarity: 'mythic',
           isEvolution: true,
           isFusion: true,
-          owned: () => window.player && window.player.hasAbsoluteZero,
-          condition: () => window.player && (window.player.hasGatlingLaser && (window.player.hasGlacierLance || window.player.hasCryoFrost)),
+          owned: () => dep('player') && dep('player').hasAbsoluteZero,
+          condition: () => dep('player') && (dep('player').hasGatlingLaser && (dep('player').hasGlacierLance || dep('player').hasCryoFrost)),
           apply: () => {
-            const p = window.player;
+            const p = dep('player');
             if (!p) return;
             p.hasAbsoluteZero = true;
             p.hasGatlingLaser = true;
@@ -409,10 +424,10 @@
           rarity: 'mythic',
           isEvolution: true,
           isFusion: true,
-          owned: () => window.player && window.player.hasClusterNova,
-          condition: () => window.player && (window.player.hasSupernovaCore && (window.player.hasMultiShot || window.player.activeWeaponId === 'spread')),
+          owned: () => dep('player') && dep('player').hasClusterNova,
+          condition: () => dep('player') && (dep('player').hasSupernovaCore && (dep('player').hasMultiShot || dep('player').activeWeaponId === 'spread')),
           apply: () => {
-            const p = window.player;
+            const p = dep('player');
             if (!p) return;
             p.hasClusterNova = true;
             p.hasSupernovaCore = true;
@@ -427,10 +442,10 @@
           rarity: 'mythic',
           isEvolution: true,
           isFusion: true,
-          owned: () => window.player && window.player.hasVoidTempest,
-          condition: () => window.player && (window.player.hasThunderTempest && (window.player.activeWeaponId === 'railgun' || window.player.pierceCount > 0)),
+          owned: () => dep('player') && dep('player').hasVoidTempest,
+          condition: () => dep('player') && (dep('player').hasThunderTempest && (dep('player').activeWeaponId === 'railgun' || dep('player').pierceCount > 0)),
           apply: () => {
-            const p = window.player;
+            const p = dep('player');
             if (!p) return;
             p.hasVoidTempest = true;
             p.hasThunderTempest = true;
@@ -440,25 +455,25 @@
       ];
 
       for (let f of fusions) {
-        if (!window.UPGRADES_POOL.some(u => u.id === f.id)) {
-          window.UPGRADES_POOL.push(f);
+        if (!dep('UPGRADES_POOL').some(u => u.id === f.id)) {
+          dep('UPGRADES_POOL').push(f);
         }
       }
     }
 
     triggerFusionCelebration(fusionName, color = '#00f3ff') {
-      if (typeof window.triggerHitStop === 'function') window.triggerHitStop(0.28);
-      if (typeof window.triggerCameraZoom === 'function') window.triggerCameraZoom(0.09);
-      if (typeof window.screenShake !== 'undefined') window.screenShake = Math.max(window.screenShake || 0, 26);
-      if (window.audio && typeof window.audio.playExplosion === 'function') window.audio.playExplosion(2.2);
+      if (typeof dep('triggerHitStop') === 'function') dep('triggerHitStop')(0.28);
+      if (typeof dep('triggerCameraZoom') === 'function') dep('triggerCameraZoom')(0.09);
+      depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 26));
+      if (dep('audio') && typeof dep('audio').playExplosion === 'function') dep('audio').playExplosion(2.2);
 
-      const p = window.player;
-      if (p && typeof window.addShockwave === 'function') {
-        window.addShockwave(p.x, p.y, 280, 0.45);
+      const p = dep('player');
+      if (p && typeof dep('addShockwave') === 'function') {
+        dep('addShockwave')(p.x, p.y, 280, 0.45);
       }
 
-      if (typeof window.showEventNotification === 'function') {
-        window.showEventNotification('⚡ EFSANEVİ SİLAH FÜZYONU ⚡', fusionName, 'FÜZYON SİLAH SİSTEMİ TAM GÜÇ DEVREDE', color, 4.0);
+      if (typeof dep('showEventNotification') === 'function') {
+        dep('showEventNotification')('⚡ EFSANEVİ SİLAH FÜZYONU ⚡', fusionName, 'FÜZYON SİLAH SİSTEMİ TAM GÜÇ DEVREDE', color, 4.0);
       }
     }
 
@@ -539,12 +554,12 @@
      * Absolute Zero Özel Shatter Patlaması (Düşman Öldüğünde)
      */
     onEnemyKilled(enemy) {
-      const p = window.player;
+      const p = dep('player');
       if (!p || !p.hasAbsoluteZero || !enemy) return;
 
       // 8 Yöne Sekonder Buz Şarapneli Fırlat
       const BulletClass = window.Bullet;
-      const bList = window.bullets;
+      const bList = dep('bullets');
       if (BulletClass && bList) {
         for (let s = 0; s < 8; s++) {
           const ang = (s * Math.PI * 2) / 8;
@@ -558,8 +573,8 @@
       if (typeof particles !== 'undefined' && particles.emit) {
         particles.emit(enemy.x, enemy.y, '#00f3ff', 16, 4.0, 3.0, 0.3);
       }
-      if (typeof window.addShockwave === 'function') {
-        window.addShockwave(enemy.x, enemy.y, 0x00f3ff, 95, 0.25, 2.8);
+      if (typeof dep('addShockwave') === 'function') {
+        dep('addShockwave')(enemy.x, enemy.y, 0x00f3ff, 95, 0.25, 2.8);
       }
     }
 
@@ -578,7 +593,7 @@
         ast.update(dt, W, H);
         ast.draw(this.asteroidGraphics);
         if (ast.dead) {
-          if (typeof window.swapAndPop === 'function') window.swapAndPop(this.asteroids, i);
+          if (typeof dep('swapAndPop') === 'function') dep('swapAndPop')(this.asteroids, i);
           else this.asteroids.splice(i, 1);
         }
       }
@@ -609,11 +624,11 @@
         this.toxicCloudTimer += dt;
         if (this.toxicCloudTimer >= 3.5) {
           this.toxicCloudTimer = 0;
-          if (window.particles && typeof window.particles.emit === 'function') {
+          if (dep('particles') && typeof dep('particles').emit === 'function') {
             const rx = 100 + Math.random() * (W - 200);
             const ry = 100 + Math.random() * (H - 200);
-            window.particles.emit(rx, ry, '#10b981', 18, 3.5, 3.0, 1.2);
-            window.particles.emit(rx, ry, '#a855f7', 14, 4.0, 2.5, 1.2);
+            dep('particles').emit(rx, ry, '#10b981', 18, 3.5, 3.0, 1.2);
+            dep('particles').emit(rx, ry, '#a855f7', 14, 4.0, 2.5, 1.2);
           }
         }
       }

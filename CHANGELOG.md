@@ -1,5 +1,17 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.4 — Olay ve Füzyon Modülleri
+
+### Mimari
+- `fusion_sector_system.js`: 94 → **57** global referans (67 okuma context'e taşındı).
+- `events_enemies_system.js`: 137 → **109** global referans (107 okuma context'e taşındı).
+- Toplam global referans 1.082 → **1.017**.
+
+### Doğrulama
+- `npm test` tam PASS; `boss_probe` 4 boss + faz geçişi PASS.
+- Yeni `tests/systems_probe.py`: 6 olay tipi + füzyon sektörü (meteor, warp) PASS.
+- `events_enemies_system` içindeki 17 `typeof audio` koruması `dep('audio')`'ya taşındı.
+
 ## 1.1.3 — Bağımlılık Katmanı Genişletme
 
 ### Mimari

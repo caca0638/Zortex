@@ -62,12 +62,12 @@
       "window": 67
     },
     "js/gameplay/events_enemies_system.js": {
-      "global_refs": 137,
-      "window": 134
+      "global_refs": 109,
+      "window": 28
     },
     "js/gameplay/fusion_sector_system.js": {
-      "global_refs": 94,
-      "window": 88
+      "global_refs": 57,
+      "window": 14
     },
     "js/gameplay/gamemode_audio_system.js": {
       "global_refs": 46,
