@@ -7,9 +7,10 @@ Yayın kopyası yalnızca `python tools/build_release.py` ile üretilir; elle d�
 - [ ] `npm run lint` → 0 hata
 - [ ] `npm run check` → `PASS`
 - [ ] `npm run check:arch` → `PASS`
-- [ ] `npm run test:unit` → 18/18
+- [ ] `npm run test:unit` → 20/20
 - [ ] `npm run test:schema` → `PASS (14 fixture)`
 - [ ] `npm run test:smoke` → `PASS`
+- [ ] `npm run test:boss` → `PASS` (4 boss, faz 1→2→3)
 - [ ] `npm run test:smoke -- --dir ../dist/ZORTEX_Cyber_Survivor` → `PASS`
 
 ## 2. Build

@@ -8,6 +8,21 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['audio', 'particles', 'player', 'enemies', 'textManager', 'wave', 'addShockwave'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/biome_bosses.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   class BiomeBossManager {
     constructor() {
       this.activeBoss = null;
@@ -75,7 +90,7 @@
         }
 
         behavior(dt) {
-          const p = window.player;
+          const p = dep('player');
           if (!p || !this.master || this.master.dead) {
             this.hp = 0;
             this.dead = true;
@@ -158,22 +173,22 @@
       boss.color = '#38bdf8';
       boss.radius = 46;
       boss.speed = 1.1;
-      boss.maxHp = 1800 + (window.wave || 3) * 450;
+      boss.maxHp = 1800 + (dep('wave') || 3) * 450;
       boss.hp = boss.maxHp;
       boss.spawnerTimer = 3.5;
       boss.stingerTimer = 1.2;
       boss.podsDestroyed = 0;
 
       // 2 Adet Dış Kovan Kuluçka Podu (Hatchery Pods)
-      if (window.HatcheryPodPart && window.enemies) {
+      if (window.HatcheryPodPart && dep('enemies')) {
         const pod1 = new window.HatcheryPodPart(boss, -42, 0, 'Sol Kuluçka Podu');
         const pod2 = new window.HatcheryPodPart(boss, 42, 0, 'Sağ Kuluçka Podu');
         this.bossSubsystems.push(pod1, pod2);
-        window.enemies.push(pod1, pod2);
+        dep('enemies').push(pod1, pod2);
       }
 
       boss.customBehavior = (dt) => {
-        const p = window.player;
+        const p = dep('player');
         if (!p) return;
         const dtNorm = dt * 60;
         const dx = p.x - boss.x;
@@ -195,14 +210,14 @@
         if (boss.spawnerTimer <= 0) {
           boss.spawnerTimer = boss.phase === 3 ? 2.5 : 4.0;
           // 2 adet Swarm Drone veya Larva yumurtası doğur
-          if (window.enemies && window.SwarmDroneEnemy) {
+          if (dep('enemies') && window.SwarmDroneEnemy) {
             for (let i = -1; i <= 1; i += 2) {
               const sx = boss.x + i * 35;
               const sy = boss.y + 20;
-              window.enemies.push(new window.SwarmDroneEnemy(sx, sy));
+              dep('enemies').push(new window.SwarmDroneEnemy(sx, sy));
             }
-            if (window.audio && typeof window.audio.playZap === 'function') {
-              window.audio.playZap();
+            if (dep('audio') && typeof dep('audio').playZap === 'function') {
+              dep('audio').playZap();
             }
           }
         }
@@ -219,8 +234,8 @@
               const offset = (i - Math.floor(spreadCount / 2)) * 0.22;
               bulletList.push(new window.EnemyBullet(boss.x, boss.y, angle + offset, 5.2, 16, '#00f3ff'));
             }
-            if (window.audio && typeof window.audio.playLaser === 'function') {
-              window.audio.playLaser(0.6, boss.x, boss.y);
+            if (dep('audio') && typeof dep('audio').playLaser === 'function') {
+              dep('audio').playLaser(0.6, boss.x, boss.y);
             }
           }
         }
@@ -238,7 +253,7 @@
       boss.color = '#c084fc';
       boss.radius = 42;
       boss.speed = 2.4;
-      boss.maxHp = 2600 + (window.wave || 6) * 550;
+      boss.maxHp = 2600 + (dep('wave') || 6) * 550;
       boss.hp = boss.maxHp;
       boss.dashTimer = 2.8;
       boss.blinkTimer = 5.2;
@@ -247,7 +262,7 @@
       boss.clonesSpawned = false;
 
       boss.customBehavior = (dt) => {
-        const p = window.player;
+        const p = dep('player');
         if (!p) return;
         const dtNorm = dt * 60;
         const dx = p.x - boss.x;
@@ -257,12 +272,12 @@
         // FAZ 3: Klon Üretimi (%35 can altına inince 2 adet gölge klonu yaratır)
         if (boss.phase === 3 && !boss.clonesSpawned) {
           boss.clonesSpawned = true;
-          if (window.enemies && window.ShadowDecoyClone) {
+          if (dep('enemies') && window.ShadowDecoyClone) {
             const clone1 = new window.ShadowDecoyClone(boss.x - 60, boss.y - 40, boss);
             const clone2 = new window.ShadowDecoyClone(boss.x + 60, boss.y + 40, boss);
-            window.enemies.push(clone1, clone2);
-            if (window.textManager) {
-              window.textManager.add('⚠️ GÖLGE KLONLARI AYRILDI!', boss.x, boss.y - 50, '#d946ef', 20, 2.2);
+            dep('enemies').push(clone1, clone2);
+            if (dep('textManager')) {
+              dep('textManager').add('⚠️ GÖLGE KLONLARI AYRILDI!', boss.x, boss.y - 50, '#d946ef', 20, 2.2);
             }
           }
         }
@@ -281,10 +296,10 @@
             const behindAngle = p.angle || angle;
             boss.x = p.x - Math.cos(behindAngle) * 140;
             boss.y = p.y - Math.sin(behindAngle) * 140;
-            if (window.audio && typeof window.audio.playExplosion === 'function') {
-              window.audio.playExplosion(0.9, boss.x, boss.y);
+            if (dep('audio') && typeof dep('audio').playExplosion === 'function') {
+              dep('audio').playExplosion(0.9, boss.x, boss.y);
             }
-            if (window.screenShake !== 'undefined') window.screenShake = Math.max(window.screenShake, 8);
+            depSet('screenShake', Math.max(dep('screenShake', 0), 8));
             // Anlık 3'lü plazma atışı
             const bulletList = window.enemyBullets || [];
             if (window.EnemyBullet) {
@@ -316,11 +331,11 @@
           boss.dashTimer = boss.phase === 3 ? 1.8 : 2.8;
           boss.x += Math.cos(angle) * 110;
           boss.y += Math.sin(angle) * 110;
-          if (window.particles && typeof window.particles.emit === 'function') {
-            window.particles.emit(boss.x, boss.y, '#c084fc', 8, 12, 4);
+          if (dep('particles') && typeof dep('particles').emit === 'function') {
+            dep('particles').emit(boss.x, boss.y, '#c084fc', 8, 12, 4);
           }
-          if (window.audio && typeof window.audio.playZap === 'function') {
-            window.audio.playZap();
+          if (dep('audio') && typeof dep('audio').playZap === 'function') {
+            dep('audio').playZap();
           }
         }
       };
@@ -337,7 +352,7 @@
       boss.color = '#f97316';
       boss.radius = 50;
       boss.speed = 0.65;
-      boss.maxHp = 3600 + (window.wave || 9) * 650;
+      boss.maxHp = 3600 + (dep('wave') || 9) * 650;
       boss.hp = boss.maxHp;
       boss.rotAngle = 0;
       boss.rotSpeed = 0.85;
@@ -346,7 +361,7 @@
       boss.overloadCooldown = 12.0;
 
       boss.customBehavior = (dt) => {
-        const p = window.player;
+        const p = dep('player');
         if (!p) return;
         const dtNorm = dt * 60;
         const dx = p.x - boss.x;
@@ -362,8 +377,8 @@
           boss.overloadTimer -= dt;
           boss.invulnerableTimer = 0;
           if (this.hazardGraphics) this.hazardGraphics.clear();
-          if (window.particles && Math.random() < 0.4) {
-            window.particles.emit(boss.x, boss.y, '#ef4444', 3, 6, 2);
+          if (dep('particles') && Math.random() < 0.4) {
+            dep('particles').emit(boss.x, boss.y, '#ef4444', 3, 6, 2);
           }
           return;
         }
@@ -372,11 +387,11 @@
         if (boss.overloadCooldown <= 0 && boss.phase >= 2) {
           boss.overloadCooldown = 14.0;
           boss.overloadTimer = 5.0; // 5 saniye açık zayıf nokta!
-          if (window.textManager) {
-            window.textManager.add('⚡ ÇEKİRDEK AŞIRI YÜK: SAVUNMASIZ PENCERE (5s)! ⚡', boss.x, boss.y - 65, '#ffe600', 22, 3.2);
+          if (dep('textManager')) {
+            dep('textManager').add('⚡ ÇEKİRDEK AŞIRI YÜK: SAVUNMASIZ PENCERE (5s)! ⚡', boss.x, boss.y - 65, '#ffe600', 22, 3.2);
           }
-          if (window.audio && typeof window.audio.playExplosion === 'function') {
-            window.audio.playExplosion(1.5, boss.x, boss.y);
+          if (dep('audio') && typeof dep('audio').playExplosion === 'function') {
+            dep('audio').playExplosion(1.5, boss.x, boss.y);
           }
           return;
         }
@@ -404,8 +419,8 @@
               if (typeof p.takeDamage === 'function') {
                 p.takeDamage(18);
               }
-              if (window.audio && typeof window.audio.playZap === 'function') {
-                window.audio.playZap();
+              if (dep('audio') && typeof dep('audio').playZap === 'function') {
+                dep('audio').playZap();
               }
             }
           }
@@ -422,8 +437,8 @@
               const a = (i * Math.PI * 2) / count + boss.rotAngle;
               bulletList.push(new window.EnemyBullet(boss.x, boss.y, a, 4.2, 14, '#ff7700'));
             }
-            if (window.audio && typeof window.audio.playLaser === 'function') {
-              window.audio.playLaser(0.5, boss.x, boss.y);
+            if (dep('audio') && typeof dep('audio').playLaser === 'function') {
+              dep('audio').playLaser(0.5, boss.x, boss.y);
             }
           }
         }
@@ -441,14 +456,14 @@
       boss.color = '#ef4444';
       boss.radius = 52;
       boss.speed = 1.25;
-      boss.maxHp = 4800 + (window.wave || 10) * 800;
+      boss.maxHp = 4800 + (dep('wave') || 10) * 800;
       boss.hp = boss.maxHp;
 
-      if (window.BossTurretPart && window.enemies) {
+      if (window.BossTurretPart && dep('enemies')) {
         const leftTurret = new window.BossTurretPart(boss, -38, -20, 'Sol Plazma Tareti');
         const rightTurret = new window.BossTurretPart(boss, 38, -20, 'Sağ Plazma Tareti');
         this.bossSubsystems.push(leftTurret, rightTurret);
-        window.enemies.push(leftTurret, rightTurret);
+        dep('enemies').push(leftTurret, rightTurret);
       }
     }
 
@@ -456,8 +471,8 @@
       try {
         // Not: 144Hz kesintisiz akıcılık için yapay hitStop dondurması kaldırılmıştır (0 micro-stutter)
         if (typeof window.triggerCameraZoom === 'function') window.triggerCameraZoom(0.08);
-        if (typeof window.screenShake !== 'undefined') window.screenShake = Math.max(window.screenShake || 0, 24);
-        if (window.audio && typeof window.audio.playExplosion === 'function') window.audio.playExplosion(2.4);
+        depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 24));
+        if (dep('audio') && typeof dep('audio').playExplosion === 'function') dep('audio').playExplosion(2.4);
 
         if (typeof window.showBossNotification === 'function') {
           window.showBossNotification('⚠️ KRİTİK TEHDİT TESPİT EDİLDİ ⚠️', bossName, subtitle, '#ef4444');

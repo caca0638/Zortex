@@ -22,10 +22,26 @@ GLOBALS = r"\b(player|enemies|bullets|gameState|score|kills|wave|particles|audio
 DEFAULT_MAX_GLOBAL_REFS = 40
 
 
+def strip_noise(text: str) -> str:
+    """Yorumlari ve metin sabitlerini kaldirir.
+
+    Boylece `dep('audio')` gibi erisimler global referans sayilmaz; yalnizca
+    gercek degisken erisimleri olculur. Template literal icindeki `${...}`
+    ifadeleri de birlikte kaldirilir (kucuk bir undercount, bilincli tercih).
+    """
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"(?m)//.*$", "", text)
+    text = re.sub(r"'(?:\\.|[^'\\])*'", "''", text)
+    text = re.sub(r'"(?:\\.|[^"\\])*"', '""', text)
+    text = re.sub(r"`(?:\\.|[^`\\])*`", "``", text)
+    return text
+
+
 def analyze(path: Path):
-    text = path.read_text(encoding="utf-8", errors="replace")
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    text = strip_noise(raw)
     return {
-        "lines": text.count("\n") + 1,
+        "lines": raw.count("\n") + 1,
         "window": len(re.findall(r"\bwindow\.", text)),
         "global_refs": len(re.findall(GLOBALS, text)),
     }
@@ -53,10 +69,9 @@ def main():
         BUDGET_FILE.parent.mkdir(parents=True, exist_ok=True)
         payload = {"$comment": "Global referans tavanı; tools/arch_report.py --update ile güncellenir.", "modules": {}}
         for rel, m in metrics.items():
-            prev = budgets.get(rel, {})
             payload["modules"][rel] = {
-                "global_refs": max(m["global_refs"], prev.get("global_refs", 0)),
-                "window": max(m["window"], prev.get("window", 0)),
+                "global_refs": m["global_refs"],
+                "window": m["window"],
             }
         BUDGET_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"[+] Bütçe güncellendi: {BUDGET_FILE}")

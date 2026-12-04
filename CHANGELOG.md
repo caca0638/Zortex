@@ -1,5 +1,21 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.3 — Bağımlılık Katmanı Genişletme
+
+### Mimari
+- `ZortexContext`'e `expect()` / `set()` / `missing()` eklendi. `get()` artık bildirilen
+  ama bulunamayan bağımlılık için **bir kez** uyarı veriyor (sessiz `undefined` yok).
+- `biome_bosses.js`: 50 → **5** global referans (`dep`/`depSet` erişimi).
+- `enemy_registry.js`: 52 → **31** global referans.
+- `tools/arch_report.py` artık yorum ve metin sabitlerini ayıklıyor; `dep('audio')` gibi
+  erişimler global referans sayılmıyor. `--update` bütçeyi mevcut değere **eşitliyor**
+  (eskiden yalnızca büyütebiliyordu, bütçe asla sıkılaşmıyordu).
+
+### Testler
+- `tests/boss_probe.py`: 4 biyom boss'unu gerçekten spawn eder, faz 1→2→3 geçişini
+  doğrular, sayfa hatası ve context uyarısı olmadığını kontrol eder.
+- Unit test 18 → **20** (`set`, `expect`/`missing`/uyarı davranışı).
+
 ## 1.1.2 — Lint ve Bağımlılık Katmanı
 
 ### Araçlar

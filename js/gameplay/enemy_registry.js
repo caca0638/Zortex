@@ -8,6 +8,21 @@
 (function() {
   'use strict';
 
+  // [CONTEXT] Bagimliliklar tek noktadan okunur (dogrudan global erisim yerine).
+  const ctx = window.ZortexContext;
+  if (ctx) {
+    ['audio', 'particles', 'player', 'enemies', 'textManager', 'wave', 'addShockwave'].forEach(
+      (n) => ctx.expect(n, 'js/gameplay/enemy_registry.js')
+    );
+  }
+  const dep = (name, fallback) =>
+    ctx ? ctx.get(name, fallback) : (typeof window[name] !== 'undefined' ? window[name] : fallback);
+  const depSet = (name, value) => {
+    if (ctx) ctx.set(name, value);
+    else window[name] = value;
+    return value;
+  };
+
   class EnemyRegistry {
     constructor() {
       this.app = null;
@@ -206,7 +221,7 @@
         }
 
         behavior(dt) {
-          const p = window.player;
+          const p = dep('player');
           if (!p || p.hp <= 0) return;
           const dtNorm = dt * 60;
 
@@ -251,8 +266,8 @@
               window.enemyBullets.push(new window.EnemyBullet(this.x, this.y, this.angle, 15.5, 32, '#ff0033'));
             }
 
-            if (window.audio && typeof window.audio.playLaser === 'function') {
-              window.audio.playLaser(1.4, this.x, this.y);
+            if (dep('audio') && typeof dep('audio').playLaser === 'function') {
+              dep('audio').playLaser(1.4, this.x, this.y);
             }
 
             if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
@@ -283,7 +298,7 @@
         }
 
         behavior(dt) {
-          const p = window.player;
+          const p = dep('player');
           if (!p || p.hp <= 0) return;
           const dtNorm = dt * 60;
 
@@ -376,8 +391,8 @@
           }
           this.linkedAllies = [];
 
-          if (typeof window.addShockwave === 'function') {
-            window.addShockwave(this.x, this.y, 160, 0.35);
+          if (typeof dep('addShockwave') === 'function') {
+            dep('addShockwave')(this.x, this.y, 160, 0.35);
           }
           super.die();
         }
@@ -404,7 +419,7 @@
         }
 
         behavior(dt) {
-          const p = window.player;
+          const p = dep('player');
           if (!p || p.hp <= 0) return;
           const dtNorm = dt * 60;
 
@@ -423,18 +438,18 @@
           if (this.hp <= this.maxHp * 0.5 && !this.halfHpBurstDone) {
             this.halfHpBurstDone = true;
             this.releaseDrones(3);
-            if (window.audio && typeof window.audio.playZap === 'function') window.audio.playZap(this.x, this.y);
+            if (dep('audio') && typeof dep('audio').playZap === 'function') dep('audio').playZap(this.x, this.y);
           }
         }
 
         releaseDrones(count = 2) {
-          if (typeof window.SwarmDroneEnemy !== 'function' || !window.enemies) return;
+          if (typeof window.SwarmDroneEnemy !== 'function' || !dep('enemies')) return;
           for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
             const sx = this.x + Math.cos(angle) * 30;
             const sy = this.y + Math.sin(angle) * 30;
             const drone = new window.SwarmDroneEnemy(sx, sy);
-            window.enemies.push(drone);
+            dep('enemies').push(drone);
             if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
               particles.emit(sx, sy, '#f59e0b', 4, 2.5, 2.0, 0.2);
             }
@@ -444,8 +459,8 @@
         die() {
           // Ölürken son çare 4 drone saçar
           this.releaseDrones(4);
-          if (typeof window.addShockwave === 'function') {
-            window.addShockwave(this.x, this.y, 180, 0.4);
+          if (typeof dep('addShockwave') === 'function') {
+            dep('addShockwave')(this.x, this.y, 180, 0.4);
           }
           super.die();
         }
@@ -472,7 +487,7 @@
         }
 
         behavior(dt) {
-          const p = window.player;
+          const p = dep('player');
           if (!p || p.hp <= 0) return;
           const dtNorm = dt * 60;
 
@@ -534,8 +549,8 @@
               const gem = new window.XpGem(this.x + Math.cos(ang) * r, this.y + Math.sin(ang) * r, valPerGem);
               gemList.push(gem);
             }
-            if (window.textManager && typeof window.textManager.add === 'function') {
-              window.textManager.add(`+${bonusXp} SİFON BONUSU! ✨`, this.x, this.y - 28, '#ec4899', 16, 1.2);
+            if (dep('textManager') && typeof dep('textManager').add === 'function') {
+              dep('textManager').add(`+${bonusXp} SİFON BONUSU! ✨`, this.x, this.y - 28, '#ec4899', 16, 1.2);
             }
           }
           super.die();
@@ -574,7 +589,7 @@
           this.x = this.boss.x + (this.offsetX * cosA - this.offsetY * sinA);
           this.y = this.boss.y + (this.offsetX * sinA + this.offsetY * cosA);
 
-          const p = window.player;
+          const p = dep('player');
           if (p && p.hp > 0) {
             this.angle = Math.atan2(p.y - this.y, p.x - this.x);
           }
@@ -585,7 +600,7 @@
             this.shootTimer = 2.6 + Math.random() * 0.6;
             if (typeof window.EnemyBullet === 'function' && window.enemyBullets) {
               window.enemyBullets.push(new window.EnemyBullet(this.x, this.y, this.angle, 6.2, 18, '#ff0055'));
-              if (window.audio && typeof window.audio.playLaser === 'function') window.audio.playLaser(0.8, this.x, this.y);
+              if (dep('audio') && typeof dep('audio').playLaser === 'function') dep('audio').playLaser(0.8, this.x, this.y);
             }
           }
         }
@@ -595,12 +610,12 @@
           if (this.boss && !this.boss.dead) {
             const shockDmg = Math.round(this.boss.maxHp * 0.10);
             this.boss.hp = Math.max(1, this.boss.hp - shockDmg);
-            if (window.textManager && typeof window.textManager.add === 'function') {
-              window.textManager.add(`💥 ${this.label.toUpperCase()} İMHA EDİLDİ! (-${shockDmg})`, this.x, this.y - 25, '#ffe600', 16, 1.8);
+            if (dep('textManager') && typeof dep('textManager').add === 'function') {
+              dep('textManager').add(`💥 ${this.label.toUpperCase()} İMHA EDİLDİ! (-${shockDmg})`, this.x, this.y - 25, '#ffe600', 16, 1.8);
             }
             if (typeof window.triggerTrauma === 'function') window.triggerTrauma(0.18);
-            if (typeof window.screenShake !== 'undefined') window.screenShake = 0;
-            if (typeof window.addShockwave === 'function') window.addShockwave(this.x, this.y, 220, 0.4);
+            depSet('screenShake', 0);
+            if (typeof dep('addShockwave') === 'function') dep('addShockwave')(this.x, this.y, 220, 0.4);
           }
           super.die();
         }
@@ -694,11 +709,11 @@
       this.triggerBossIntro('OMEGA DREADNOUGHT');
 
       // Parçalanabilir Boss Alt Sistemleri Ekle
-      if (window.BossTurretPart && window.enemies) {
+      if (window.BossTurretPart && dep('enemies')) {
         const leftTurret = new window.BossTurretPart(boss, -36, -18, 'Sol Plazma Tareti');
         const rightTurret = new window.BossTurretPart(boss, 36, -18, 'Sağ Plazma Tareti');
         this.bossSubsystems.push(leftTurret, rightTurret);
-        window.enemies.push(leftTurret, rightTurret);
+        dep('enemies').push(leftTurret, rightTurret);
       }
     }
 
@@ -709,8 +724,8 @@
       try {
         // Not: 144Hz kesintisiz akıcılık için yapay hitStop dondurması kaldırılmıştır (0 micro-stutter)
         if (typeof window.triggerCameraZoom === 'function') window.triggerCameraZoom(0.08);
-        if (typeof window.screenShake !== 'undefined') window.screenShake = Math.max(window.screenShake || 0, 24);
-        if (window.audio && typeof window.audio.playExplosion === 'function') window.audio.playExplosion(2.4);
+        depSet('screenShake', Math.max(dep('screenShake', 0) || 0, 24));
+        if (dep('audio') && typeof dep('audio').playExplosion === 'function') dep('audio').playExplosion(2.4);
 
         if (typeof window.showBossNotification === 'function') {
           window.showBossNotification('⚠️ KRİTİK TEHDİT TESPİT EDİLDİ ⚠️', bossName, 'SEKTÖR ABLUKA PROTOKOLÜ DEVREDE', '#ef4444');

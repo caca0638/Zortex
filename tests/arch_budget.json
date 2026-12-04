@@ -2,23 +2,23 @@
   "$comment": "Global referans tavanı; tools/arch_report.py --update ile güncellenir.",
   "modules": {
     "js/audio/audio_broker.js": {
-      "global_refs": 62,
+      "global_refs": 6,
       "window": 11
     },
     "js/audio/cyber_audio_engine.js": {
-      "global_refs": 68,
-      "window": 17
+      "global_refs": 63,
+      "window": 16
     },
     "js/core/asset_loader_core.js": {
       "global_refs": 6,
       "window": 6
     },
     "js/core/camera_system.js": {
-      "global_refs": 17,
+      "global_refs": 15,
       "window": 7
     },
     "js/core/crazygames_sdk.js": {
-      "global_refs": 10,
+      "global_refs": 8,
       "window": 12
     },
     "js/core/daily_run_rng.js": {
@@ -26,12 +26,12 @@
       "window": 7
     },
     "js/core/game_context.js": {
-      "global_refs": 4,
-      "window": 3
+      "global_refs": 0,
+      "window": 1
     },
     "js/core/localization.js": {
-      "global_refs": 23,
-      "window": 29
+      "global_refs": 4,
+      "window": 2
     },
     "js/core/menu_showcase.js": {
       "global_refs": 28,
@@ -50,16 +50,16 @@
       "window": 1
     },
     "js/fx/zortex_fx.js": {
-      "global_refs": 85,
-      "window": 210
+      "global_refs": 84,
+      "window": 209
     },
     "js/gameplay/biome_bosses.js": {
-      "global_refs": 50,
-      "window": 98
+      "global_refs": 5,
+      "window": 44
     },
     "js/gameplay/enemy_registry.js": {
-      "global_refs": 52,
-      "window": 104
+      "global_refs": 31,
+      "window": 67
     },
     "js/gameplay/events_enemies_system.js": {
       "global_refs": 137,
@@ -71,22 +71,22 @@
     },
     "js/gameplay/gamemode_audio_system.js": {
       "global_refs": 46,
-      "window": 47
+      "window": 44
     },
     "js/gameplay/inventory_chest_system.js": {
       "global_refs": 152,
-      "window": 78
+      "window": 75
     },
     "js/gameplay/skill_mutations_nemesis.js": {
       "global_refs": 260,
       "window": 280
     },
     "js/gameplay/threat_system.js": {
-      "global_refs": 25,
+      "global_refs": 23,
       "window": 8
     },
     "js/gameplay/zortex_meta_progression.js": {
-      "global_refs": 79,
+      "global_refs": 78,
       "window": 84
     }
   }

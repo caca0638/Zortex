@@ -32,9 +32,20 @@ npm run test:smoke -- --dir ../dist/ZORTEX_Cyber_Survivor
 - Başarısızsa `FAIL` + JSON içinde `page_errors`, `console_errors`, `http_errors`
 
 ## 4. Mimari bütçe (`tools/arch_report.py`)
-Modül başına `window.` ve global oyun değişkeni referanslarını ölçer,
-`tests/arch_budget.json` sınırını aşan modülde hata verir.
+Modül başına `window.` ve global oyun değişkeni referanslarını ölçer
+(yorumlar ve metin sabitleri ayıklanır), `tests/arch_budget.json` sınırını
+aşan modülde hata verir.
 
 ```
 npm run check:arch
+python tools/arch_report.py --update   # bütçeyi mevcut değerlere eşitler
+```
+
+## 5. Boss probe (`tests/boss_probe.py`)
+Dört biyom boss'unu gerçekten spawn eder, `enterPhaseTwo`/`enterPhaseThree`
+geçişlerini tetikler, sayfa hatası ve `ZortexContext` eksik bağımlılık uyarısı
+olmamasını doğrular.
+
+```
+npm run test:boss
 ```

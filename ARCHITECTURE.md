@@ -22,7 +22,9 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 1. Yeni sistem `js/` altına modül olarak eklenir; `index.html` yalnızca ince kancalar içerir.
 2. Global (`window.X`) yalnızca modül kökünde tanımlanır; modül içinde başka modülün
    globaline doğrudan yazılmaz. Bağımlılıklar `window.ZortexContext.get('player')` ile
-   okunabilir; kritik bağımlılıklar için `require()` kullanılır (eksikse hata verir).
+   okunur; okunacak adlar `ctx.expect(name, modül)` ile bildirilir, böylece eksik
+   bağımlılık sessizce `undefined` olmak yerine bir kez uyarı verir. Kritik
+   bağımlılıklar için `require()` kullanılır (eksikse hata verir). Yazma `ctx.set()` ile.
    Mevcut borç `tests/arch_budget.json` ile sabitlenmiştir.
 3. Kayıt (save) şeması tek kaynaktan türetilir:
    - sözleşme: `save_schema.json`
@@ -41,6 +43,7 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 | `npm run test:unit` | node:test (RNG, pool, save, context) |
 | `npm run test:schema` | Python/JS/Electron şema parity |
 | `npm run test:smoke` | gerçek `app.py` + headless Chromium |
+| `npm run test:boss` | 4 biyom boss'u + faz geçişi probe'u |
 | `npm run check:arch` | modül başına global referans bütçesi |
 | `npm run build:web` | `dist/ZORTEX_Cyber_Survivor` + ZIP |
 | `npm run build:exe` | `dist/win-unpacked/Zortex.exe` + self-test |
