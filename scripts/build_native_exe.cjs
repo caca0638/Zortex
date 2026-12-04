@@ -17,6 +17,7 @@ const { rcedit } = require('rcedit');
 const ROOT = path.resolve(__dirname, '..');
 const EXE_PATH = path.join(ROOT, 'dist', 'win-unpacked', 'Zortex.exe');
 const ICON_PATH = path.join(ROOT, 'desktop', 'icons', 'icon.ico');
+const VERSION = fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
 
 async function main() {
   console.log('==============================================================');
@@ -43,8 +44,8 @@ async function main() {
       CompanyName: 'ZORTEX Team',
       LegalCopyright: 'Copyright (C) 2026 ZORTEX Team'
     },
-    'file-version': '2.5.0',
-    'product-version': '2.5.0'
+    'file-version': VERSION,
+    'product-version': VERSION
   });
   console.log('  [OK] Custom Icon & Version Metadata embedded into Zortex.exe');
 

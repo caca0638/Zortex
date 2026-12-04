@@ -203,10 +203,14 @@
       this.ctx = null;
       this.textEl = null;
 
-      // 120 karelik kayan pencere
+      // 120 karelik kayan pencere ve sıralama için sabit tampon (Zero-GC)
       this.frameTimes = new Float32Array(120);
+      this.sortBuffer = new Float32Array(120);
       this.frameIndex = 0;
       this.lastTime = performance.now();
+      this._statsIntervalMs = 300; // 250-500 ms arası istatistik/HUD yenileme periyodu
+      this._lastStatsTime = 0;
+      this._emaMs = 16.6;
 
       // İstatistikler
       this.currentFps = 60;
@@ -299,6 +303,9 @@
 
     toggle() {
       this.visible = !this.visible;
+      if (this.visible) {
+        this._lastStatsTime = 0;
+      }
       if (this.domContainer) {
         this.domContainer.style.display = this.visible ? 'block' : 'none';
       }
@@ -309,13 +316,7 @@
       const deltaMs = Math.max(0.1, now - this.lastTime);
       this.lastTime = now;
 
-      // Draw call kancasını bağla
-      if (!this.drawTracker.hooked && window.pixiApp && window.pixiApp.renderer) {
-        this.drawTracker.attach(window.pixiApp.renderer);
-      }
-      this.drawTracker.beginFrame();
-
-      // Dairesel tampona kare süresini kaydet
+      // Dairesel tampona kare süresini kaydet (Zero-GC)
       this.frameTimes[this.frameIndex] = deltaMs;
       this.frameIndex = (this.frameIndex + 1) % this.frameTimes.length;
 
@@ -329,30 +330,56 @@
       }
       this.gcSpikes = this.gcSpikeWindow.length;
 
-      // Metrikleri hesapla
-      let sum = 0;
-      let sorted = [];
-      for (let i = 0; i < this.frameTimes.length; i++) {
-        const val = this.frameTimes[i];
-        if (val > 0) {
-          sum += val;
-          sorted.push(val);
-        }
-      }
-      sorted.sort((a, b) => a - b);
+      // Hafif O(1) EMA ile kalite merdiveni beslemesi
+      this._emaMs = this._emaMs * 0.92 + deltaMs * 0.08;
 
-      this.avgMs = sorted.length ? (sum / sorted.length) : 16.6;
-      this.avgFps = this.avgMs > 0 ? (1000 / this.avgMs) : 60;
-      const p99Index = Math.min(sorted.length - 1, Math.floor(sorted.length * 0.99));
-      this.p99Ms = sorted.length ? sorted[p99Index] : 16.6;
+      // [P0-3] Panel gizliyken ağır istatistik, sort ve HUD çizimini tamamen atla
+      if (!this.visible) {
+        this.ladder.update(deltaMs * 0.001, 1000 / Math.max(0.1, this._emaMs));
+        return;
+      }
+
+      // Draw call kancasını bağla (yalnızca panel görünürken)
+      if (!this.drawTracker.hooked && window.pixiApp && window.pixiApp.renderer) {
+        this.drawTracker.attach(window.pixiApp.renderer);
+      }
+      this.drawTracker.beginFrame();
+
+      // Panel açıkken ağır istatistik ve HUD yenilemesini 300ms'de bir sabit Float32Array tamponu ile yap
+      if ((now - this._lastStatsTime) >= this._statsIntervalMs) {
+        this._lastStatsTime = now;
+
+        let sum = 0;
+        let count = 0;
+        const ft = this.frameTimes;
+        const sb = this.sortBuffer;
+        for (let i = 0; i < ft.length; i++) {
+          const val = ft[i];
+          if (val > 0) {
+            sum += val;
+            sb[count++] = val;
+          }
+        }
+
+        if (count > 0) {
+          // Sabit tamponun dolu dilimini yerinde (in-place) sayısal sırala
+          const view = sb.subarray(0, count);
+          view.sort();
+          this.avgMs = sum / count;
+          this.avgFps = this.avgMs > 0 ? (1000 / this.avgMs) : 60;
+          const p99Index = Math.min(count - 1, Math.floor(count * 0.99));
+          this.p99Ms = view[p99Index];
+        } else {
+          this.avgMs = 16.6;
+          this.avgFps = 60;
+          this.p99Ms = 16.6;
+        }
+
+        this.renderHud(deltaMs);
+      }
 
       // Kalite merdivenini güncelle
       this.ladder.update(deltaMs * 0.001, this.avgFps);
-
-      // Panel görünürse görsel güncelleme yap
-      if (this.visible) {
-        this.renderHud(deltaMs);
-      }
     }
 
     renderHud(currentMs) {

@@ -961,13 +961,8 @@
 
       // 15. Reactive Shield -> Maks Kalkan
       const shieldLvl = this.getPassiveLevel('reactive_shield');
-      const prevShieldBonus = player._appliedReactiveShield || 0;
-      const newShieldBonus = shieldLvl * 15;
-      if (newShieldBonus !== prevShieldBonus) {
-        const diffS = newShieldBonus - prevShieldBonus;
-        player.maxShield = Math.max(50, (player.maxShield || 50) + diffS);
-        if (diffS > 0) player.shield = Math.min(player.maxShield, (player.shield || 0) + diffS);
-        player._appliedReactiveShield = newShieldBonus;
+      if (shieldLvl > 0) {
+        player.maxShield = 50 + (shieldLvl * 15);
       }
 
       // 16. Reflect Plate -> Mermi Yansıtma
@@ -984,15 +979,10 @@
 
       // 19. Titanium Core -> Maks Can
       const titanLvl = this.getPassiveLevel('titanium_core');
-      const prevTitanBonus = player._appliedTitanCore || 0;
-      const newTitanBonus = titanLvl * 25;
-      if (newTitanBonus !== prevTitanBonus) {
-        const diffH = newTitanBonus - prevTitanBonus;
-        player.maxHealth = Math.max(100, (player.maxHealth || 100) + diffH);
-        if (diffH > 0) player.health = Math.min(player.maxHealth, (player.health || 0) + diffH);
-        player._appliedTitanCore = newTitanBonus;
+      if (titanLvl > 0) {
+        player.maxHealth = 100 + (titanLvl * 25);
+        player.contactResist = Math.min(0.45, titanLvl * 0.15);
       }
-      player.contactResist = titanLvl > 0 ? Math.min(0.45, titanLvl * 0.15) : 0;
 
       // 20. Cheap Escape
       const escapeLvl = this.getPassiveLevel('cheap_escape');
@@ -1627,35 +1617,6 @@
       ChestSystem.openChest(this.tier);
     }
 
-    draw(ctx) {
-      ctx.save();
-      const bob = Math.sin(this.bobTimer) * 5;
-      ctx.translate(this.x, this.y + bob);
-
-      ctx.shadowColor = this.color;
-      ctx.shadowBlur = 18;
-      ctx.strokeStyle = this.color;
-      ctx.lineWidth = 2.5;
-
-      ctx.fillStyle = 'rgba(10, 20, 40, 0.85)';
-      ctx.beginPath();
-      ctx.roundRect(-16, -12, 32, 24, 4);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = this.color;
-      ctx.beginPath();
-      ctx.roundRect(-18, -16, 36, 8, 3);
-      ctx.fill();
-
-      ctx.font = '14px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(this.tier === 'boss' ? '👑' : (this.tier === 'miniboss' ? '💎' : '📦'), 0, 1);
-
-      ctx.restore();
-    }
-
     drawPixi(g) {
       if (!g || this.dead) return;
       const bob = Math.sin(this.bobTimer) * 4;
@@ -1709,12 +1670,6 @@
       }
     },
 
-    draw(ctx) {
-      for (let i = 0; i < this.activeChests.length; i++) {
-        this.activeChests[i].draw(ctx);
-      }
-    },
-
     drawPixi(g) {
       if (!g) return;
       for (let i = 0; i < this.activeChests.length; i++) {
@@ -1738,8 +1693,7 @@
       this.rewardCount = count;
 
       // Çifte Bahis pasifi kontrolü (Double Bet)
-      const activePlayer = (typeof player !== 'undefined' && player) ? player : window.player;
-      if (activePlayer && activePlayer.hasDoubleBet && count < 5) {
+      if (window.player && window.player.hasDoubleBet && count < 5) {
         count = Math.min(5, count * 2);
         this.rewardCount = count;
       }
@@ -1916,9 +1870,7 @@
             color: data.color
           });
         } else {
-          const activePlayer = (typeof player !== 'undefined' && player) ? player : window.player;
-          const betMult = (activePlayer && activePlayer.hasDoubleBet) ? 2 : 1;
-          const scrapAmt = (tier === 'boss' ? 450 : (tier === 'miniboss' ? 250 : 150)) * betMult;
+          const scrapAmt = tier === 'boss' ? 450 : (tier === 'miniboss' ? 250 : 150);
           rewards.push({
             type: 'scrap',
             amount: scrapAmt,

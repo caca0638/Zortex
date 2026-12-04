@@ -559,13 +559,31 @@
     };
   }
 
-  function loadProgression() {
-    let data = null;
+  /**
+   * [P1-9] Loadout'un tek otoritesi: zortex_profiles[aktif].loadout
+   * Eski zortex_meta_progression_v2 yalnızca migrasyon/fallback olarak okunur.
+   */
+  function readProfileLoadout() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) data = JSON.parse(raw);
-    } catch (e) {
-      data = null;
+      const activeName = localStorage.getItem('zortex_active_profile');
+      const profiles = JSON.parse(localStorage.getItem('zortex_profiles') || 'null');
+      const prof = activeName && profiles ? profiles[activeName] : null;
+      if (prof && prof.loadout && typeof prof.loadout === 'object') {
+        return prof.loadout;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function loadProgression() {
+    let data = readProfileLoadout();
+    if (!data || typeof data !== 'object') {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) data = JSON.parse(raw);
+      } catch (e) {
+        data = null;
+      }
     }
 
     if (!data || typeof data !== 'object') {
@@ -605,44 +623,77 @@
   }
 
   function saveProgression(data) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (e) {
-      console.warn('[ZortexMetaProgression] Save failed:', e);
+    // Öncelik: profil mağazası (tek otorite). Yoksa eski anahtara yaz (fallback).
+    let savedToProfile = false;
+    if (window.ZortexSave && typeof window.ZortexSave.saveLoadout === 'function') {
+      try {
+        window.ZortexSave.saveLoadout(data);
+        savedToProfile = true;
+      } catch (e) {
+        console.warn('[ZortexMetaProgression] Profile loadout save failed:', e);
+      }
+    }
+    if (!savedToProfile) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn('[ZortexMetaProgression] Save failed:', e);
+      }
     }
   }
 
   let state = loadProgression();
 
-  // Aktif profildeki Hurda miktarına erişim
+  // [P1-9] Aktif profildeki Hurda miktarına tek otorite (ZortexSave / zortex_profiles) üzerinden erişim
   function getScrap() {
+    if (window.ZortexSave && typeof window.ZortexSave.getScrap === 'function') {
+      return window.ZortexSave.getScrap();
+    }
     if (typeof window.meta !== 'undefined' && window.meta && typeof window.meta.scrap === 'number') {
       return window.meta.scrap;
     }
     try {
+      const activeName = localStorage.getItem('zortex_active_profile');
+      const profiles = JSON.parse(localStorage.getItem('zortex_profiles') || '{}');
+      if (activeName && profiles[activeName] && profiles[activeName].meta) {
+        return Math.max(0, Math.floor(Number(profiles[activeName].meta.scrap) || 0));
+      }
       const p = JSON.parse(localStorage.getItem('zortex_meta') || '{}');
-      return Number(p.scrap) || 0;
+      return Math.max(0, Math.floor(Number(p.scrap) || 0));
     } catch (e) {
       return 0;
     }
   }
 
   function modifyScrap(delta) {
-    let cur = getScrap();
-    let n = Math.max(0, cur + delta);
-    if (typeof window.meta !== 'undefined' && window.meta) {
-      window.meta.scrap = n;
-      if (typeof window.saveMeta === 'function') window.saveMeta();
+    let n;
+    if (window.ZortexSave && typeof window.ZortexSave.addScrap === 'function') {
+      n = window.ZortexSave.addScrap(delta);
+    } else {
+      let cur = getScrap();
+      n = Math.max(0, cur + delta);
+      if (typeof window.meta !== 'undefined' && window.meta) {
+        window.meta.scrap = n;
+        if (typeof window.saveMeta === 'function') window.saveMeta();
+      }
     }
-    try {
-      const p = JSON.parse(localStorage.getItem('zortex_meta') || '{}');
-      p.scrap = n;
-      localStorage.setItem('zortex_meta', JSON.stringify(p));
-    } catch (e) {}
 
     // Ekranlardaki Hurda sayaçlarını güncelle
     updateAllScrapDisplays(n);
     return n;
+  }
+
+  /**
+   * [P1-9] Atomik hurda harcama. Yetersiz bakiyede hiçbir şey değiştirmez.
+   * modifyScrap() 0'a clamp ettiği için dönüş değeri başarı göstergesi
+   * olarak kullanılamaz; satın alma akışları bu fonksiyonu kullanmalıdır.
+   */
+  function spendScrap(cost) {
+    const c = Math.max(0, Math.floor(Number(cost) || 0));
+    const cur = getScrap();
+    if (cur < c) return false;
+    modifyScrap(-c);
+    return true;
   }
 
   function updateAllScrapDisplays(amt) {
@@ -1068,86 +1119,125 @@
         100% { box-shadow: 0 0 30px rgba(255, 0, 85, 0.8); }
       }
 
-      /* === NÖRAL YONGA MATRİSİ ÖZEL DÜZENİ (ALTIN ORAN & ERGONOMİK KOKPİT GRID) === */
+      /* === NÖRAL YONGA MATRİSİ ÖZEL DÜZENİ (KOMPAKT KOKPİT GRID - SIFIR SCROLL) === */
       .rso-chips-wrapper {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 8px;
         width: 100%;
         height: 100%;
         min-height: 0;
         overflow: hidden;
       }
-      /* Üst Durum Şeridi (HUD Status Ribbon - Ultra Kompakt & Şık) */
-      .rso-hub-bar {
+      /* Üst Soket Yuvaları Bölmesi (Socket Bay) */
+      .rso-sockets-hub {
         background: rgba(10, 16, 32, 0.75);
         border: 1px solid rgba(56, 189, 248, 0.25);
-        border-radius: 6px;
-        padding: 5px 12px;
+        border-radius: 8px;
+        padding: 6px 12px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+      .rso-hub-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        flex-shrink: 0;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        margin-bottom: 3px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 3px;
       }
-      .rso-hub-bar-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .rso-hub-bar-title {
-        font-size: 11.5px;
+      .rso-hub-title {
+        font-size: 11px;
         font-weight: 800;
-        letter-spacing: 1.2px;
+        letter-spacing: 1.5px;
         color: #38bdf8;
         text-transform: uppercase;
       }
-      .rso-hub-pin-group {
-        display: flex;
-        gap: 4px;
-        align-items: center;
+      .rso-hub-counter {
+        font-size: 10.5px;
+        color: #94a3b8;
+        font-weight: 700;
       }
-      .rso-hub-pin {
-        width: 8px;
-        height: 8px;
-        border-radius: 2px;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+      .rso-hub-counter b {
+        color: #fbbf24;
+      }
+      .rso-sockets-grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 5px;
+      }
+      .rso-socket-slot {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        border-radius: 5px;
+        padding: 3px 4px;
+        text-align: center;
         transition: all 0.2s ease;
+        position: relative;
+        cursor: pointer;
       }
-      .rso-hub-pin.filled-off {
-        background: #f43f5e;
-        border-color: #fda4af;
-        box-shadow: 0 0 6px rgba(244, 63, 94, 0.6);
+      .rso-socket-slot:hover {
+        background: rgba(30, 41, 59, 0.85);
+        border-color: rgba(255, 255, 255, 0.35);
       }
-      .rso-hub-pin.filled-def {
-        background: #0ea5e9;
-        border-color: #7dd3fc;
-        box-shadow: 0 0 6px rgba(14, 165, 233, 0.6);
+      .rso-socket-slot.filled-offense {
+        border: 1px solid rgba(244, 63, 94, 0.7);
+        background: rgba(244, 63, 94, 0.12);
+        box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
       }
-      .rso-hub-bar-right {
-        display: flex;
-        align-items: center;
-        gap: 6px;
+      .rso-socket-slot.filled-defense {
+        border: 1px solid rgba(14, 165, 233, 0.7);
+        background: rgba(14, 165, 233, 0.12);
+        box-shadow: 0 0 10px rgba(14, 165, 233, 0.2);
+      }
+      .rso-slot-tier {
+        font-size: 8.5px;
+        font-weight: 900;
+        letter-spacing: 0.6px;
+        color: #94a3b8;
+        margin-bottom: 1px;
+      }
+      .rso-socket-slot.filled-offense .rso-slot-tier { color: #fda4af; }
+      .rso-socket-slot.filled-defense .rso-slot-tier { color: #7dd3fc; }
+      .rso-slot-name {
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
         overflow: hidden;
-        max-height: 24px;
+        text-overflow: ellipsis;
+        color: #fff;
+      }
+      .rso-slot-empty {
+        font-size: 9.5px;
+        color: #64748b;
+        font-style: italic;
+      }
+      .rso-hub-stats-summary {
+        margin-top: 4px;
+        font-size: 10px;
+        color: #cbd5e1;
+        line-height: 1.25;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        max-height: 38px;
+        overflow: hidden;
       }
       .rso-stat-chip-pill {
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(255, 255, 255, 0.12);
-        padding: 2px 6px;
+        padding: 1px 5px;
         border-radius: 3px;
-        font-size: 10px;
+        font-size: 9.5px;
         color: #e2e8f0;
-        white-space: nowrap;
       }
-      .rso-stat-chip-pill.off { border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
-      .rso-stat-chip-pill.def { border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+      .rso-stat-chip-pill.off { border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
+      .rso-stat-chip-pill.def { border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
 
-      /* Alt Ana Sütunlar (Taarruz & Savunma) - Geniş Çalışma Alanı */
+      /* Alt Ana Sütunlar (Taarruz & Savunma) - Tam Kokpit Grid (Sıfır Scroll) */
       .rso-chips-columns {
         display: flex;
-        gap: 12px;
+        gap: 10px;
         width: 100%;
         flex: 1;
         min-height: 0;
@@ -1165,10 +1255,10 @@
         background: rgba(10, 16, 32, 0.65);
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 8px;
-        padding: 8px 12px;
+        padding: 6px 10px;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 5px;
         min-height: 0;
         overflow: hidden;
         scrollbar-width: none;
@@ -1192,10 +1282,10 @@
         color: #7dd3fc;
       }
       .rso-chip-col-header {
-        font-size: 12.5px;
+        font-size: 11.5px;
         font-weight: 900;
-        letter-spacing: 1.5px;
-        padding-bottom: 4px;
+        letter-spacing: 1.2px;
+        padding-bottom: 3px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         display: flex;
         justify-content: space-between;
@@ -1207,16 +1297,16 @@
         background: rgba(0, 0, 0, 0.35);
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 6px;
-        padding: 6px 8px;
+        padding: 4px 8px;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 3px;
         flex: 1;
         min-height: 0;
         justify-content: space-between;
       }
       .rso-tier-label {
-        font-size: 10px;
+        font-size: 9.5px;
         font-weight: 800;
         letter-spacing: 0.8px;
         color: #94a3b8;
@@ -1230,7 +1320,7 @@
       .rso-chip-options-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        gap: 6px;
         flex: 1;
         min-height: 0;
       }
@@ -1238,12 +1328,12 @@
         background: rgba(15, 23, 42, 0.75);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 6px;
-        padding: 6px 10px;
+        padding: 4px 8px;
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
         justify-content: space-between !important;
-        gap: 10px;
+        gap: 8px;
         height: 100%;
         box-sizing: border-box;
         transition: all 0.15s ease;
@@ -1262,25 +1352,25 @@
         flex-direction: column;
         min-width: 0;
         flex: 1;
-        gap: 3px;
+        gap: 1px;
       }
       .rso-chip-title-line {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
         min-width: 0;
       }
       .rso-chip-badge {
-        font-size: 9px;
+        font-size: 8.5px;
         font-weight: 900;
-        padding: 2px 5px;
+        padding: 1px 4px;
         border-radius: 3px;
         background: rgba(255, 255, 255, 0.1);
         color: #94a3b8;
         flex-shrink: 0;
       }
       .rso-chip-name {
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 800;
         line-height: 1.2;
         white-space: nowrap;
@@ -1288,13 +1378,10 @@
         text-overflow: ellipsis;
       }
       .rso-chip-desc {
-        font-size: 10px;
+        font-size: 9px;
         color: #94a3b8;
-        line-height: 1.3;
-        white-space: normal;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
+        line-height: 1.2;
+        white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
@@ -1305,10 +1392,10 @@
       }
       .rso-chip-btn {
         margin: 0 !important;
-        padding: 5px 10px !important;
-        font-size: 10px !important;
+        padding: 4px 8px !important;
+        font-size: 9.5px !important;
         font-weight: 900 !important;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.5px;
         border-radius: 4px;
         cursor: pointer;
         transition: all 0.15s ease;
@@ -1318,7 +1405,6 @@
         white-space: nowrap;
         border: 1px solid transparent;
         font-family: inherit;
-        min-width: 66px;
       }
       .rso-btn-unequip {
         border-color: rgba(56, 189, 248, 0.6) !important;
@@ -1677,7 +1763,7 @@
     const buyBtn = document.getElementById('rsoBuyShipBtn');
     if (buyBtn) {
       buyBtn.addEventListener('click', () => {
-        if (modifyScrap(-inspecting.cost) >= 0) {
+        if (!state.unlockedShips.includes(inspecting.id) && spendScrap(inspecting.cost)) {
           state.unlockedShips.push(inspecting.id);
           state.selectedShip = inspecting.id;
           saveProgression(state);
@@ -1821,7 +1907,7 @@
     const buyBtn = document.getElementById('rsoBuyWeaponBtn');
     if (buyBtn) {
       buyBtn.addEventListener('click', () => {
-        if (modifyScrap(-inspecting.cost) >= 0) {
+        if (!state.unlockedWeapons.includes(inspecting.id) && spendScrap(inspecting.cost)) {
           state.unlockedWeapons.push(inspecting.id);
           state.selectedWeapon = inspecting.id;
           saveProgression(state);
@@ -1850,21 +1936,35 @@
       }
     });
 
-    // 1. ÜST DURUM ŞERİDİ (HUD STATUS RIBBON)
+    // 1. ÜST SOKET BÖLMESİ (SOCKET BAY) & STAT HUB
     function renderSocketsHub() {
-      let offPins = '';
-      for (let t = 1; t <= 4; t++) {
-        const eqId = state.equippedChips.offense[t];
-        const chip = eqId ? CHIPS_CATALOG[eqId] : null;
-        offPins += `<span class="rso-hub-pin ${chip ? 'filled-off' : ''}" title="Taarruz T${t}: ${chip ? chip.name : 'Boş Soket'}"></span>`;
-      }
+      const branches = [
+        { key: 'offense', label: 'TAARRUZ', colorClass: 'filled-offense', textCol: '#f87171' },
+        { key: 'defense', label: 'SAVUNMA', colorClass: 'filled-defense', textCol: '#38bdf8' }
+      ];
 
-      let defPins = '';
-      for (let t = 1; t <= 4; t++) {
-        const eqId = state.equippedChips.defense[t];
-        const chip = eqId ? CHIPS_CATALOG[eqId] : null;
-        defPins += `<span class="rso-hub-pin ${chip ? 'filled-def' : ''}" title="Savunma T${t}: ${chip ? chip.name : 'Boş Soket'}"></span>`;
-      }
+      let slotsHtml = '';
+      branches.forEach(b => {
+        for (let t = 1; t <= 4; t++) {
+          const eqId = state.equippedChips[b.key][t];
+          const chip = eqId ? CHIPS_CATALOG[eqId] : null;
+          if (chip) {
+            slotsHtml += `
+              <div class="rso-socket-slot ${b.colorClass} rso-socket-interactive" data-action="unequip" data-chip="${chip.id}" title="Soketten Çıkarmak İçin Tıkla">
+                <div class="rso-slot-tier">${b.label} T${t}</div>
+                <div class="rso-slot-name">${chip.name}</div>
+              </div>
+            `;
+          } else {
+            slotsHtml += `
+              <div class="rso-socket-slot">
+                <div class="rso-slot-tier">${b.label} T${t}</div>
+                <div class="rso-slot-empty">[BOŞ SOKET]</div>
+              </div>
+            `;
+          }
+        }
+      });
 
       // Kümülatif Stat Özeti
       let statsSummaryHtml = '';
@@ -1874,19 +1974,19 @@
           return `<span class="rso-stat-chip-pill ${pillClass}"><b>[${c.code || ('T' + c.tier)}]</b> ${c.summary || c.desc}</span>`;
         }).join('');
       } else {
-        statsSummaryHtml = '<span style="color: #64748b; font-size: 10px; font-style: italic;">Matriste aktif yonga yok — aşağıdaki kademelerden yonga takarak geminizi güçlendirin.</span>';
+        statsSummaryHtml = '<span style="color: #64748b; font-style: italic;">Matriste aktif yonga yok. Aşağıdaki kademelerden yonga takarak geminizi güçlendirin.</span>';
       }
 
       return `
-        <div class="rso-hub-bar">
-          <div class="rso-hub-bar-left">
-            <span class="rso-hub-bar-title">NÖRAL HUD</span>
-            <div class="rso-hub-pin-group" title="Taarruz Soketleri T1-T4">${offPins}</div>
-            <div style="width: 1px; height: 12px; background: rgba(255, 255, 255, 0.15); margin: 0 2px;"></div>
-            <div class="rso-hub-pin-group" title="Savunma Soketleri T1-T4">${defPins}</div>
-            <span style="font-size: 10.5px; font-weight: 800; color: #94a3b8; font-family: 'Consolas', monospace; margin-left: 4px;">DOLULUK: <b>${activeChips.length} / 8</b></span>
+        <div class="rso-sockets-hub">
+          <div class="rso-hub-header">
+            <span class="rso-hub-title">AKTİF NÖRAL SOKETLER</span>
+            <span class="rso-hub-counter">DOLULUK: <b>${activeChips.length} / 8</b></span>
           </div>
-          <div class="rso-hub-bar-right">
+          <div class="rso-sockets-grid">
+            ${slotsHtml}
+          </div>
+          <div class="rso-hub-stats-summary">
             ${statsSummaryHtml}
           </div>
         </div>
@@ -1945,7 +2045,7 @@
         <div class="rso-chip-col ${colClass}">
           <div class="rso-chip-col-header">
             <span>${branchTitle}</span>
-            <span style="font-size: 11px; color: #94a3b8; font-weight: 700;">4 KADEME</span>
+            <span style="font-size: 12px; color: #94a3b8; font-weight: 700;">4 KADEME</span>
           </div>
           ${tiersHtml}
         </div>
@@ -1962,8 +2062,8 @@
       </div>
     `;
 
-    // Buton Eylemleri
-    container.querySelectorAll('.rso-chip-action-btn').forEach(btn => {
+    // Buton & Soket Eylemleri
+    container.querySelectorAll('.rso-chip-action-btn, .rso-socket-interactive').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const act = btn.getAttribute('data-action');
@@ -1972,7 +2072,7 @@
         if (!chip) return;
 
         if (act === 'buy') {
-          if (modifyScrap(-chip.cost) >= 0) {
+          if (!state.unlockedChips.includes(chip.id) && spendScrap(chip.cost)) {
             state.unlockedChips.push(chip.id);
             state.equippedChips[chip.branch][chip.tier] = chip.id;
             saveProgression(state);
@@ -1992,17 +2092,6 @@
           if (window.audio && window.audio.playConfirm) window.audio.playConfirm();
           renderChipsTab(container);
           updateFooterSummary();
-        }
-      });
-    });
-
-    // Kartın herhangi bir yerine tıklandığında ilgili butonu tetikle (Fitts yasası ergonomisi)
-    container.querySelectorAll('.rso-chip-item').forEach(item => {
-      item.addEventListener('click', (e) => {
-        if (e.target.closest('.rso-chip-action-btn')) return;
-        const btn = item.querySelector('.rso-chip-action-btn');
-        if (btn && !btn.disabled) {
-          btn.click();
         }
       });
     });
@@ -2174,6 +2263,20 @@
     console.log(`[ZortexMetaProgression] Loadout applied with ${player.equippedChips.length} active neural chips.`);
   }
 
+  /**
+   * [P1-9] Profil değişiminde loadout'u yeni profilden yeniden yükle.
+   * index.html profil seçimi / yedek içe aktarma sonrası çağırır.
+   */
+  function reloadForActiveProfile() {
+    if (window.ZortexSave && typeof window.ZortexSave.migrateLegacyLoadoutOnce === 'function') {
+      try { window.ZortexSave.migrateLegacyLoadoutOnce(); } catch (e) {}
+    }
+    state = loadProgression();
+    inspectingShipId = state.selectedShip;
+    inspectingWeaponId = state.selectedWeapon;
+    return state;
+  }
+
   // ============================================================================
   // 12. DIŞA AKTARMA (GLOBAL API)
   // ============================================================================
@@ -2205,7 +2308,15 @@
     switchTab,
     cycleTab,
     applyActiveLoadout,
+    reloadForActiveProfile,
     init: () => {
+      // Eski v2 loadout'unu aktif profile tek seferlik taşı.
+      if (window.ZortexSave && typeof window.ZortexSave.migrateLegacyLoadoutOnce === 'function') {
+        try { window.ZortexSave.migrateLegacyLoadoutOnce(); } catch (e) {}
+      }
+      state = loadProgression();
+      inspectingShipId = state.selectedShip;
+      inspectingWeaponId = state.selectedWeapon;
       createRunSetupOverlay();
       updateAllScrapDisplays(getScrap());
     }

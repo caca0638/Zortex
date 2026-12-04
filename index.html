@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>ZORTEX: CYBER SURVIVOR - 2D Cyberpunk Rogue-Lite</title>
   <!-- PIXI.JS v8 WebGL GPU Grafik Motoru & 2.5D Retro Arcade Mimari Paketi -->
   <script src="pixi.v8.min.js"></script>
-  <!-- CrazyGames Official SDK v2 -->
-  <script src="https://sdk.crazygames.com/crazygames-sdk-v2.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -129,9 +127,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      background: rgba(6, 11, 25, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(160deg, rgba(6, 11, 25, 0.94) 0%, rgba(4, 8, 20, 0.92) 100%);
       padding: 10px 14px;
       border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 8px;
@@ -262,9 +258,7 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
-      background: rgba(6, 11, 25, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(6, 11, 25, 0.94) 0%, rgba(4, 8, 20, 0.91) 100%);
       padding: 6px 18px 8px 18px;
       border: 1px solid rgba(168, 85, 247, 0.28);
       border-radius: 8px;
@@ -336,12 +330,10 @@
       gap: 2px;
       margin-top: 6px;
       padding: 6px 16px;
-      background: rgba(15, 23, 42, 0.92);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 14, 28, 0.94) 100%);
       border: 1px solid #ef4444;
       border-radius: 6px;
       box-shadow: 0 0 16px rgba(239, 68, 68, 0.35), inset 0 0 10px rgba(239, 68, 68, 0.15);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       text-align: center;
       pointer-events: none;
       transition: opacity 0.35s ease-out, transform 0.35s ease-out;
@@ -384,12 +376,10 @@
       gap: 3px;
       margin-top: 10px;
       padding: 8px 16px;
-      background: rgba(6, 11, 25, 0.94);
+      background: linear-gradient(180deg, rgba(6, 11, 25, 0.96) 0%, rgba(4, 9, 22, 0.94) 100%);
       border: 1px solid #00f3ff;
       border-radius: 6px;
       box-shadow: 0 0 18px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       text-align: right;
       pointer-events: none;
       max-width: 340px;
@@ -434,9 +424,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 6px;
-      background: rgba(6, 11, 25, 0.90);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(160deg, rgba(6, 11, 25, 0.95) 0%, rgba(4, 8, 20, 0.92) 100%);
       padding: 9px 16px 11px 16px;
       border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 8px;
@@ -458,7 +446,7 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
     .hud-tactical-btn {
-      background: rgba(15, 23, 42, 0.88);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(8, 14, 28, 0.92) 100%);
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 4px;
       color: #38bdf8;
@@ -469,7 +457,6 @@
       padding: 3px 8px;
       cursor: pointer;
       transition: all 0.18s ease;
-      backdrop-filter: blur(8px);
     }
     .hud-tactical-btn:hover {
       background: rgba(56, 189, 248, 0.25);
@@ -529,7 +516,7 @@
       position: relative;
       width: 58px;
       height: 60px;
-      background: rgba(6, 12, 28, 0.92);
+      background: linear-gradient(180deg, rgba(8, 15, 34, 0.96) 0%, rgba(4, 9, 22, 0.94) 100%);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 6px;
       display: flex;
@@ -538,7 +525,6 @@
       justify-content: center;
       padding: 4px;
       box-sizing: border-box;
-      backdrop-filter: blur(10px);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
       transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -592,11 +578,10 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(6, 11, 25, 0.85);
+      background: linear-gradient(180deg, rgba(6, 11, 25, 0.93) 0%, rgba(4, 8, 20, 0.90) 100%);
       border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: 4px;
       padding: 4px 10px;
-      backdrop-filter: blur(8px);
       width: fit-content;
     }
     .hud-status-badge {
@@ -1216,44 +1201,6 @@
       margin-right: 6px;
     }
 
-    /* Quick In-Game Controls Onboarding Banner */
-    .gameplay-onboard-banner {
-      position: absolute;
-      bottom: 85px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(10, 16, 30, 0.9);
-      border: 1px solid rgba(0, 243, 255, 0.6);
-      border-radius: 8px;
-      padding: 8px 18px;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      z-index: 999;
-      pointer-events: none;
-      box-shadow: 0 4px 20px rgba(0, 243, 255, 0.25);
-      backdrop-filter: blur(6px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-      font-size: 13px;
-      color: #e0f7ff;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-    .gameplay-onboard-banner.fade-out {
-      opacity: 0;
-      transform: translateX(-50%) translateY(12px);
-    }
-    .gameplay-onboard-banner .onboard-key {
-      background: #111d33;
-      border: 1px solid #00f3ff;
-      color: #00f3ff;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: bold;
-      font-size: 11px;
-      margin-right: 6px;
-    }
-
     /* Upgrade Cards */
     .card-grid {
       display: grid;
@@ -1519,11 +1466,10 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      background: rgba(4, 9, 22, 0.90);
+      background: linear-gradient(180deg, rgba(5, 11, 26, 0.95) 0%, rgba(3, 7, 18, 0.94) 100%);
       border: 1px solid rgba(0, 243, 255, 0.25);
       border-radius: 6px;
       padding: 4px 10px;
-      backdrop-filter: blur(10px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
       user-select: none;
     }
@@ -1535,11 +1481,10 @@
       display: flex;
       gap: 8px;
       align-items: center;
-      background: rgba(4, 9, 24, 0.94);
+      background: linear-gradient(180deg, rgba(5, 11, 28, 0.97) 0%, rgba(3, 7, 20, 0.95) 100%);
       border: 1px solid rgba(0, 243, 255, 0.38);
       border-radius: 8px;
       padding: 6px 12px 5px 12px;
-      backdrop-filter: blur(12px);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75), 0 0 16px rgba(0, 243, 255, 0.15);
       user-select: none;
       overflow: visible;
@@ -2571,8 +2516,7 @@
       position: fixed;
       top: 24px;
       right: 24px;
-      background: rgba(4, 9, 22, 0.92);
-      backdrop-filter: blur(12px);
+      background: linear-gradient(160deg, rgba(6, 12, 28, 0.96) 0%, rgba(3, 7, 18, 0.95) 100%);
       border: 1.5px solid #ffe600;
       box-shadow: 0 0 28px rgba(255, 230, 0, 0.45), inset 0 0 14px rgba(255, 230, 0, 0.2);
       border-radius: 8px;
@@ -2715,7 +2659,7 @@
       top: 22%;
       left: 50%;
       transform: translate(-50%, -50%) scale(1);
-      background: rgba(4, 10, 26, 0.92);
+      background: linear-gradient(180deg, rgba(6, 13, 32, 0.96) 0%, rgba(3, 8, 22, 0.95) 100%);
       border: 2px solid #ffe600;
       box-shadow: 0 0 35px rgba(255, 230, 0, 0.4), inset 0 0 25px rgba(255, 230, 0, 0.2);
       padding: 16px 42px;
@@ -2724,7 +2668,6 @@
       z-index: 9999;
       pointer-events: none;
       font-family: 'Segoe UI', system-ui, sans-serif;
-      backdrop-filter: blur(12px);
       transition: opacity 0.45s ease-out, transform 0.45s ease-out;
     }
     .weapon-evo-banner.evo-banner-active {
@@ -2946,7 +2889,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 24px;
+      padding: 18px 32px;
       background: rgba(2, 6, 18, 0.85);
       border-bottom: 1px solid rgba(0, 243, 255, 0.25);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
@@ -2954,12 +2897,12 @@
     .rso-title-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .rso-title {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       color: #fff;
       text-shadow: 0 0 12px rgba(0, 243, 255, 0.8);
     }
@@ -2970,8 +2913,8 @@
       background: rgba(255, 179, 0, 0.12);
       border: 1px solid rgba(255, 179, 0, 0.5);
       border-radius: 20px;
-      padding: 3px 12px;
-      font-size: 13px;
+      padding: 5px 14px;
+      font-size: 14px;
       font-weight: 800;
       color: #ffb300;
       box-shadow: 0 0 10px rgba(255, 179, 0, 0.2);
@@ -2980,7 +2923,7 @@
       display: flex;
       gap: 6px;
       background: #050812;
-      padding: 3px;
+      padding: 4px;
       border-radius: 6px;
       border: 1px solid #1e293b;
     }
@@ -2988,16 +2931,16 @@
       background: transparent;
       border: none;
       color: #94a3b8;
-      padding: 6px 14px;
+      padding: 8px 18px;
       border-radius: 4px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       cursor: pointer;
       transition: all 0.15s ease;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-family: 'Consolas', monospace;
     }
     .rso-tab-btn:hover {
@@ -3263,20 +3206,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 24px;
+      padding: 16px 32px;
       background: #050812;
-      border-top: 1.5px solid #1e293b;
+      border-top: 2px solid #1e293b;
     }
     .rso-btn-back {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.3);
       border-left: 3px solid #38bdf8;
       color: #cbd5e1;
-      padding: 7px 18px;
+      padding: 10px 22px;
       border-radius: 4px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       cursor: pointer;
       transition: all 0.15s ease;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
@@ -3296,15 +3239,15 @@
     }
     .rso-summary-pills {
       display: flex;
-      gap: 10px;
+      gap: 12px;
     }
     .rso-pill {
       background: rgba(10, 16, 32, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-left: 2px solid #38bdf8;
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: 4px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       font-family: 'Consolas', monospace;
     }
@@ -3315,11 +3258,11 @@
       background: linear-gradient(135deg, #e11d48, #be123c);
       border: 1.5px solid #fb7185;
       color: #ffffff;
-      padding: 8px 26px;
+      padding: 13px 36px;
       border-radius: 5px;
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       cursor: pointer;
       transition: all 0.16s ease;
       box-shadow: 0 4px 18px rgba(225, 29, 72, 0.45);
@@ -3607,7 +3550,7 @@
     <div class="hud-top-right">
       <div class="hud-top-right-header">
         <div id="hudModeHeatBadge">[ SEFER • NORMAL ]</div>
-        <button class="hud-tactical-btn" id="pauseBtn" title="Pause Game (P)" data-i18n="hud_pause_btn">⏸️ PAUSE [P]</button>
+        <button class="hud-tactical-btn" id="pauseBtn" title="Taktik Menü / Duraklat (ESC)">⏸️ MENÜ [ESC]</button>
       </div>
       <div id="hudScoreText" class="hud-score-text">SKOR: 0</div>
       <div class="hud-telemetry-pill">
@@ -3664,16 +3607,6 @@
         <div class="inv-slots-list" id="inventoryPassiveSlots"></div>
       </div>
       <div id="inventoryWeaponSlots" style="display:none;"></div>
-    </div>
-
-    <!-- OYUN İÇİ KONTROLLER ONBOARDING BANNER'I -->
-    <div id="gameplayOnboardBanner" class="gameplay-onboard-banner hidden">
-      <div><span class="onboard-key">WASD / ZQSD</span><span data-i18n="onboard_move">Move</span></div>
-      <div><span class="onboard-key">MOUSE</span><span data-i18n="onboard_aim">Aim & Fire</span></div>
-      <div><span class="onboard-key">SPACE</span><span data-i18n="onboard_dash">Dash</span></div>
-      <div><span class="onboard-key">E</span><span data-i18n="onboard_overdrive">Overdrive</span></div>
-      <div><span class="onboard-key">1-4</span><span data-i18n="onboard_weapons">Weapons</span></div>
-      <div><span class="onboard-key">P</span><span data-i18n="onboard_pause">Pause</span></div>
     </div>
 
     <!-- RETRO ATARI WEAPON SELECTOR HUD BAR -->
@@ -3803,12 +3736,12 @@
       <button id="startBtn" class="menu-start-primary-btn" type="button">
         <svg class="menu-icon menu-icon-lg" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
         <span class="btn-label" data-i18n="start_game">SEFERE BAŞLA</span>
-        <span class="start-btn-sub">// DEPLOY</span>
+        <span class="start-btn-sub">// LOADOUT</span>
       </button>
 
       <!-- Altı İkincil Menü Düğmesi (Aynı Boyutta, Çerçevesiz Metin Satırı, Hover Reticle & Sol Vurgu) -->
       <nav class="menu-secondary-list" aria-label="İkincil Menü">
-        <button id="neuralMatrixBtn" class="menu-line-btn" type="button" onclick="if(window.ZortexMetaProgression && typeof window.ZortexMetaProgression.openRunSetup === 'function') { window.ZortexMetaProgression.openRunSetup('chips'); }">
+        <button id="neuralMatrixBtn" class="menu-line-btn" type="button" onclick="if(window.ZortexMetaProgression) { window.ZortexMetaProgression.openRunSetup(); setTimeout(() => document.querySelector('[data-tab=\'chips\']')?.click(), 50); }">
           <span class="line-btn-left">
             <svg class="menu-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
             <span class="btn-label">NÖRAL YONGA MATRİSİ</span>
@@ -4217,7 +4150,6 @@
         &nbsp;•&nbsp; <span data-i18n="scrap_lbl">Toplam Hurda:</span> <span id="totalScrapGameOver" style="color: #ffb300; font-weight: bold;">0</span> 🔩
       </div>
 
-      <button id="adReviveBtn" class="btn" style="display: none; width: 100%; max-width: 380px; margin: 0 auto 12px auto; background: linear-gradient(135deg, #059669, #10b981); border: 1.5px solid #34d399; color: #fff; box-shadow: 0 0 16px rgba(16, 185, 129, 0.4); font-weight: 800; letter-spacing: 1px;" data-i18n="ad_revive_btn">⚡ REKLAM İZLE: DİRİL (%50 KALKAN)</button>
       <button id="restartBtn" class="btn" data-i18n="retry">TEKRAR DENE</button>
       <button id="menuFromGameOverBtn" class="btn btn-secondary" data-i18n="main_menu">ANA MENÜ / HANGAR</button>
       <div class="gamepad-prompt-bar">
@@ -4312,156 +4244,26 @@
   <script src="js/gameplay/zortex_meta_progression.js"></script>
   <!-- [CORE] Sol Dayalı Ana Menü ve İnteraktif Siber Uzay Showcase Sahnesi -->
   <script src="js/core/menu_showcase.js"></script>
-  <!-- [PLATFORM] CrazyGames SDK v2 Resilient Integration Proxy -->
-  <script src="js/core/crazygames_sdk.js"></script>
 
   <script>
-    // [CORE] ZORTEX AAA CAMERA & TRAUMA SYSTEM EMBEDDED ENGINE (SONSUZ HARİTA & SIFIR-GECİKME TAKİP)
+    // [P1-8] Tek kaynak: js/core/camera_system.js (modül eksikse ince güvenli fallback)
     if (typeof window.ZortexCamera === 'undefined' || !window.ZortexCamera || !window.ZortexCamera.applyTo) {
-      class CameraTraumaSystem {
-        constructor() {
-          this.trauma = 0;
-          this.decayRate = 2.8;
-          this.maxOffset = 8.5;
-          this.maxAngle = 0.010;
-          this.kickX = 0;
-          this.kickY = 0;
-          this.kickSpring = 24.0;
-          this.kickDamping = 0.65;
-          this.zoom = 1.0;
-          this.targetZoom = 1.0;
-          this.zoomPunch = 0;
-          this.zoomPunchSpeed = 9.0;
-          this.shakeX = 0;
-          this.shakeY = 0;
-          this.shakeRot = 0;
-          this.worldX = 0;
-          this.worldY = 0;
-          this.initialized = false;
-          this.deadzoneRadius = 35;
-          this.catchupRadius = 110;
-          this.deadzoneLerpMult = 0.45;
-          this.maxAimPeek = 28;
-          this.camX = 0;
-          this.camY = 0;
-          this.seed = Math.random() * 1000.0;
-        }
-        addTrauma(amount, dirAngle = null, kickForce = 0) {
-          const mult = (typeof window.gameSettings !== 'undefined' && typeof window.gameSettings.screenShake === 'number')
-            ? window.gameSettings.screenShake : 1.0;
-          if (mult <= 0) return;
-          const scaledAmount = amount * 0.45;
-          this.trauma = Math.min(0.65, this.trauma + scaledAmount * mult);
-          if (dirAngle !== null && kickForce > 0) {
-            this.kickX -= Math.cos(dirAngle) * (kickForce * 0.35) * mult;
-            this.kickY -= Math.sin(dirAngle) * (kickForce * 0.35) * mult;
-          }
-        }
-        punchZoom(amount) {
-          const mult = (typeof window.gameSettings !== 'undefined' && typeof window.gameSettings.screenShake === 'number')
-            ? window.gameSettings.screenShake : 1.0;
-          if (mult <= 0) return;
-          this.zoomPunch = Math.min(0.04, this.zoomPunch + amount * 0.35 * mult);
-        }
-        update(dt, player, isDashing = false) {
-          const dtClamped = Math.max(0.001, Math.min(0.05, dt));
-          if (this.trauma > 0) {
-            this.trauma = Math.max(0, this.trauma - this.decayRate * dtClamped);
-          }
-          const shakeIntensity = this.trauma * this.trauma;
-          const t = performance.now() * 0.001;
-          const fX = 38.5, fY = 46.2, fR = 31.8;
-          this.shakeX = this.maxOffset * shakeIntensity * Math.sin(t * fX + this.seed) + this.kickX;
-          this.shakeY = this.maxOffset * shakeIntensity * Math.cos(t * fY + this.seed * 1.6) + this.kickY;
-          this.shakeRot = this.maxAngle * shakeIntensity * Math.sin(t * fR + this.seed * 2.3);
-
-          const dtNorm = dtClamped * 60;
-          this.kickX *= Math.pow(this.kickDamping, dtNorm);
-          this.kickY *= Math.pow(this.kickDamping, dtNorm);
-          if (Math.abs(this.kickX) < 0.05) this.kickX = 0;
-          if (Math.abs(this.kickY) < 0.05) this.kickY = 0;
-
-          let desiredZoom = 1.0;
-          if (isDashing) {
-            desiredZoom = 0.945;
-          } else if (player && (player.isUltimateActive || player.overdriveActive)) {
-            desiredZoom = 0.965;
-          } else if (player) {
-            const pSpeed = Math.hypot(player.vx || 0, player.vy || 0);
-            if (pSpeed > 4.2) desiredZoom = 0.978;
-          }
-
-          if (this.zoomPunch > 0.001) {
-            this.zoomPunch *= Math.pow(0.82, dtNorm);
-          } else {
-            this.zoomPunch = 0;
-          }
-
-          this.targetZoom = desiredZoom + this.zoomPunch;
-          this.zoom += (this.targetZoom - this.zoom) * Math.min(1.0, dtClamped * this.zoomPunchSpeed);
-
-          if (player) {
-            if (!this.initialized) {
-              this.worldX = player.x;
-              this.worldY = player.y;
-              this.initialized = true;
-            }
-            const peekDist = isDashing ? 45 : this.maxAimPeek;
-            const aimAngle = (typeof player.angle === 'number') ? player.angle : 0;
-            const targetX = player.x + Math.cos(aimAngle) * peekDist;
-            const targetY = player.y + Math.sin(aimAngle) * peekDist;
-
-            const dx = targetX - this.worldX;
-            const dy = targetY - this.worldY;
-            const dist = Math.hypot(dx, dy);
-
-            let speedMult = this.deadzoneLerpMult;
-            if (dist > this.deadzoneRadius) {
-              if (dist >= this.catchupRadius) {
-                speedMult = 1.15 + Math.min(1.5, (dist - this.catchupRadius) / 50.0);
-              } else {
-                const ratio = (dist - this.deadzoneRadius) / (this.catchupRadius - this.deadzoneRadius);
-                speedMult = this.deadzoneLerpMult + (1.15 - this.deadzoneLerpMult) * (ratio * ratio);
-              }
-            }
-            if (isDashing) {
-              speedMult = Math.max(speedMult, 1.6);
-            }
-            const baseRate = isDashing ? 18.0 : 13.5;
-            const effectiveRate = baseRate * speedMult;
-            const step = Math.min(1.0, dtClamped * effectiveRate);
-
-            this.worldX += dx * step;
-            this.worldY += dy * step;
-          }
-          this.camX = this.worldX;
-          this.camY = this.worldY;
-        }
+      console.warn('[Zortex] js/core/camera_system.js yüklenemedi; ince kamera fallback devrede.');
+      window.ZortexCamera = {
+        trauma: 0, zoom: 1.0, targetZoom: 1.0, shakeX: 0, shakeY: 0, shakeRot: 0,
+        worldX: 0, worldY: 0, camX: 0, camY: 0, initialized: false,
+        addTrauma() {}, punchZoom() {},
+        update(dt, player) {
+          if (player) { this.worldX = player.x; this.worldY = player.y; this.camX = player.x; this.camY = player.y; this.initialized = true; }
+        },
         applyTo(worldContainer, player, W, H) {
           if (!worldContainer) return;
           worldContainer.pivot.set(this.worldX, this.worldY);
           worldContainer.scale.set(this.zoom);
-          worldContainer.rotation = this.shakeRot;
-          worldContainer.position.set((W * 0.5) + this.shakeX, (H * 0.5) + this.shakeY);
-        }
-        reset() {
-          this.trauma = 0;
-          this.kickX = 0;
-          this.kickY = 0;
-          this.zoom = 1.0;
-          this.targetZoom = 1.0;
-          this.zoomPunch = 0;
-          this.shakeX = 0;
-          this.shakeY = 0;
-          this.shakeRot = 0;
-          this.worldX = 0;
-          this.worldY = 0;
-          this.camX = 0;
-          this.camY = 0;
-          this.initialized = false;
-        }
-      }
-      window.ZortexCamera = new CameraTraumaSystem();
+          worldContainer.position.set(W * 0.5, H * 0.5);
+        },
+        reset() { this.trauma = 0; this.zoom = 1.0; this.worldX = 0; this.worldY = 0; this.camX = 0; this.camY = 0; this.initialized = false; }
+      };
     }
     /* ==============================================================
        AUDIO ENGINE (Procedural Web Audio API - Zero External Assets)
@@ -5427,7 +5229,7 @@
     let W = window.innerWidth;
     let H = window.innerHeight;
 
-    // 100% Saf WebGL 2.0 GPU Mimari Katmanı: Eski Canvas 2D devreden çıkarıldı
+    // [P1-8] Pixi-only WebGL 2.0 mimarisi: Canvas 2D ctx ve eski draw(ctx) yolları devre dışı
     const ctx = null;
     window.ctx = null;
     const canvas = gameCanvas;
@@ -6831,21 +6633,18 @@
         if (window.ZortexPoolManager) {
           window.ZortexPoolManager.registerSpritePool('bullets', pixiBulletsContainer, null, 120, 1500);
           window.ZortexPoolManager.registerSpritePool('enemyBullets', pixiEnemyBulletsContainer, null, 120, 1500);
-          window.ZortexPoolManager.registerSpritePool('enemies', pixiEnemiesContainer, null, 50, 600);
+          window.ZortexPoolManager.registerSpritePool('enemies', pixiEnemiesContainer, null, 60, 600);
+          window.ZortexPoolManager.registerSpritePool('enemyShadows', pixiShadowsContainer, (pixiTextures && pixiTextures.drop_shadow) || null, 60, 600);
+          window.ZortexPoolManager.registerSpritePool('xpGems', pixiGemsContainer, (pixiTextures && pixiTextures.xpGem) || null, 80, 200);
+          window.ZortexPoolManager.registerSpritePool('scraps', pixiScrapsContainer, (pixiTextures && pixiTextures.scrap) || null, 30, 100);
           window.ZortexPoolManager.registerSpritePool('particles', pixiParticlesContainer, null, 150, 2000);
         }
         if (window.ZortexAssetLoader) {
-          if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.loadingStart === 'function') {
-            window.ZortexCrazyGames.loadingStart();
-          }
           window.ZortexAssetLoader.init().then(() => {
             window.ZortexAssetLoader.preloadDefaultGameAssets().then(() => {
               if (typeof player !== 'undefined' && player && player.sprite && typeof getShipTexture === 'function') {
                 const nTex = getShipTexture(player.shipClassId);
                 if (nTex) player.sprite.texture = nTex;
-              }
-              if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.loadingStop === 'function') {
-                window.ZortexCrazyGames.loadingStop();
               }
             });
           });
@@ -6907,9 +6706,25 @@
       if (typeof textManager !== 'undefined' && textManager && textManager.reset) {
         textManager.reset();
       }
-      if (pixiEnemiesContainer) pixiEnemiesContainer.removeChildren();
+      // [P0-4] Havuzlu container'larda removeChildren() yerine havuz iadesi + yalnızca havuz dışı çocuk temizliği
+      const _releaseOrClearContainer = (container, poolName) => {
+        if (!container) return;
+        if (window.ZortexPoolManager && poolName && window.ZortexPoolManager.spritePools && window.ZortexPoolManager.spritePools.has(poolName)) {
+          window.ZortexPoolManager.releaseSpritePool(poolName);
+          const children = container.children;
+          for (let i = children.length - 1; i >= 0; i--) {
+            const ch = children[i];
+            if (!ch.__poolManaged) {
+              container.removeChildAt(i);
+            }
+          }
+        } else {
+          container.removeChildren();
+        }
+      };
+      _releaseOrClearContainer(pixiEnemiesContainer, 'enemies');
       if (pixiCustomEnemiesGraphics) pixiCustomEnemiesGraphics.clear();
-      if (pixiShadowsContainer) pixiShadowsContainer.removeChildren();
+      _releaseOrClearContainer(pixiShadowsContainer, 'enemyShadows');
       if (window.ZortexFX && window.ZortexFX.lights) window.ZortexFX.lights.clear();
       if (pixiFlameTrailGraphics) pixiFlameTrailGraphics.clear();
       if (pixiFluidRibbonGraphics) pixiFluidRibbonGraphics.clear();
@@ -6920,8 +6735,8 @@
       if (pixiPlayerThrusters) pixiPlayerThrusters.clear();
       if (typeof player !== 'undefined' && player && player.muzzleFlashes) player.muzzleFlashes.length = 0;
       if (typeof shockwaves !== 'undefined') shockwaves.length = 0;
-      if (pixiGemsContainer) pixiGemsContainer.removeChildren();
-      if (pixiScrapsContainer) pixiScrapsContainer.removeChildren();
+      _releaseOrClearContainer(pixiGemsContainer, 'xpGems');
+      _releaseOrClearContainer(pixiScrapsContainer, 'scraps');
       if (pixiRelicsContainer) pixiRelicsContainer.removeChildren();
     }
     window.clearEntityContainers = clearEntityContainers;
@@ -7138,8 +6953,8 @@
       if (gameState === 'PLAYING' && typeof player !== 'undefined' && player) {
         if (e.code === 'KeyF') autoFire = !autoFire;
         if (e.code === 'Space') player.dash();
-        if (e.code === 'KeyE' || e.code === 'KeyR') player.triggerUltimate();                 // Aşırı Yükleme / Ultimate (E / R)
-        if (e.code === 'KeyG' || e.code === 'KeyX') player.deployGravityAnchor();             // [FAZ 4] Manyetik Çapa Modülü (G / X)
+        if (e.code === 'KeyE') player.deployGravityAnchor();                 // [FAZ 4] Manyetik Çapa Modülü
+        if (e.code === 'KeyQ') player.triggerUltimate();                     // Aşırı Yükleme / Ultimate
         if (e.code === 'KeyC') player.deployDecoy();                         // Taktiksel Holo-Decoy aktif modülü
 
         // SİLAH SEÇİM TUŞLARI (1-6, Numpad 1-6, e.key 1-6)
@@ -7824,38 +7639,6 @@
           this.y += Math.sin(angle) * spd;
         }
       }
-      draw(ctx) {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.rot);
-
-        // Hexagonal neon halo
-        ctx.strokeStyle = '#ffe600';
-        ctx.shadowColor = '#ffe600';
-        ctx.shadowBlur = 15;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const a = (i * Math.PI) / 3;
-          const r = this.radius + Math.sin(this.pulse) * 2;
-          const px = Math.cos(a) * r;
-          const py = Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-
-        ctx.restore();
-
-        // Icon
-        ctx.save();
-        ctx.font = '16px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(this.relic.icon, this.x, this.y);
-        ctx.restore();
-      }
     }
     let relicPickups = [];
 
@@ -7993,7 +7776,7 @@
     }
 
     // Game Variables
-    let gameState = 'MENU'; // MENU, HANGAR, TECH_TREE, ACHIEVEMENTS, SETTINGS, PLAYING, UPGRADE, PAUSED, GAMEOVER, PROFILE
+    let gameState = 'PROFILE'; // PROFILE, MENU, HANGAR, TECH_TREE, ACHIEVEMENTS, SETTINGS, PLAYING, UPGRADE, PAUSED, GAMEOVER
     Object.defineProperty(window, 'gameState', {
       get() { return gameState; },
       set(v) { gameState = v; },
@@ -8087,19 +7870,6 @@
         this.cache.set(key, entry);
         return entry;
       },
-      draw(ctx, bullet) {
-        const quality = (typeof gameSettings !== 'undefined' && gameSettings && gameSettings.graphicsQuality) ? gameSettings.graphicsQuality : 'high';
-        const sprite = this.getSprite(bullet.color, bullet.radius, bullet.isCrit, bullet.isGlacier, quality);
-        if (bullet.isGlacier) {
-          ctx.save();
-          ctx.translate(bullet.x, bullet.y);
-          ctx.rotate(bullet.angle);
-          ctx.drawImage(sprite.canvas, -sprite.cx, -sprite.cy);
-          ctx.restore();
-        } else {
-          ctx.drawImage(sprite.canvas, bullet.x - sprite.cx, bullet.y - sprite.cy);
-        }
-      },
       clear() {
         this.cache.clear();
       }
@@ -8183,393 +7953,8 @@
     spatialGrid = new SpatialGrid(96);
     window.spatialGrid = spatialGrid;
 
-    /* ==============================================================
-       YENİ: GPU DOKU ATLASI (GPU SPRITE ATLAS & OFFSCREEN RENDERER)
-       Tüm oyun varlıklarını (Kristaller, Hurda, Düşman Silüetleri,
-       Seçkin Taç ve Kalkanlar vb.) tek seferde GPU doku belleğine alır.
-       Her karede binlerce ctx.beginPath, ctx.arc, ctx.stroke ve
-       vektörel yol hesaplama yerine saf donanım hızlandırmalı
-       ctx.drawImage ile render alarak CPU çizim darboğazını sıfırlar.
-       ============================================================== */
-    const GPUSpriteAtlas = {
-      xpGem: null,
-      scrap: null,
-      eliteRing: null,
-      aegisRing: null,
-      particleGlowCache: new Map(),
-      enemySprites: new Map(),
-      _initialized: false,
-      init() {
-        if (this._initialized) return;
-        // PixiJS v8 saf WebGL modunda ctx null ise 2D offscreen canvas tahsislerini atla
-        if (typeof ctx === 'undefined' || !ctx) {
-          return;
-        }
-        this._initialized = true;
-        this.createXpGemSprite();
-        this.createScrapSprite();
-        this.createEnemySprites();
-        this.createEliteDecorations();
-      },
-      createEliteDecorations() {
-        // Altın Seçkin Taç Halkası (Dashed Circle) - GPU Önbellek
-        const ec = document.createElement('canvas');
-        ec.width = 64;
-        ec.height = 64;
-        const ectx = ec.getContext('2d');
-        ectx.strokeStyle = '#ffe600';
-        ectx.lineWidth = 2.5;
-        ectx.setLineDash([6, 5]);
-        ectx.beginPath();
-        ectx.arc(32, 32, 24, 0, Math.PI * 2);
-        ectx.stroke();
-        this.eliteRing = ec;
-
-        // Aegis Kalkan Halkası - GPU Önbellek
-        const ac = document.createElement('canvas');
-        ac.width = 72;
-        ac.height = 72;
-        const actx = ac.getContext('2d');
-        actx.strokeStyle = '#00f3ff';
-        actx.lineWidth = 2.5;
-        actx.beginPath();
-        actx.arc(36, 36, 28, 0, Math.PI * 2);
-        actx.stroke();
-        this.aegisRing = ac;
-      },
-      createXpGemSprite() {
-        const c = document.createElement('canvas');
-        c.width = 28;
-        c.height = 28;
-        const octx = c.getContext('2d');
-        const cx = 14, cy = 14, r = 6;
-        octx.save();
-        octx.shadowColor = '#00f3ff';
-        octx.shadowBlur = 8;
-        octx.fillStyle = '#00f3ff';
-        octx.beginPath();
-        octx.moveTo(cx, cy - r);
-        octx.lineTo(cx + r, cy);
-        octx.lineTo(cx, cy + r);
-        octx.lineTo(cx - r, cy);
-        octx.closePath();
-        octx.fill();
-        octx.fillStyle = '#ffffff';
-        octx.beginPath();
-        octx.arc(cx, cy, 2, 0, Math.PI * 2);
-        octx.fill();
-        octx.restore();
-        this.xpGem = { canvas: c, cx: 14, cy: 14 };
-      },
-      createScrapSprite() {
-        const c = document.createElement('canvas');
-        c.width = 30;
-        c.height = 30;
-        const octx = c.getContext('2d');
-        const cx = 15, cy = 15, r = 7;
-        octx.save();
-        octx.shadowColor = '#ffb300';
-        octx.shadowBlur = 6;
-        octx.fillStyle = '#ffb300';
-        octx.strokeStyle = '#fff3c4';
-        octx.lineWidth = 1.5;
-        octx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const a = i * Math.PI / 3;
-          const px = cx + Math.cos(a) * r;
-          const py = cy + Math.sin(a) * r;
-          if (i === 0) octx.moveTo(px, py); else octx.lineTo(px, py);
-        }
-        octx.closePath();
-        octx.fill();
-        octx.stroke();
-        octx.fillStyle = '#3a2200';
-        octx.beginPath();
-        octx.arc(cx, cy, 2.5, 0, Math.PI * 2);
-        octx.fill();
-        octx.restore();
-        this.scrap = { canvas: c, cx: 15, cy: 15 };
-      },
-      createEnemySprites() {
-        this.enemySprites.clear();
-        const types = [
-          { type: 'scout', color: '#ff0055', sz: 40 },
-          { type: 'heavy', color: '#ffaa00', sz: 54 },
-          { type: 'kamikaze', color: '#ff3300', sz: 40 },
-          { type: 'phantom', color: '#b000ff', sz: 42 },
-          { type: 'fast', color: '#00f3ff', sz: 38 },
-          { type: 'shooter', color: '#a855f7', sz: 46 },
-          { type: 'nemesis', color: '#ef4444', sz: 64 },
-          { type: 'hatchery_pod', color: '#10b981', sz: 48 },
-          { type: 'shadow_clone', color: '#c084fc', sz: 42 },
-          { type: 'boss_omega', color: '#ff0055', sz: 110 },
-          { type: 'boss_hive', color: '#10b981', sz: 104 },
-          { type: 'boss_shadow', color: '#a855f7', sz: 104 },
-          { type: 'boss_reactor', color: '#f97316', sz: 104 }
-        ];
-        const states = [
-          { key: 'normal', flash: false, elite: false },
-          { key: 'flash', flash: true, elite: false },
-          { key: 'elite', flash: false, elite: true }
-        ];
-
-        for (const t of types) {
-          for (const s of states) {
-            const cacheKey = `${t.type}_${s.key}`;
-            const c = document.createElement('canvas');
-            c.width = t.sz;
-            c.height = t.sz;
-            const octx = c.getContext('2d');
-            const cx = t.sz / 2;
-            const cy = t.sz / 2;
-
-            const col = s.flash ? '#ffffff' : (s.elite ? '#ffe600' : t.color);
-            const blur = s.flash ? 16 : (s.elite ? 14 : 8);
-
-            octx.save();
-            octx.translate(cx, cy);
-            octx.fillStyle = col;
-            octx.shadowColor = col;
-            octx.shadowBlur = blur;
-
-            if (t.type === 'scout') {
-              octx.beginPath();
-              octx.moveTo(16, 0);
-              octx.lineTo(-12, -12);
-              octx.lineTo(-6, 0);
-              octx.lineTo(-12, 12);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = s.flash ? '#ffffff' : '#fecdd3';
-              octx.lineWidth = 1.6;
-              octx.stroke();
-              octx.fillStyle = '#ffffff';
-              octx.beginPath();
-              octx.arc(2, 0, 2.8, 0, Math.PI * 2);
-              octx.fill();
-            } else if (t.type === 'heavy') {
-              octx.beginPath();
-              octx.moveTo(17, 0);
-              octx.lineTo(8.5, 15);
-              octx.lineTo(-8.5, 15);
-              octx.lineTo(-17, 0);
-              octx.lineTo(-8.5, -15);
-              octx.lineTo(8.5, -15);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#fde68a';
-              octx.lineWidth = 2.0;
-              octx.stroke();
-              octx.fillStyle = '#111116';
-              octx.beginPath();
-              octx.arc(0, 0, 7.5, 0, Math.PI * 2);
-              octx.fill();
-              octx.fillStyle = col;
-              octx.beginPath();
-              octx.arc(0, 0, 4.2, 0, Math.PI * 2);
-              octx.fill();
-            } else if (t.type === 'kamikaze') {
-              octx.beginPath();
-              octx.moveTo(14, 0);
-              octx.lineTo(-10, -8);
-              octx.lineTo(-10, 8);
-              octx.closePath();
-              octx.fill();
-            } else if (t.type === 'phantom') {
-              octx.beginPath();
-              octx.moveTo(13, 0);
-              octx.lineTo(-9, -11);
-              octx.lineTo(-2, 0);
-              octx.lineTo(-9, 11);
-              octx.closePath();
-              octx.fill();
-            } else if (t.type === 'fast') {
-              octx.beginPath();
-              octx.moveTo(15, 0);
-              octx.lineTo(-11, -7);
-              octx.lineTo(-4, 0);
-              octx.lineTo(-11, 7);
-              octx.closePath();
-              octx.fill();
-            } else if (t.type === 'shooter') {
-              octx.beginPath();
-              for (let i = 0; i < 8; i++) {
-                const a = (i * Math.PI) / 4;
-                const px = Math.cos(a) * 14, py = Math.sin(a) * 14;
-                if (i === 0) octx.moveTo(px, py); else octx.lineTo(px, py);
-              }
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#fff';
-              octx.lineWidth = 1.5;
-              octx.stroke();
-            } else if (t.type === 'nemesis') {
-              octx.beginPath();
-              octx.moveTo(26, 0);
-              octx.lineTo(12, -18);
-              octx.lineTo(-16, -22);
-              octx.lineTo(-24, -10);
-              octx.lineTo(-18, 0);
-              octx.lineTo(-24, 10);
-              octx.lineTo(-16, 22);
-              octx.lineTo(12, 18);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#fca5a5';
-              octx.lineWidth = 2.0;
-              octx.stroke();
-            } else if (t.type === 'hatchery_pod') {
-              octx.beginPath();
-              for (let i = 0; i < 6; i++) {
-                const a = (i * Math.PI) / 3;
-                const px = Math.cos(a) * 18, py = Math.sin(a) * 18;
-                if (i === 0) octx.moveTo(px, py); else octx.lineTo(px, py);
-              }
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#fef08a';
-              octx.lineWidth = 1.8;
-              octx.stroke();
-            } else if (t.type === 'shadow_clone') {
-              octx.beginPath();
-              octx.moveTo(17, 0);
-              octx.lineTo(-12, -11);
-              octx.lineTo(-4, 0);
-              octx.lineTo(-12, 11);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#e9d5ff';
-              octx.lineWidth = 1.6;
-              octx.stroke();
-            } else if (t.type === 'boss_omega') {
-              octx.beginPath();
-              octx.moveTo(48, 0);
-              octx.lineTo(30, -26);
-              octx.lineTo(14, -44);
-              octx.lineTo(-22, -44);
-              octx.lineTo(-42, -24);
-              octx.lineTo(-36, 0);
-              octx.lineTo(-42, 24);
-              octx.lineTo(-22, 44);
-              octx.lineTo(14, 44);
-              octx.lineTo(30, 26);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#ffffff';
-              octx.lineWidth = 3.0;
-              octx.stroke();
-              // Forward railguns
-              octx.fillRect(16, -16, 34, 6);
-              octx.fillRect(16, 10, 34, 6);
-              // Reactor
-              octx.fillStyle = '#00f3ff';
-              octx.beginPath();
-              octx.arc(0, 0, 11, 0, Math.PI * 2);
-              octx.fill();
-            } else if (t.type === 'boss_hive') {
-              octx.beginPath();
-              octx.moveTo(42, 0);
-              octx.lineTo(24, -30);
-              octx.lineTo(-10, -40);
-              octx.lineTo(-38, -26);
-              octx.lineTo(-28, 0);
-              octx.lineTo(-38, 26);
-              octx.lineTo(-10, 40);
-              octx.lineTo(24, 30);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#fde047';
-              octx.lineWidth = 2.8;
-              octx.stroke();
-              octx.fillStyle = '#fde047';
-              octx.beginPath();
-              octx.arc(0, 0, 10, 0, Math.PI * 2);
-              octx.fill();
-            } else if (t.type === 'boss_shadow') {
-              octx.beginPath();
-              octx.moveTo(50, 0);
-              octx.lineTo(32, -12);
-              octx.lineTo(44, -32);
-              octx.lineTo(10, -24);
-              octx.lineTo(-22, -36);
-              octx.lineTo(-38, -12);
-              octx.lineTo(-26, 0);
-              octx.lineTo(-38, 12);
-              octx.lineTo(-22, 36);
-              octx.lineTo(10, 24);
-              octx.lineTo(44, 32);
-              octx.lineTo(32, 12);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#00f3ff';
-              octx.lineWidth = 2.8;
-              octx.stroke();
-              octx.fillStyle = '#00f3ff';
-              octx.beginPath();
-              octx.arc(0, 0, 8, 0, Math.PI * 2);
-              octx.fill();
-            } else if (t.type === 'boss_reactor') {
-              octx.beginPath();
-              octx.moveTo(42, 0);
-              octx.lineTo(28, -28);
-              octx.lineTo(0, -42);
-              octx.lineTo(-28, -28);
-              octx.lineTo(-42, 0);
-              octx.lineTo(-28, 28);
-              octx.lineTo(0, 42);
-              octx.lineTo(28, 28);
-              octx.closePath();
-              octx.fill();
-              octx.strokeStyle = '#fef08a';
-              octx.lineWidth = 3.0;
-              octx.stroke();
-              octx.fillStyle = '#ea580c';
-              octx.beginPath();
-              octx.arc(0, 0, 12, 0, Math.PI * 2);
-              octx.fill();
-            }
-            octx.restore();
-            this.enemySprites.set(cacheKey, { canvas: c, cx, cy });
-          }
-        }
-      },
-      getEnemySprite(type, isFlash, isElite) {
-        const stateKey = isFlash ? 'flash' : (isElite ? 'elite' : 'normal');
-        const alias = {
-          hive_mothership: 'boss_hive',
-          shadow_cavalier: 'boss_shadow',
-          reactor_core: 'boss_reactor',
-          omega_dreadnought: 'boss_omega',
-          boss: 'boss_omega',
-          tank: 'heavy',
-          swarm: 'fast'
-        };
-        const key = alias[type] || type;
-        return this.enemySprites.get(`${key}_${stateKey}`) || this.enemySprites.get(`${type}_${stateKey}`) || null;
-      },
-      getParticleSprite(color) {
-        if (this.particleGlowCache.has(color)) {
-          return this.particleGlowCache.get(color);
-        }
-        const c = document.createElement('canvas');
-        c.width = 32;
-        c.height = 32;
-        const octx = c.getContext('2d');
-        const grad = octx.createRadialGradient(16, 16, 0, 16, 16, 16);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.35, color);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        octx.fillStyle = grad;
-        octx.fillRect(0, 0, 32, 32);
-        this.particleGlowCache.set(color, c);
-        return c;
-      },
-      clear() {
-        this.particleGlowCache.clear();
-        this.enemySprites.clear();
-        this.init();
-      }
-    };
+    // [P1-8] Pixi-only WebGL 2.0 modu: Eski Canvas 2D GPUSpriteAtlas kaldırıldı (geriye dönük no-op stub)
+    const GPUSpriteAtlas = { init() {}, clear() {} };
 
     /* ==============================================================
        YENİ: SEÇİLEBİLİR GÖRSEL TEMALAR (THEMES)
@@ -8867,6 +8252,9 @@
         },
         highScore: 0,
         selectedShip: 'interceptor',
+        // [P1-9] Loadout tek otoritesi profil kökünde tutulur (meta yeniden
+        // inşa edilirken kaybolmaz). null = henüz migrate edilmedi.
+        loadout: null,
         createdAt: Date.now(),
         lastPlayed: Date.now()
       };
@@ -8996,6 +8384,9 @@
               localStorage.setItem('zortex_active_profile', activeProfileName);
             }
             meta = loadMeta();
+            if (window.ZortexMetaProgression && typeof window.ZortexMetaProgression.reloadForActiveProfile === 'function') {
+              window.ZortexMetaProgression.reloadForActiveProfile();
+            }
             updateMenuScrapDisplay();
             if (typeof updateActiveProfileUI === 'function') updateActiveProfileUI();
             if (typeof updateShipSelectorUI === 'function') updateShipSelectorUI();
@@ -9048,8 +8439,95 @@
       prof.meta = meta;
       prof.lastPlayed = Date.now();
       saveAllProfiles();
-      try { localStorage.setItem('zortex_meta', JSON.stringify(meta)); } catch(e) {}
     }
+
+    // [P1-9] Tek Otorite Kayıt & Hurda (Scrap) API'si (Otorite: zortex_profiles aktif profili)
+    function migrateLegacyMetaScrapOnce() {
+      try {
+        if (localStorage.getItem('zortex_scrap_migrated_v1') === '1') return;
+        const legacyRaw = localStorage.getItem('zortex_meta');
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          const legacyScrap = Math.max(0, Math.floor(Number(legacy && legacy.scrap) || 0));
+          if (typeof meta !== 'undefined' && meta && legacyScrap > (Number(meta.scrap) || 0)) {
+            meta.scrap = legacyScrap;
+            saveMeta();
+          }
+        }
+        localStorage.setItem('zortex_scrap_migrated_v1', '1');
+      } catch (e) {}
+    }
+
+    function getAuthoritativeScrap() {
+      if (typeof meta !== 'undefined' && meta && typeof meta.scrap === 'number' && !isNaN(meta.scrap)) {
+        return Math.max(0, Math.floor(meta.scrap));
+      }
+      const prof = getActiveProfile();
+      if (prof && prof.meta && typeof prof.meta.scrap === 'number' && !isNaN(prof.meta.scrap)) {
+        return Math.max(0, Math.floor(prof.meta.scrap));
+      }
+      return 0;
+    }
+
+    function setAuthoritativeScrap(nextValue) {
+      const safeVal = Math.max(0, Math.floor(Number(nextValue) || 0));
+      if (typeof meta !== 'undefined' && meta) {
+        meta.scrap = safeVal;
+      }
+      const prof = getActiveProfile();
+      if (prof) {
+        if (!prof.meta) prof.meta = createDefaultProfileData(activeProfileName).meta;
+        prof.meta.scrap = safeVal;
+      }
+      saveMeta();
+      return safeVal;
+    }
+
+    function addAuthoritativeScrap(delta) {
+      return setAuthoritativeScrap(getAuthoritativeScrap() + (Number(delta) || 0));
+    }
+
+    // [P1-9] Loadout (gemi/silah/çip) tek otorite API'si
+    function getProfileLoadout() {
+      const prof = getActiveProfile();
+      return (prof && prof.loadout && typeof prof.loadout === 'object') ? prof.loadout : null;
+    }
+
+    function saveProfileLoadout(loadout) {
+      if (!loadout || typeof loadout !== 'object') return null;
+      const prof = getActiveProfile();
+      prof.loadout = loadout;
+      prof.lastPlayed = Date.now();
+      saveAllProfiles();
+      return prof.loadout;
+    }
+
+    function migrateLegacyLoadoutOnce() {
+      const prof = getActiveProfile();
+      if (!prof || prof.loadout) return;
+      try {
+        const raw = localStorage.getItem('zortex_meta_progression_v2');
+        const legacy = raw ? JSON.parse(raw) : null;
+        if (legacy && typeof legacy === 'object') {
+          prof.loadout = legacy;
+          prof.lastPlayed = Date.now();
+          saveAllProfiles();
+        }
+      } catch (e) {}
+    }
+
+    window.ZortexSave = {
+      authorityKey: 'zortex_profiles',
+      getScrap: getAuthoritativeScrap,
+      setScrap: setAuthoritativeScrap,
+      addScrap: addAuthoritativeScrap,
+      getLoadout: getProfileLoadout,
+      saveLoadout: saveProfileLoadout,
+      saveMeta,
+      saveAllProfiles,
+      migrateLegacyMetaScrapOnce,
+      migrateLegacyLoadoutOnce
+    };
 
     function saveHighScore(newScore) {
       if (newScore > highScore) {
@@ -9083,6 +8561,9 @@
       if (!prof) return;
       prof.lastPlayed = Date.now();
       meta = loadMeta();
+      if (window.ZortexMetaProgression && typeof window.ZortexMetaProgression.reloadForActiveProfile === 'function') {
+        window.ZortexMetaProgression.reloadForActiveProfile();
+      }
       highScore = prof.highScore || 0;
       selectedShipClass = prof.selectedShip || 'interceptor';
       saveAllProfiles();
@@ -9130,6 +8611,9 @@
           if (prof) {
             prof.lastPlayed = Date.now();
             meta = loadMeta();
+            if (window.ZortexMetaProgression && typeof window.ZortexMetaProgression.reloadForActiveProfile === 'function') {
+              window.ZortexMetaProgression.reloadForActiveProfile();
+            }
             highScore = prof.highScore || 0;
             selectedShipClass = prof.selectedShip || 'interceptor';
             const menuHs = document.getElementById('menuHighScore');
@@ -9308,6 +8792,7 @@
     syncProfilesFromServer();
     window.syncProfilesFromServer = syncProfilesFromServer;
     let meta = loadMeta();
+    migrateLegacyMetaScrapOnce();
     window.meta = meta;
     window.buyHangarUpgrade = buyHangarUpgrade;
     window.getHangarBonus = getHangarBonus;
@@ -10508,18 +9993,6 @@
           }
         }
       }
-      draw(ctx) {
-        if (!ctx) return;
-        ctx.save();
-        const starBase = (typeof currentTheme !== 'undefined' && currentTheme.canvas) ? currentTheme.canvas.stars : '#7df9ff';
-        ctx.fillStyle = starBase;
-        for (let i = 0; i < this.stars.length; i++) {
-          const s = this.stars[i];
-          ctx.globalAlpha = s.alpha * 0.8;
-          ctx.fillRect(s.x, s.y, s.size, s.layer === 3 ? s.size * 2 : s.size);
-        }
-        ctx.restore();
-      }
     }
 
     // ==============================================================
@@ -10913,43 +10386,6 @@
       }
 
       // Renk Bazlı Batch Rendering (Canvas 2D Geri Çekilme Uyumluluğu)
-      draw(ctx, cullLeft = -Infinity, cullRight = Infinity, cullTop = -Infinity, cullBottom = Infinity) {
-        if (this.activeCount === 0) return;
-        ctx.save();
-        ctx.globalCompositeOperation = (typeof autoPerformanceMode !== 'undefined' && autoPerformanceMode) ? 'source-over' : 'lighter';
-
-        for (const bucket of this.batchBuckets.values()) {
-          bucket.length = 0;
-        }
-
-        for (let i = 0; i < this.activeCount; i++) {
-          const p = this.pool[i];
-          if (p.x < cullLeft || p.x > cullRight || p.y < cullTop || p.y > cullBottom) continue;
-          let bucket = this.batchBuckets.get(p.color);
-          if (!bucket) {
-            bucket = [];
-            this.batchBuckets.set(p.color, bucket);
-          }
-          bucket.push(p);
-        }
-
-        for (const [color, bucket] of this.batchBuckets.entries()) {
-          const count = bucket.length;
-          if (count === 0) continue;
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          for (let j = 0; j < count; j++) {
-            const p = bucket[j];
-            const alphaRatio = p.life / p.maxLife;
-            const sz = Math.max(1, (p.size * alphaRatio * 1.8) | 0);
-            const px = (p.x - (sz >> 1)) | 0;
-            const py = (p.y - (sz >> 1)) | 0;
-            ctx.rect(px, py, sz, sz);
-          }
-          ctx.fill();
-        }
-        ctx.restore();
-      }
     }
     window.ParticleSystem = ParticleSystem;
 
@@ -11113,9 +10549,6 @@
             this.pool[i].sprite.visible = false;
           }
         }
-      }
-      draw(ctx) {
-        // 100% WebGL 2.0 ortamında tüm metinler pixiTextContainer GPU konteynerinde doğrudan renderlanır.
       }
     }
 
@@ -11545,16 +10978,13 @@
         if (typeof gameState !== 'undefined' && gameState !== 'PLAYING') return;
         if (this.dashCooldown <= 0 && !this.isDashing) {
           this.isDashing = true;
-          this.dashTimer = 0.20 * (this.dashDistanceModifier || 1.0); // duration (Gravity Shift desteği)
-          this.dashInvulnerableTimer = 0.12 * (this.dashDistanceModifier || 1.0); // 0.12 sn tam dokunulmazlık (Bölüm 15.2)
-          this.dashCooldown = this.dashCooldownTime * (this.dashCooldownModifier || 1.0); // Overload Cap desteği
-          if (this.hasGhostDash) {
-            this._ghostDashHits = new Set();
-          }
+          this.dashTimer = 0.20; // duration
+          this.dashInvulnerableTimer = 0.12; // 0.12 sn tam dokunulmazlık (Bölüm 15.2)
+          this.dashCooldown = this.dashCooldownTime;
           let dx = 0, dy = 0;
-          if (keys['KeyW'] || keys['KeyZ'] || keys['ArrowUp']) dy -= 1;
+          if (keys['KeyW'] || keys['ArrowUp']) dy -= 1;
           if (keys['KeyS'] || keys['ArrowDown']) dy += 1;
-          if (keys['KeyA'] || keys['KeyQ'] || keys['ArrowLeft']) dx -= 1;
+          if (keys['KeyA'] || keys['ArrowLeft']) dx -= 1;
           if (keys['KeyD'] || keys['ArrowRight']) dx += 1;
           if (gamepadMoveX !== 0 || gamepadMoveY !== 0) {
             dx = gamepadMoveX;
@@ -11693,14 +11123,8 @@
       takeDamage(amount, sourceName = 'SİBERNETİK SÜRÜ') {
         if (this.godMode) return; // Test/Sandbox Ölümsüzlük Modu
         if (this.isDashing) {
-          if (this.dashInvulnerableTimer > 0 || this.hasGhostDash) return; // İlk 0.12 sn veya Hayalet Dash boyunca tam dokunulmaz
+          if (this.dashInvulnerableTimer > 0) return; // İlk 0.12 sn tam dokunulmaz (Bölüm 15.2)
           amount *= 0.50; // Kalan dash süresince %50 hasar azaltma
-        }
-        // [PASİF 14] Phantom Plate (Hayalet Plaka) -> % Kaçınma Şansı
-        if (this.dodgeChance > 0 && Math.random() < this.dodgeChance) {
-          particles.emit(this.x, this.y, '#c084fc', 12, 4, 2.5, 0.35);
-          textManager.add('👻 KAÇINILDI!', this.x, this.y - 24, '#c084fc', 15, 0.75);
-          return;
         }
         if (this.isUltimateActive && window.MutationsManager && window.MutationsManager.activeMutations.overdrive === 'ironclad') {
           amount *= 0.50; // Zırh Modu Mutasyonu: Overdrive süresince %50 hasar azaltma (Bölüm 7.1)
@@ -11731,36 +11155,6 @@
         const totalArmor = (this.damageReduction || 0) + (this.bionicArmor || 0);
         amount *= Math.max(0.2, 1 - totalArmor);
 
-        // [PASİF 19] Titanium Core (Titanyum Çekirdek) -> Çarpışma / Temas Hasarı Direnci
-        if (this.contactResist > 0 && sourceName !== 'DÜŞMAN MERMİSİ') {
-          amount *= Math.max(0.2, 1 - this.contactResist);
-        }
-
-        // [PASİF 30] Cursed Chip (Lanetli Çip) -> +% Alınan Hasar
-        if (this.cursedChipBonus > 0) {
-          amount *= (1 + this.cursedChipBonus * 0.5);
-        }
-
-        // [PASİF 17] Reactive Armor (Tepkisel Zırh) -> Hasar alınca çevredeki düşmanları iter ve hasar verir
-        if (this.hasReactiveArmor && typeof enemies !== 'undefined' && enemies.length > 0) {
-          if (typeof addShockwave === 'function') addShockwave(this.x, this.y, 0x3b82f6, 175, 0.35, 4.0);
-          particles.emit(this.x, this.y, '#3b82f6', 20, 5, 3, 0.5);
-          for (let i = enemies.length - 1; i >= 0; i--) {
-            const e = enemies[i];
-            if (!e || e.dead) continue;
-            const d = Math.hypot(e.x - this.x, e.y - this.y);
-            if (d < 175) {
-              const nx = (e.x - this.x) / (d || 1);
-              const ny = (e.y - this.y) / (d || 1);
-              if (typeof e.applyKnockback === 'function') e.applyKnockback(nx, ny, 14);
-              if (e.hit(this.bulletDamage * 1.25, false)) {
-                e.dead = true;
-                e.markedForRemoval = true;
-              }
-            }
-          }
-        }
-
         triggerRumble('heavy');
         triggerTrauma(Math.min(0.28, 0.08 + amount * 0.01), this.angle + Math.PI, 3.0);
         screenShake = Math.max(screenShake, 2 + Math.min(3, amount * 0.08));
@@ -11777,6 +11171,7 @@
           const absorbed = Math.min(this.shield, amount);
           this.shield -= absorbed;
           amount -= absorbed;
+          markHUDDirty();
           this.shieldImpactTimer = 0.25;
           particles.emit(this.x, this.y, '#00f3ff', 12, 5, 3.5, 0.4);
           if (prevShield > 0 && this.shield <= 0) {
@@ -11839,24 +11234,12 @@
           if (wave < 6 && runStats) {
             runStats.hullDamageTakenBeforeWave6 = true;
           }
-          // [PASİF 20] Cheap Escape (Ucuz Kaçış) -> Ölümcül darbeyi 1 kez engeller ve 2.5 sn dokunulmazlık verir
-          if (this.health <= amount && this.hasCheapEscape) {
-            this.hasCheapEscape = false;
-            if (window.inventoryManager) window.inventoryManager.cheapEscapeUsed = true;
-            this.health = Math.max(1, Math.round(this.maxHealth * 0.25));
-            this.emergencyBarrierTimer = 2.5;
-            screenShake = 8;
-            if (typeof addShockwave === 'function') addShockwave(this.x, this.y, 0xffe600, 210, 0.45, 4.5);
-            particles.emit(this.x, this.y, '#ffe600', 40, 7, 4, 1.0);
-            textManager.add('⚡ UCUZ KAÇIŞ! ÖLÜM ENGELLENDİ!', this.x, this.y - 45, '#ffe600', 20, 2.2);
-            audio.playShieldBreak();
-            return;
-          }
           // Titan Diriliş Çekirdeği (Tech Tree Node)
           if (this.health <= amount && this.hasTitanRevive && !this.titanReviveUsed) {
             this.titanReviveUsed = true;
             this.health = Math.round(this.maxHealth * 0.40);
             this.shield = this.maxShield;
+            markHUDDirty();
             screenShake = 5;
             particles.emit(this.x, this.y, '#00f3ff', 50, 8, 4, 1.2);
             textManager.add('💎 TİTAN DİRİLİŞ ÇEKİRDEĞİ! 💎', this.x, this.y - 45, '#00f3ff', 24, 2.5);
@@ -11865,13 +11248,7 @@
           }
 
           this.health -= amount;
-          // [PASİF 18] Emergency Repair Drone (Acil Onarım Dronu) -> Can <%25'e düşünce 5 sn'de %30 can yeniler
-          if (this.hasEmergencyRepair && (this.health / this.maxHealth) <= 0.25 && (this.emergencyRepairCd || 0) <= 0 && this.health > 0) {
-            this.emergencyRepairTimer = 5.0;
-            this.emergencyRepairCd = 60.0;
-            textManager.add('🩹 ACİL ONARIM DRONU AKTİF!', this.x, this.y - 38, '#10b981', 18, 1.8);
-            particles.emit(this.x, this.y, '#10b981', 25, 5, 3, 0.8);
-          }
+          markHUDDirty();
           screenShake = 3;
           audio.playExplosion(0.30);
           particles.emit(this.x, this.y, '#ff0055', 12, 4, 3);
@@ -11900,17 +11277,9 @@
         if (typeof hasTechNode === 'function' && hasTechNode('util_scavenger')) {
           finalAmt *= 1.25;
         }
-        // [PASİF 30] Cursed Chip (Lanetli Çip) -> +% Kazanç Bonusu
-        if (this.cursedChipBonus > 0) {
-          finalAmt *= (1 + this.cursedChipBonus);
-        }
         this.xp += finalAmt;
         let ultMult = this.shipClassId === 'spectre' ? 0.52 : 0.40;
         if (this.hasOverdriveBattery) ultMult *= 1.45;
-        // [PASİF 41] Overclock Module -> Ulti dolum hızını artırır
-        if (this.ultimateCooldownMultiplier && this.ultimateCooldownMultiplier < 1.0) {
-          ultMult /= this.ultimateCooldownMultiplier;
-        }
         this.ultimateCharge = Math.min(this.maxUltimate, (this.ultimateCharge || 0) + finalAmt * ultMult);
         audio.playPickup();
         if (this.xp >= this.nextLevelXp && (typeof gameState === 'undefined' || gameState !== 'UPGRADE')) {
@@ -11930,6 +11299,7 @@
         this.health = Math.min(this.maxHealth, this.health + healAmt);
         const shieldAmt = Math.round(this.maxShield * 0.50);
         this.shield = Math.min(this.maxShield, this.shield + shieldAmt);
+        markHUDDirty();
         audio.playLevelUp();
         textManager.add('SEVİYE ATLADIN!', this.x, this.y - 40, '#ffe600', 24, 1.5);
         particles.emit(this.x, this.y, '#ffe600', 40, 7, 5);
@@ -11963,31 +11333,13 @@
         if (this.quantumShieldTimer > 0) this.quantumShieldTimer -= dt;
         if (this.quantumCooldown > 0) this.quantumCooldown -= dt;
         if (this.isFrosted > 0) this.isFrosted -= dt;
-        if (this.cyberInstinctCd > 0) this.cyberInstinctCd -= dt;
-        if (this.emergencyRepairCd > 0) this.emergencyRepairCd -= dt;
-
-        // [PASİF 37] Nanite Coating (Nanit Kaplama) -> Sürekli Can Yenilenmesi
-        if (this.healthRegenRate > 0 && this.health > 0 && this.health < this.maxHealth && (typeof gameState === 'undefined' || gameState === 'PLAYING')) {
-          this.health = Math.min(this.maxHealth, this.health + this.healthRegenRate * dt);
-        }
-
-        // [PASİF 18] Emergency Repair Drone -> 5 saniyede %30 can yenileme
-        if (this.emergencyRepairTimer > 0) {
-          this.emergencyRepairTimer -= dt;
-          if (this.health > 0 && this.health < this.maxHealth) {
-            this.health = Math.min(this.maxHealth, this.health + (this.maxHealth * 0.30 / 5.0) * dt);
-            if (Math.random() < 0.3) particles.emit(this.x, this.y, '#10b981', 1, 2.5, 2, 0.3);
-          }
-        }
 
         // Cooldowns (Zaman Dondurucu Mutasyonu: Overdrive esnasında yetenek sayaçları donar)
-        // [PASİF 41] Overclock Module -> Tüm yetenek bekleme sürelerini hızlandırır
-        const cdRate = (this.ultimateCooldownMultiplier && this.ultimateCooldownMultiplier < 1.0) ? (1.0 / this.ultimateCooldownMultiplier) : 1.0;
         const isChronoFrozen = this.isUltimateActive && window.MutationsManager && window.MutationsManager.activeMutations.overdrive === 'chrono';
         if (!isChronoFrozen) {
-          if (this.dashCooldown > 0) this.dashCooldown -= dt * cdRate;
-          if (this.decoyCooldown > 0) this.decoyCooldown -= dt * cdRate;
-          if (this.gravityAnchorCooldown > 0) this.gravityAnchorCooldown -= dt * cdRate;
+          if (this.dashCooldown > 0) this.dashCooldown -= dt;
+          if (this.decoyCooldown > 0) this.decoyCooldown -= dt;
+          if (this.gravityAnchorCooldown > 0) this.gravityAnchorCooldown -= dt;
         }
         if (this.dashInvulnerableTimer > 0) this.dashInvulnerableTimer -= dt;
         if (this.fireCooldown > 0) this.fireCooldown -= dt;
@@ -12042,10 +11394,6 @@
 
         // Adrenalin Hız Çarpanları
         let curSpeed = this.speed;
-        // [PASİF 23] Inertia Dampener (Atalet Sönümleyici) -> İvme, manevra hızı ve yavaşlatma direnci
-        if (this.frictionModifier && this.frictionModifier > 1.0) {
-          curSpeed *= (1 + Math.min(0.35, (this.frictionModifier - 1.0) * 0.22));
-        }
         if (this.combo >= 25) curSpeed *= 1.18;
         if (this.combo >= 50) {
           curSpeed *= 1.32;
@@ -12055,7 +11403,7 @@
             particles.emit(this.x, this.y, rainbow[Math.floor(Math.random() * rainbow.length)], 2, 3, 2, 0.3);
           }
         }
-        if (this.isFrosted > 0) curSpeed *= (this.frictionModifier > 1.0 ? 0.90 : 0.75);
+        if (this.isFrosted > 0) curSpeed *= 0.75;
 
         // Movement (Klavye veya Gamepad - 144Hz Delta Time Uyumlu)
         const dtNorm = dt * 60;
@@ -12068,25 +11416,6 @@
           this.x += moveX * this.dashSpeed * dtNorm;
           this.y += moveY * this.dashSpeed * dtNorm;
           this.dashTimer -= dt;
-
-          // [PASİF 22] Ghost Dash (Hayalet İtiş) -> İçinden geçilen düşmanlara 50+ hasar verir
-          if (this.hasGhostDash && typeof enemies !== 'undefined' && enemies.length > 0) {
-            if (!this._ghostDashHits) this._ghostDashHits = new Set();
-            for (let gi = enemies.length - 1; gi >= 0; gi--) {
-              const ge = enemies[gi];
-              if (!ge || ge.dead || this._ghostDashHits.has(ge)) continue;
-              const gd = Math.hypot(ge.x - this.x, ge.y - this.y);
-              if (gd <= (this.radius || 18) + (ge.radius || 15) + 22) {
-                this._ghostDashHits.add(ge);
-                particles.emit(ge.x, ge.y, '#00f3ff', 10, 4, 2.5, 0.35);
-                textManager.add('👻 HAYALET DARBESİ!', ge.x, ge.y - 22, '#00f3ff', 13, 0.55);
-                if (ge.hit(50 + this.bulletDamage * 0.8, false)) {
-                  ge.dead = true;
-                  ge.markedForRemoval = true;
-                }
-              }
-            }
-          }
 
           this.dashTrailTimer = (this.dashTrailTimer || 0) + dt;
           if (this.dashTrailTimer >= 0.035) {
@@ -12120,31 +11449,11 @@
             );
           }
 
-          if (this.dashTimer <= 0) {
-            this.isDashing = false;
-            // [PASİF 24] Gravity Shift (Yerçekimi Kayması) -> Dash sonunda çekim dalgası
-            if (this.dashDistanceModifier && this.dashDistanceModifier > 1.0 && typeof enemies !== 'undefined') {
-              if (typeof addShockwave === 'function') addShockwave(this.x, this.y, 0xc084fc, 165, 0.35, 3.5);
-              particles.emit(this.x, this.y, '#c084fc', 18, 4.5, 3, 0.45);
-              for (let qi = enemies.length - 1; qi >= 0; qi--) {
-                const qe = enemies[qi];
-                if (!qe || qe.dead) continue;
-                const qd = Math.hypot(qe.x - this.x, qe.y - this.y);
-                if (qd < 165 && qd > 5) {
-                  qe.x += ((this.x - qe.x) / qd) * 32;
-                  qe.y += ((this.y - qe.y) / qd) * 32;
-                  if (qe.hit(this.bulletDamage * 1.1, false)) {
-                    qe.dead = true;
-                    qe.markedForRemoval = true;
-                  }
-                }
-              }
-            }
-          }
+          if (this.dashTimer <= 0) this.isDashing = false;
         } else {
-          if (keys['KeyW'] || keys['KeyZ'] || keys['ArrowUp']) moveY -= 1;
+          if (keys['KeyW'] || keys['ArrowUp']) moveY -= 1;
           if (keys['KeyS'] || keys['ArrowDown']) moveY += 1;
-          if (keys['KeyA'] || keys['KeyQ'] || keys['ArrowLeft']) moveX -= 1;
+          if (keys['KeyA'] || keys['ArrowLeft']) moveX -= 1;
           if (keys['KeyD'] || keys['ArrowRight']) moveX += 1;
 
           if (gamepadMoveX !== 0 || gamepadMoveY !== 0) {
@@ -12247,25 +11556,7 @@
         // Firing Weapon (Mouse, Gamepad veya Otomatik)
         const shouldFire = mouse.down || autoFire || gamepadFiring || this.isUltimateActive;
 
-        // [PASİF 4] Overheat Barrel (Aşırı Isınan Namlu) -> Sürekli ateşte hasar artışı
-        if (this.hasOverheatBarrel) {
-          if (shouldFire) {
-            this.overheatTimer = Math.min(4.0, (this.overheatTimer || 0) + dt);
-            if (this.overheatTimer > 1.5 && Math.random() < 0.25) {
-              particles.emit(this.x + Math.cos(this.angle) * 18, this.y + Math.sin(this.angle) * 18, '#ff5500', 1, 2.5, 2, 0.2);
-            }
-          } else {
-            this.overheatTimer = Math.max(0, (this.overheatTimer || 0) - dt * 2.0);
-          }
-        } else {
-          this.overheatTimer = 0;
-        }
-
         let currentFireRate = this.isUltimateActive ? 0.06 : this.fireRate;
-        // [PASİF 1] Core Cooler (Çekirdek Soğutucu) -> Ateşleme hızı çarpanı
-        if (this.fireRateModifier && this.fireRateModifier < 1.0) {
-          currentFireRate *= this.fireRateModifier;
-        }
         if (this.isUltimateActive && window.MutationsManager && window.MutationsManager.activeMutations.overdrive === 'bullet_storm') {
           currentFireRate *= 0.5; // Ateş Seli Mutasyonu: 2 kat seri ateş
         }
@@ -12308,7 +11599,7 @@
               const bAngle = this.angle + startOffset + bIdx * spreadStep;
               const startX = this.x + Math.cos(bAngle) * 22;
               const startY = this.y + Math.sin(bAngle) * 22;
-              const beamLen = 1400 * (this.bulletScaleModifier || 1.0);
+              const beamLen = 1400;
               const endX = startX + Math.cos(bAngle) * beamLen;
               const endY = startY + Math.sin(bAngle) * beamLen;
 
@@ -12327,7 +11618,7 @@
                     const isCrit = Math.random() < this.critChance;
                     const finalDmg = isCrit ? tickDmg * 2.2 : tickDmg;
                     if (this.hasAbsoluteZero) {
-                      e.freezeTimer = Math.max(e.freezeTimer || 0, 1.8 * (this.cryoDurationMultiplier || 1.0));
+                      e.freezeTimer = Math.max(e.freezeTimer || 0, 1.8);
                     }
                     const dead = e.hit(finalDmg, isCrit);
                     if (dead) {
@@ -12429,20 +11720,14 @@
 
         // Kinetik Uydular Dönüşü
         if (this.orbitalShields) {
-          const dMultOrb = this.droneMultiplier || 1.0;
           for (const os of this.orbitalShields) {
-            os.angle += dt * os.speed * dMultOrb;
+            os.angle += dt * os.speed;
           }
         }
 
-        // [PASİF 13] Drone Commander (Dron Komutanı) -> Dron yoksa 1 dron verir, tüm dronların hız/hasarını artırır
-        const dMult = this.droneMultiplier || 1.0;
-        if (dMult > 1.0 && this.drones.length === 0) {
-          this.addDrone();
-        }
         // Update Drones
         for (const d of this.drones) {
-          d.angle += dt * 2.5 * dMult;
+          d.angle += dt * 2.5;
           d.fireCooldown -= dt;
           if (d.fireCooldown <= 0 && enemies.length > 0) {
             let closest = null, minDist = 400;
@@ -12457,37 +11742,17 @@
             }
             if (closest) {
               const shotAngle = Math.atan2(closest.y - droneY, closest.x - droneX);
-              bullets.push(new Bullet(droneX, droneY, shotAngle, this.bulletDamage * 0.7 * dMult, '#00ffcc', 14, false));
+              bullets.push(new Bullet(droneX, droneY, shotAngle, this.bulletDamage * 0.7, '#00ffcc', 14, false));
               runStats.bulletsFired++;
               audio.playLaser(1.4);
-              d.fireCooldown = 0.45 / dMult;
-            }
-          }
-        }
-
-        // [PASİF 28] Miner Drone (Madenci Dronu) -> Uzaktaki XP kristallerini otomatik toplar
-        if (this.hasMinerDrone && typeof gems !== 'undefined' && gems.length > 0) {
-          this.minerDroneTimer = (this.minerDroneTimer || 0) - dt;
-          if (this.minerDroneTimer <= 0) {
-            this.minerDroneTimer = 0.35;
-            let pulled = 0;
-            for (let gi = 0; gi < gems.length && pulled < 2; gi++) {
-              const g = gems[gi];
-              if (g && !g.isVacuumed) {
-                const gd = Math.hypot(g.x - this.x, g.y - this.y);
-                if (gd < 650) {
-                  g.isVacuumed = true;
-                  particles.emit(g.x, g.y, '#ffe600', 2, 2, 2, 0.25);
-                  pulled++;
-                }
-              }
+              d.fireCooldown = 0.45;
             }
           }
         }
 
         // 1. Siber Savunma Tareti (Deployable Sentry Turret)
         if (this.hasSentryTurret) {
-          this.sentryCooldown -= dt * cdRate;
+          this.sentryCooldown -= dt;
           if (this.sentryCooldown <= 0) {
             this.sentryCooldown = 22.0;
             this.deploySentryTurret();
@@ -12736,357 +12001,8 @@
         this.triggerMuzzleFlash('blaster', color, this.isUltimateActive ? 1.5 : 1.0, isCrit, 0.06);
       }
 
-      draw(ctx) {
-        ctx.save();
-        const isLow = (typeof gameSettings !== 'undefined' && gameSettings && gameSettings.graphicsQuality === 'low');
-
-        // Draw Ghost Trails
-        for (const t of this.ghostTrails) {
-          ctx.save();
-          ctx.globalAlpha = t.alpha * 0.4;
-          ctx.translate(t.x, t.y);
-          ctx.rotate(t.angle);
-          this.drawShipMesh(ctx, this.shipClass ? this.shipClass.color : '#00f3ff');
-          ctx.restore();
-        }
-
-        // Draw Drones
-        for (const d of this.drones) {
-          const dx = this.x + Math.cos(d.angle) * d.dist;
-          const dy = this.y + Math.sin(d.angle) * d.dist;
-          ctx.save();
-          ctx.translate(dx, dy);
-          ctx.rotate(d.angle + Math.PI / 2);
-          ctx.fillStyle = '#00ffcc';
-          if (!isLow) {
-            ctx.shadowColor = '#00ffcc';
-            ctx.shadowBlur = 10;
-          }
-          ctx.beginPath();
-          ctx.arc(0, 0, 6, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Draw Orbital Shields
-        if (this.orbitalShields) {
-          for (const os of this.orbitalShields) {
-            const ox = (os.x !== undefined) ? os.x : (this.x + Math.cos(os.angle) * os.dist);
-            const oy = (os.y !== undefined) ? os.y : (this.y + Math.sin(os.angle) * os.dist);
-            ctx.save();
-            ctx.fillStyle = '#00f3ff';
-            if (!isLow) {
-              ctx.shadowColor = '#00f3ff';
-              ctx.shadowBlur = 12;
-            }
-            ctx.beginPath();
-            ctx.arc(ox, oy, os.radius, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-
-        // Draw Player Ship
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.angle);
-
-        // Shield glow
-        if (this.shield > 0) {
-          ctx.strokeStyle = `rgba(0, 243, 255, ${0.3 + (this.shield / this.maxShield) * 0.5})`;
-          ctx.lineWidth = 2.5;
-          if (!isLow) {
-            ctx.shadowColor = '#00f3ff';
-            ctx.shadowBlur = 15;
-          }
-          ctx.beginPath();
-          ctx.arc(0, 0, this.radius + 6, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Emergency Barrier bubble
-        if (this.emergencyBarrierTimer > 0) {
-          ctx.strokeStyle = '#00f3ff';
-          ctx.lineWidth = 3;
-          if (!isLow) {
-            ctx.shadowColor = '#00f3ff';
-            ctx.shadowBlur = 20;
-          }
-          ctx.beginPath();
-          ctx.arc(0, 0, this.radius + 14, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Rezonans Reaktör Aurorası (Plasma Aurora)
-        if (this.hasPlasmaAurora && this.shield > 0) {
-          ctx.save();
-          ctx.strokeStyle = '#00f3ff';
-          ctx.lineWidth = 2.5;
-          ctx.globalAlpha = 0.45 + 0.25 * Math.sin((this.plasmaAuroraAngle || 0) * 2);
-          ctx.setLineDash([14, 8]);
-          ctx.lineDashOffset = -(this.plasmaAuroraAngle || 0) * 18;
-          ctx.beginPath();
-          ctx.arc(0, 0, 145, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Ship body
-        const defaultShipCol = (typeof currentTheme !== 'undefined' && currentTheme.canvas) ? currentTheme.canvas.shipDefault : (this.shipClass ? this.shipClass.color : '#00f3ff');
-        const mainColor = this.isUltimateActive ? '#ffe600' : ((gameSettings && gameSettings.theme !== 'cyberpunk') ? defaultShipCol : (this.shipClass ? this.shipClass.color : '#00f3ff'));
-        this.drawShipMesh(ctx, mainColor);
-
-        ctx.restore();
-      }
 
       // YENİ: Sınıfa göre özelleştirilmiş fütüristik gövde ve itici tasarımı
-      drawShipMesh(ctx, mainColor) {
-        const t = performance.now() / 1000;
-        const isMoving = (keys['KeyW'] || keys['KeyZ'] || keys['KeyS'] || keys['KeyA'] || keys['KeyQ'] || keys['KeyD'] ||
-                          keys['ArrowUp'] || keys['ArrowDown'] || keys['ArrowLeft'] || keys['ArrowRight'] ||
-                          gamepadMoveX !== 0 || gamepadMoveY !== 0 || this.isDashing);
-        const flicker = 0.8 + 0.2 * Math.sin(t * 35);
-        const flameBaseLen = (this.isDashing ? 32 : (isMoving ? 20 : 10)) * flicker;
-
-        // Dinamik itici alevi çizici yardımcı fonksiyon
-        const drawFlame = (fx, fy, flen, fwidth, outerCol, innerCol) => {
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          // Dış alev konisi
-          ctx.fillStyle = outerCol;
-          ctx.beginPath();
-          ctx.moveTo(fx, fy - fwidth * 0.5);
-          ctx.lineTo(fx - flen, fy);
-          ctx.lineTo(fx, fy + fwidth * 0.5);
-          ctx.closePath();
-          ctx.fill();
-          // İç beyaz-sıcak çekirdek
-          ctx.fillStyle = innerCol;
-          ctx.beginPath();
-          ctx.moveTo(fx, fy - fwidth * 0.25);
-          ctx.lineTo(fx - flen * 0.55, fy);
-          ctx.lineTo(fx, fy + fwidth * 0.25);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        };
-
-        if (this.shipClassId === 'titan') {
-          // ========================================================
-          // 🛡️ TITAN: Ağır Zırhlı Dreadnought Kruvazörü
-          // ========================================================
-          // 4 adet ağır termal roket nozulu
-          drawFlame(-16, -11, flameBaseLen * 0.85, 6, '#ff5500', '#ffe600');
-          drawFlame(-18, -4, flameBaseLen * 1.1, 7, '#ff7700', '#ffffff');
-          drawFlame(-18, 4, flameBaseLen * 1.1, 7, '#ff7700', '#ffffff');
-          drawFlame(-16, 11, flameBaseLen * 0.85, 6, '#ff5500', '#ffe600');
-
-          // Ağır yan zırh sponsonları ve kanat plakaları
-          ctx.fillStyle = '#0f172a';
-          ctx.strokeStyle = '#ffb300';
-          ctx.lineWidth = 2.5;
-          ctx.shadowColor = '#ffb300';
-          ctx.shadowBlur = 12;
-
-          ctx.beginPath();
-          ctx.moveTo(22, 0);          // Koçbaşı ön burun
-          ctx.lineTo(16, -9);
-          ctx.lineTo(6, -18);         // Sol ağır zırh mahmuzu
-          ctx.lineTo(-6, -21);
-          ctx.lineTo(-17, -15);       // Sol arka köşe
-          ctx.lineTo(-14, -8);
-          ctx.lineTo(-19, 0);         // Arka merkez oyuk
-          ctx.lineTo(-14, 8);
-          ctx.lineTo(-17, 15);        // Sağ arka köşe
-          ctx.lineTo(-6, 21);
-          ctx.lineTo(6, 18);          // Sağ ağır zırh mahmuzu
-          ctx.lineTo(16, 9);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // Katmanlı ön zırh plakası (Hex Shield Prow)
-          ctx.fillStyle = '#1e293b';
-          ctx.strokeStyle = '#ffe600';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(18, 0);
-          ctx.lineTo(10, -7);
-          ctx.lineTo(-2, -9);
-          ctx.lineTo(-8, 0);
-          ctx.lineTo(-2, 9);
-          ctx.lineTo(10, 7);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // Merkezde dönen ve nabız gibi atan Füzyon Reaktörü Çekirdeği
-          const coreRot = t * 2.5;
-          ctx.save();
-          ctx.translate(0, 0);
-          ctx.rotate(coreRot);
-          ctx.strokeStyle = '#ffb300';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(-5, -5, 10, 10);
-          ctx.restore();
-          ctx.fillStyle = '#ffe600';
-          ctx.shadowColor = '#ffe600';
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(0, 0, 3.8 + Math.sin(t * 12) * 1.2, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Zırhlı komuta vizörü (dar camgöbeği optik yarık)
-          ctx.fillStyle = '#00f3ff';
-          ctx.shadowColor = '#00f3ff';
-          ctx.shadowBlur = 8;
-          ctx.fillRect(8, -3, 5, 6);
-
-          // Yan Flak Namluları
-          ctx.fillStyle = '#475569';
-          ctx.fillRect(-2, -22, 6, 2.5);
-          ctx.fillRect(-2, 19.5, 6, 2.5);
-
-        } else if (this.shipClassId === 'spectre') {
-          // ========================================================
-          // 🔮 SPECTRE: İleri-Açılı Gizli Siber Suikastçı (Forward-Swept)
-          // ========================================================
-          // 3 adet mor-neon iyon jeti
-          drawFlame(-13, -6, flameBaseLen * 0.9, 5, '#a855f7', '#00ffcc');
-          drawFlame(-15, 0, flameBaseLen * 1.25, 7, '#c084fc', '#ffffff');
-          drawFlame(-13, 6, flameBaseLen * 0.9, 5, '#a855f7', '#00ffcc');
-
-          // Gövde ana geometrisi (Grumman X-29 / Bird-of-Prey tarzı siber casus)
-          ctx.fillStyle = '#0a0518';
-          ctx.strokeStyle = '#bd00ff';
-          ctx.lineWidth = 2.2;
-          ctx.shadowColor = '#bd00ff';
-          ctx.shadowBlur = 14;
-
-          ctx.beginPath();
-          ctx.moveTo(27, 0);          // İğne burun
-          ctx.lineTo(12, -7);
-          ctx.lineTo(18, -21);        // İleri açılı sol kanat ucu
-          ctx.lineTo(8, -17);
-          ctx.lineTo(-5, -12);
-          ctx.lineTo(-14, -8);        // Sol itici kaidesi
-          ctx.lineTo(-10, 0);         // Arka kuyruk oyuğu
-          ctx.lineTo(-14, 8);         // Sağ itici kaidesi
-          ctx.lineTo(-5, 12);
-          ctx.lineTo(8, 17);
-          ctx.lineTo(18, 21);         // İleri açılı sağ kanat ucu
-          ctx.lineTo(12, 7);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // Fütüristik Neon Siber Devre Hatları (Kanat İçi Matris)
-          ctx.strokeStyle = '#00ffcc';
-          ctx.lineWidth = 1.2;
-          ctx.shadowColor = '#00ffcc';
-          ctx.shadowBlur = 6;
-          ctx.beginPath();
-          ctx.moveTo(10, 0);
-          ctx.lineTo(5, -10);
-          ctx.lineTo(14, -17);
-          ctx.moveTo(10, 0);
-          ctx.lineTo(5, 10);
-          ctx.lineTo(14, 17);
-          ctx.stroke();
-
-          // Elmas Kesim Kristal Kokpit (Zümrüt Yeşili)
-          ctx.fillStyle = '#00ffcc';
-          ctx.shadowColor = '#00ffcc';
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.moveTo(12, 0);
-          ctx.lineTo(2, -3.5);
-          ctx.lineTo(-5, 0);
-          ctx.lineTo(2, 3.5);
-          ctx.closePath();
-          ctx.fill();
-
-          // Kanat ucu faz kayması LED'leri (Mor/Yeşil titreşim)
-          const beaconOn = Math.sin(t * 10) > 0;
-          ctx.fillStyle = beaconOn ? '#00ffcc' : '#bd00ff';
-          ctx.beginPath();
-          ctx.arc(17, -19.5, 2, 0, Math.PI * 2);
-          ctx.arc(17, 19.5, 2, 0, Math.PI * 2);
-          ctx.fill();
-
-        } else {
-          // ========================================================
-          // ⚡ INTERCEPTOR: Seri Delici Süpersonik Avcı (Viper Delta)
-          // ========================================================
-          // Çift kanat iticisi ve merkez ana motor
-          drawFlame(-15, -6, flameBaseLen * 0.8, 4.5, '#0099ff', '#00f3ff');
-          drawFlame(-17, 0, flameBaseLen * 1.3, 8, '#00f3ff', '#ffffff');
-          drawFlame(-15, 6, flameBaseLen * 0.8, 4.5, '#0099ff', '#00f3ff');
-
-          // Aerodinamik Keskin Çift Delta Gövde
-          ctx.fillStyle = '#060e20';
-          ctx.strokeStyle = mainColor;
-          ctx.lineWidth = 2.2;
-          ctx.shadowColor = mainColor;
-          ctx.shadowBlur = 12;
-
-          ctx.beginPath();
-          ctx.moveTo(27, 0);          // Sivri burun ucu
-          ctx.lineTo(8, -6);
-          ctx.lineTo(4, -18);         // Sol dış kanat ucu
-          ctx.lineTo(-15, -16);       // Sol arka kanat ucu
-          ctx.lineTo(-10, -7);
-          ctx.lineTo(-17, 0);         // Ana motor arkası
-          ctx.lineTo(-10, 7);
-          ctx.lineTo(-15, 16);        // Sağ arka kanat ucu
-          ctx.lineTo(4, 18);          // Sağ dış kanat ucu
-          ctx.lineTo(8, 6);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // Gövde yarış çizgileri ve neon panel hatları
-          ctx.strokeStyle = '#00f3ff';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(18, 0);
-          ctx.lineTo(0, -9);
-          ctx.lineTo(-8, -13);
-          ctx.moveTo(18, 0);
-          ctx.lineTo(0, 9);
-          ctx.lineTo(-8, 13);
-          ctx.stroke();
-
-          // İkili Railgun Namluları (Kanat monteli)
-          ctx.fillStyle = '#00f3ff';
-          ctx.shadowColor = '#00f3ff';
-          ctx.shadowBlur = 6;
-          ctx.fillRect(4, -19.5, 8, 2);
-          ctx.fillRect(4, 17.5, 8, 2);
-
-          // 3D Parlak Kokpit (Neon Pembe/Kırmızı hedef vizörü)
-          ctx.fillStyle = '#ff007f';
-          ctx.shadowColor = '#ff007f';
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.ellipse(3, 0, 8, 3.5, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Kokpit üstü yansıma çizgisi
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(7, -1);
-          ctx.lineTo(0, -2);
-          ctx.stroke();
-
-          // Kanat ucu yanıp sönen siber LED'ler (Port/Starboard)
-          ctx.fillStyle = Math.sin(t * 8) > 0 ? '#00f3ff' : '#ff0055';
-          ctx.beginPath();
-          ctx.arc(-13, -15, 2, 0, Math.PI * 2);
-          ctx.arc(-13, 15, 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
       toJSON() {
         const copy = Object.assign({}, this);
         delete copy.sprite;
@@ -13134,29 +12050,23 @@
         this.init(x, y, angle, damage, color, speed, isCrit, isEnemy, skipPool);
       }
       init(x, y, angle, damage, color, speed = 16, isCrit = false, isEnemy = false, skipPool = false) {
-        const pRef = (!isEnemy && typeof player !== 'undefined' && player) ? player : null;
-        const spdMult = (pRef && pRef.bulletSpeedMultiplier > 1.0) ? pRef.bulletSpeedMultiplier : 1.0;
-        const scaleMult = (pRef && pRef.bulletScaleModifier > 1.0) ? pRef.bulletScaleModifier : 1.0;
-        const finalSpeed = speed * spdMult;
         this.x = x;
         this.y = y;
         this.angle = angle;
-        this.vx = Math.cos(angle) * finalSpeed;
-        this.vy = Math.sin(angle) * finalSpeed;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
         this.damage = damage;
         this.color = color;
-        this.radius = (isCrit ? 5 : 3.5) * scaleMult;
+        this.radius = isCrit ? 5 : 3.5;
         this.isCrit = isCrit;
         this.isEnemy = isEnemy;
-        this.life = 1.6 * scaleMult;
+        this.life = 1.6;
         this.pierce = 0;
         this.ricochet = 0;
         this.isCryo = false;
         this.isExplosive = false;
         this.isGlacier = false;
         this.isTempest = false;
-        this.isShrapnel = false;
-        this.isNanite = false;
         this.weaponType = 'blaster';
         this.knockbackPower = 3.2;
         this.hitSet = null;
@@ -13175,7 +12085,6 @@
             this.sprite.x = this.x;
             this.sprite.y = this.y;
             this.sprite.rotation = this.angle;
-            if (scaleMult > 1.0) this.sprite.scale.set(scaleMult);
             if (this.color) this.sprite.tint = hexToPixiColor(this.color);
             if (skipPool) this.sprite.visible = false;
             pixiBulletsContainer.addChild(this.sprite);
@@ -13183,29 +12092,23 @@
         }
       }
       reset(x, y, angle, damage, color, speed = 16, isCrit = false, isEnemy = false) {
-        const pRef = (!isEnemy && typeof player !== 'undefined' && player) ? player : null;
-        const spdMult = (pRef && pRef.bulletSpeedMultiplier > 1.0) ? pRef.bulletSpeedMultiplier : 1.0;
-        const scaleMult = (pRef && pRef.bulletScaleModifier > 1.0) ? pRef.bulletScaleModifier : 1.0;
-        const finalSpeed = speed * spdMult;
         this.x = x;
         this.y = y;
         this.angle = angle;
-        this.vx = Math.cos(angle) * finalSpeed;
-        this.vy = Math.sin(angle) * finalSpeed;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
         this.damage = damage;
         this.color = color;
-        this.radius = (isCrit ? 5 : 3.5) * scaleMult;
+        this.radius = isCrit ? 5 : 3.5;
         this.isCrit = isCrit;
         this.isEnemy = isEnemy;
-        this.life = 1.6 * scaleMult;
+        this.life = 1.6;
         this.pierce = 0;
         this.ricochet = 0;
         this.isCryo = false;
         this.isExplosive = false;
         this.isGlacier = false;
         this.isTempest = false;
-        this.isShrapnel = false;
-        this.isNanite = false;
         this.weaponType = 'blaster';
         this.knockbackPower = 3.2;
         if (this.hitSet) this.hitSet.clear();
@@ -13354,7 +12257,6 @@
           if (playerBulletPool.length < 350) playerBulletPool.push(this);
         }
       }
-      draw(ctx) {}
       toJSON() {
         const copy = Object.assign({}, this);
         delete copy.sprite;
@@ -13996,8 +12898,7 @@
         const rail = this.weapons.railgun;
         if (this.activeWeaponId === 'railgun') {
           if (isFirePressed) {
-            const chargeDt = dt / ((player && player.fireRateModifier && player.fireRateModifier < 1.0) ? player.fireRateModifier : 1.0);
-            rail.updateCharge(chargeDt, true);
+            rail.updateCharge(dt, true);
           } else if (rail.charge > 0) {
             this.fire(player, { chargeLevel: rail.charge });
             rail.charge = 0;
@@ -14014,32 +12915,6 @@
       }
       fire(player, options = {}) {
         this.currentWeapon.fire(player, options);
-        // [PASİF 39] Static Discharge (Statik Deşarj) -> Her 10 atışta bir mini EMP dalgası
-        if (player && player.hasStaticDischarge) {
-          player.staticDischargeCounter = (player.staticDischargeCounter || 0) + 1;
-          if (player.staticDischargeCounter >= 10) {
-            player.staticDischargeCounter = 0;
-            if (typeof addShockwave === 'function') addShockwave(player.x, player.y, 0x38bdf8, 185, 0.35, 3.8);
-            particles.emit(player.x, player.y, '#38bdf8', 22, 5, 3, 0.45);
-            if (typeof textManager !== 'undefined') textManager.add('⚡ STATİK DEŞARJ!', player.x, player.y - 32, '#38bdf8', 15, 0.8);
-            if (typeof audio !== 'undefined' && audio && typeof audio.playZap === 'function') audio.playZap();
-            if (typeof enemies !== 'undefined' && enemies.length > 0) {
-              for (let si = enemies.length - 1; si >= 0; si--) {
-                const se = enemies[si];
-                if (!se || se.dead) continue;
-                const sd = Math.hypot(se.x - player.x, se.y - player.y);
-                if (sd <= 185) {
-                  se.freezeTimer = Math.max(se.freezeTimer || 0, 1.0 * (player.cryoDurationMultiplier || 1.0));
-                  se.isFrosted = Math.max(se.isFrosted || 0, 1.5);
-                  if (se.hit(player.bulletDamage * 1.15, false)) {
-                    se.dead = true;
-                    se.markedForRemoval = true;
-                  }
-                }
-              }
-            }
-          }
-        }
       }
       syncHUD() {
         if (typeof document === 'undefined') return;
@@ -14094,58 +12969,64 @@
         // Phase 2: 2.5D Sanal Z Derinliği (Derin uzaydan giriş)
         this.z = -0.32;
         this.baseScale = 1.0;
-        Object.defineProperty(this, 'sprite', { value: null, writable: true, configurable: true, enumerable: false });
-        Object.defineProperty(this, 'eliteSprite', { value: null, writable: true, configurable: true, enumerable: false });
-        Object.defineProperty(this, 'aegisSprite', { value: null, writable: true, configurable: true, enumerable: false });
-        Object.defineProperty(this, 'shadowSprite', { value: null, writable: true, configurable: true, enumerable: false });
+        this.sprite = null;
+        this.eliteSprite = null;
+        this.aegisSprite = null;
+        this.shadowSprite = null;
 
-        // Pixi Sprite Oluşturma
+        // [P0-4] PixiSpritePool üzerinden sıfır-tahsis sprite alımı
+        const poolMgr = window.ZortexPoolManager;
         if (typeof pixiTextures !== 'undefined' && typeof pixiEnemiesContainer !== 'undefined' && pixiEnemiesContainer) {
           const tex = getEnemyTexture(this.type);
           if (tex) {
-            this.sprite = new PIXI.Sprite(tex);
-            this.sprite.__owner = this;
-            this.sprite.anchor.set(0.5);
-            this.sprite.x = this.x;
-            this.sprite.y = this.y;
-            pixiEnemiesContainer.addChild(this.sprite);
+            if (poolMgr && poolMgr.spritePools && poolMgr.spritePools.has('enemies')) {
+              this.sprite = poolMgr.acquireSprite('enemies', tex, this.x, this.y);
+            } else {
+              this.sprite = new PIXI.Sprite(tex);
+              this.sprite.anchor.set(0.5);
+              this.sprite.x = this.x;
+              this.sprite.y = this.y;
+              pixiEnemiesContainer.addChild(this.sprite);
+            }
+            if (this.sprite) this.sprite.__owner = this;
           }
         }
         if (typeof pixiTextures !== 'undefined' && pixiTextures.drop_shadow && typeof pixiShadowsContainer !== 'undefined' && pixiShadowsContainer) {
-          this.shadowSprite = new PIXI.Sprite(pixiTextures.drop_shadow);
-          this.shadowSprite.__owner = this;
-          this.shadowSprite.anchor.set(0.5);
-          this.shadowSprite.alpha = 0.45;
-          pixiShadowsContainer.addChild(this.shadowSprite);
+          if (poolMgr && poolMgr.spritePools && poolMgr.spritePools.has('enemyShadows')) {
+            this.shadowSprite = poolMgr.acquireSprite('enemyShadows', pixiTextures.drop_shadow, this.x, this.y);
+          } else {
+            this.shadowSprite = new PIXI.Sprite(pixiTextures.drop_shadow);
+            this.shadowSprite.anchor.set(0.5);
+            pixiShadowsContainer.addChild(this.shadowSprite);
+          }
+          if (this.shadowSprite) {
+            this.shadowSprite.__owner = this;
+            this.shadowSprite.alpha = 0.45;
+          }
         }
       }
 
       destroy() {
         this.dead = true;
-        if (this.sprite) {
-          this.sprite.__owner = null;
-          if (this.sprite.parent) this.sprite.parent.removeChild(this.sprite);
-          try { this.sprite.destroy({ texture: false }); } catch (_) {}
-          this.sprite = null;
-        }
-        if (this.eliteSprite) {
-          this.eliteSprite.__owner = null;
-          if (this.eliteSprite.parent) this.eliteSprite.parent.removeChild(this.eliteSprite);
-          try { this.eliteSprite.destroy({ texture: false }); } catch (_) {}
-          this.eliteSprite = null;
-        }
-        if (this.aegisSprite) {
-          this.aegisSprite.__owner = null;
-          if (this.aegisSprite.parent) this.aegisSprite.parent.removeChild(this.aegisSprite);
-          try { this.aegisSprite.destroy({ texture: false }); } catch (_) {}
-          this.aegisSprite = null;
-        }
-        if (this.shadowSprite) {
-          this.shadowSprite.__owner = null;
-          if (this.shadowSprite.parent) this.shadowSprite.parent.removeChild(this.shadowSprite);
-          try { this.shadowSprite.destroy({ texture: false }); } catch (_) {}
-          this.shadowSprite = null;
-        }
+        const poolMgr = window.ZortexPoolManager;
+        const releaseOrDestroy = (sp, poolName) => {
+          if (!sp) return;
+          sp.__owner = null;
+          if (sp.__poolManaged && poolMgr) {
+            poolMgr.releaseSprite(poolName, sp);
+          } else {
+            if (sp.parent) sp.parent.removeChild(sp);
+            try { sp.destroy({ texture: false }); } catch (_) {}
+          }
+        };
+        releaseOrDestroy(this.sprite, 'enemies');
+        this.sprite = null;
+        releaseOrDestroy(this.eliteSprite, 'enemies');
+        this.eliteSprite = null;
+        releaseOrDestroy(this.aegisSprite, 'enemies');
+        this.aegisSprite = null;
+        releaseOrDestroy(this.shadowSprite, 'enemyShadows');
+        this.shadowSprite = null;
       }
 
       applyKnockback(vx, vy, impulse) {
@@ -14176,30 +13057,8 @@
 
       update(dt) {
         if (this.dead) return;
-        // [PASİF 33] Double Bet (Çifte Bahis) -> Düşman canı +%20
-        if (!this._doubleBetChecked) {
-          this._doubleBetChecked = true;
-          if (typeof player !== 'undefined' && player && player.hasDoubleBet && this.maxHp > 0) {
-            this.maxHp = Math.round(this.maxHp * 1.20);
-            this.hp = Math.round(this.hp * 1.20);
-          }
-        }
         this.updatePhysics(dt);
         if (this.flash > 0) this.flash -= dt;
-        if (this.isFrosted > 0) this.isFrosted = Math.max(0, this.isFrosted - dt);
-        if (this.freezeTimer > 0) this.freezeTimer = Math.max(0, this.freezeTimer - dt);
-
-        // [PASİF 9] Burn Sigil (Yanma Mührü) -> Süreli Yanma Hasarı (DoT)
-        if (this.burnTimer > 0) {
-          this.burnTimer -= dt;
-          this.burnTickAcc = (this.burnTickAcc || 0) + dt;
-          if (this.burnTickAcc >= 0.25) {
-            const bDmg = (this.burnDps || 10) * this.burnTickAcc;
-            this.burnTickAcc = 0;
-            particles.emit(this.x, this.y, '#ff6a00', 2, 2, 2, 0.25);
-            if (this.hit(bDmg, false, 0, null, 'burn_dot')) return;
-          }
-        }
 
         // Seçkin Düşman Affix Yetenekleri (Dual-Affix Destekli)
         if (this.isElite) {
@@ -14257,9 +13116,8 @@
           this.z = Math.max(0, this.z - dt * 0.90);
         }
 
-        // Alt sınıf davranışı (Donma ve Buz Yavaşlatması Desteği)
-        const moveDtMod = (this.freezeTimer > 0) ? 0.15 : ((this.isFrosted > 0) ? 0.60 : 1.0);
-        this.behavior(dt * moveDtMod);
+        // Alt sınıf davranışı
+        this.behavior(dt);
 
         // Logic - Render Ayrımı: Sprite'ın x, y, rotation, Z-scale ve tint özelliklerini senkronize et
         const depthScale = Math.max(0.60, 1.0 + this.z * 0.40);
@@ -14281,7 +13139,7 @@
           if (this.flash > 0) {
             this.sprite.tint = 0xffffff;
             this.sprite.alpha = 1.0;
-          } else if (this.freezeTimer > 0 || this.isFrosted > 0) {
+          } else if (this.isFrosted > 0) {
             this.sprite.tint = 0x67e8f9;
             this.sprite.alpha = 1.0;
           } else {
@@ -14295,10 +13153,15 @@
           }
         }
         if (this.isElite && !this.eliteSprite && typeof pixiTextures !== 'undefined' && pixiTextures.elite_ring && typeof pixiEnemiesContainer !== 'undefined' && pixiEnemiesContainer) {
-          this.eliteSprite = new PIXI.Sprite(pixiTextures.elite_ring);
-          this.eliteSprite.__owner = this;
-          this.eliteSprite.anchor.set(0.5);
-          pixiEnemiesContainer.addChild(this.eliteSprite);
+          const poolMgr = window.ZortexPoolManager;
+          if (poolMgr && poolMgr.spritePools && poolMgr.spritePools.has('enemies')) {
+            this.eliteSprite = poolMgr.acquireSprite('enemies', pixiTextures.elite_ring, this.x, this.y);
+          } else {
+            this.eliteSprite = new PIXI.Sprite(pixiTextures.elite_ring);
+            this.eliteSprite.anchor.set(0.5);
+            pixiEnemiesContainer.addChild(this.eliteSprite);
+          }
+          if (this.eliteSprite) this.eliteSprite.__owner = this;
         }
         if (this.eliteSprite) {
           const t = performance.now() * 0.001;
@@ -14311,10 +13174,15 @@
         }
         if (this.aegisShield > 0) {
           if (!this.aegisSprite && typeof pixiTextures !== 'undefined' && pixiTextures.aegis_ring && typeof pixiEnemiesContainer !== 'undefined' && pixiEnemiesContainer) {
-            this.aegisSprite = new PIXI.Sprite(pixiTextures.aegis_ring);
-            this.aegisSprite.__owner = this;
-            this.aegisSprite.anchor.set(0.5);
-            pixiEnemiesContainer.addChild(this.aegisSprite);
+            const poolMgr = window.ZortexPoolManager;
+            if (poolMgr && poolMgr.spritePools && poolMgr.spritePools.has('enemies')) {
+              this.aegisSprite = poolMgr.acquireSprite('enemies', pixiTextures.aegis_ring, this.x, this.y);
+            } else {
+              this.aegisSprite = new PIXI.Sprite(pixiTextures.aegis_ring);
+              this.aegisSprite.anchor.set(0.5);
+              pixiEnemiesContainer.addChild(this.aegisSprite);
+            }
+            if (this.aegisSprite) this.aegisSprite.__owner = this;
           }
           if (this.aegisSprite) {
             const t = performance.now() * 0.001;
@@ -14352,27 +13220,6 @@
 
       hit(damage, isCrit = false, knockbackImpulse = 0, shotAngle = null, weaponType = null) {
         if (this.dead) return true;
-        if (!this._doubleBetChecked) {
-          this._doubleBetChecked = true;
-          if (typeof player !== 'undefined' && player && player.hasDoubleBet && this.maxHp > 0) {
-            this.maxHp = Math.round(this.maxHp * 1.20);
-            this.hp = Math.round(this.hp * 1.20);
-          }
-        }
-
-        // [PASİF 32] Cyber Gambler (Siber Kumarbaz) -> %5 Iska, %10 3x Jackpot Hasar
-        if (typeof player !== 'undefined' && player && player.hasCyberGambler && weaponType !== 'burn_dot') {
-          const gRoll = Math.random();
-          if (gRoll < 0.05) {
-            textManager.add('🎲 ISKA!', this.x, this.y - 16, '#94a3b8', 13, 0.5);
-            return false;
-          } else if (gRoll < 0.15) {
-            damage *= 3.0;
-            isCrit = true;
-            textManager.add('🎰 JACKPOT 3x!', this.x, this.y - 26, '#ffe600', 17, 0.8);
-          }
-        }
-
         // Phase 2: Z darbe sıçraması (Impact lift)
         if (isCrit) {
           this.z = Math.min(0.22, this.z + 0.14);
@@ -14386,44 +13233,11 @@
           this.applyKnockback(kx, ky, knockbackImpulse);
         }
 
-        const isBossCheck = (this.type === 'boss' || this.isBoss || Boolean(this.bossType));
-        if (isBossCheck && this.invulnerableTimer > 0) {
+        if ((this.type === 'boss' || this.isBoss || Boolean(this.bossType)) && this.invulnerableTimer > 0) {
           if (Math.random() < 0.15) {
             textManager.add('BAĞIŞIK', this.x + (Math.random() * 40 - 20), this.y - this.radius, '#ffe600', 13, 0.5);
           }
           return false;
-        }
-
-        // [PASİF 42, 2, 3, 4, 6, 7, 9, 11, 31] Saldırı Pasif Çarpanları
-        if (typeof player !== 'undefined' && player && weaponType !== 'burn_dot') {
-          if (player.globalDamageMultiplier && player.globalDamageMultiplier > 1.0) {
-            damage *= player.globalDamageMultiplier;
-          }
-          if (player.killCounterBonus && player.killCounterBonus > 0) {
-            damage *= (1 + player.killCounterBonus);
-          }
-          if (player.hasOverheatBarrel && player.overheatTimer > 0) {
-            damage *= (1 + Math.min(0.45, (player.overheatTimer / 4.0) * 0.45));
-          }
-          if (player.hasBloodBond && (player.health / Math.max(1, player.maxHealth)) < 0.50) {
-            damage *= 1.50;
-          }
-          if (isCrit && player.critMultiplier && player.critMultiplier > 1.5) {
-            damage *= (player.critMultiplier / 1.5);
-          }
-          if ((this.type === 'heavy' || this.isElite || isBossCheck || this.aegisShield > 0) && player.antiArmorMultiplier && player.antiArmorMultiplier > 1.0) {
-            damage *= player.antiArmorMultiplier;
-          }
-          if ((this.aegisShield > 0 || this.isShieldLinked || this.shieldedByGenerator || this.isElite) && player.shieldBreakerMultiplier && player.shieldBreakerMultiplier > 1.0) {
-            damage *= player.shieldBreakerMultiplier;
-          }
-          if ((this.isFrosted > 0 || this.freezeTimer > 0) && player.cryoDamageMultiplier && player.cryoDamageMultiplier > 1.0) {
-            damage *= player.cryoDamageMultiplier;
-          }
-          if (player.burnDamageMultiplier && player.burnDamageMultiplier > 1.0) {
-            this.burnTimer = 2.5;
-            this.burnDps = (player.bulletDamage || 20) * 0.25 * player.burnDamageMultiplier;
-          }
         }
 
         // Shield Linker Kalkan Ağı: %70 hasar indirimi
@@ -14462,6 +13276,7 @@
 
         // [FAZ 3] Boss Zırh: Faz 1'de Taretler ayaktayken gövde zırhı %35 hasar saptırır
         const enemyList = (typeof window !== 'undefined' && Array.isArray(window.enemies)) ? window.enemies : (typeof enemies !== 'undefined' ? enemies : []);
+        const isBossCheck = (this.type === 'boss' || this.isBoss || Boolean(this.bossType));
         if (isBossCheck && this.phase === 1 && enemyList) {
           const hasActiveTurrets = enemyList.some(e => e && !e.dead && e.type === 'boss_turret');
           if (hasActiveTurrets) {
@@ -14604,56 +13419,12 @@
         this.dead = true;
         try {
           kills++;
-          // [PASİF 2] Kill Counter (Av Sayacı) -> Her 20 imhada kalıcı hasar bonusu
-          if (window.inventoryManager) {
-            window.inventoryManager.killCountForPassive = (window.inventoryManager.killCountForPassive || 0) + 1;
-            if (window.inventoryManager.killCountForPassive % 20 === 0) {
-              window.inventoryManager.applyPassiveModifiers();
-              if (player && player.killCounterBonus > 0) {
-                textManager.add(`🎯 AV SAYACI: +%${Math.round(player.killCounterBonus * 100)} HASAR!`, player.x, player.y - 32, '#ef4444', 14, 0.9);
-              }
-            }
-          }
-          // [PASİF 26] Scrap Converter (Hurda Dönüştürücü) -> Her 50 imhada +15 Hurda
-          if (player && player.hasScrapConverter) {
-            player.scrapConverterKills = (player.scrapConverterKills || 0) + 1;
-            if (player.scrapConverterKills >= 50) {
-              player.scrapConverterKills = 0;
-              scraps.push(new ScrapPickup(this.x, this.y, 15));
-              textManager.add('🔩 HURDA DÖNÜŞTÜRÜCÜ: +15 HURDA!', this.x, this.y - 28, '#ffe600', 15, 1.1);
-            }
-          }
-          // [PASİF 12] Hack Carrier (Siber Virüs Taşıyıcı) -> Ölen düşmandan yakındaki 2 düşmana siber virüs sıçrar
-          if (player && player.hasHackCarrier && typeof enemies !== 'undefined' && enemies.length > 0) {
-            let infected = 0;
-            for (let hi = enemies.length - 1; hi >= 0 && infected < 2; hi--) {
-              const he = enemies[hi];
-              if (!he || he.dead || he === this) continue;
-              const hd = Math.hypot(he.x - this.x, he.y - this.y);
-              if (hd <= 165) {
-                infected++;
-                he.isFrosted = Math.max(he.isFrosted || 0, 2.5);
-                particles.emit(he.x, he.y, '#00ff66', 8, 3, 2, 0.35);
-                if (typeof lightningArcs !== 'undefined' && typeof makeLightningArc === 'function') {
-                  lightningArcs.push(makeLightningArc(this.x, this.y, he.x, he.y));
-                }
-                if (he.hit((player.bulletDamage || 20) * 0.65, false, 0, null, 'abilities')) {
-                  he.dead = true;
-                  he.markedForRemoval = true;
-                }
-              }
-            }
-          }
-
           const isBossUnit = Boolean(this.type === 'boss' || this.isBoss || this.bossType);
           if (isBossUnit) {
             runStats.bossKills = (runStats.bossKills || 0) + 1;
             const fightDur = (performance.now() * 0.001) - (this.spawnTime || (performance.now() * 0.001));
             if (fightDur > 0 && fightDur <= 90.0) {
               runStats.bossKilledFast = true;
-            }
-            if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.happytime === 'function') {
-              window.ZortexCrazyGames.happytime();
             }
           }
           if (typeof player.addCombo === 'function') player.addCombo();
@@ -14766,24 +13537,20 @@
             }
           }
 
-          // [PASİF 27 & 35] Explorer Eye + Focus Lens -> Emanet düşme şansı artışı
-          const dropBoost = 1.0 + ((player && player.dropRateBonus) ? player.dropRateBonus : 0) + ((player && player.luckBonus) ? player.luckBonus * 0.005 : 0);
           const unownedRelics = RELICS_POOL.filter(r => !player.relics.some(pr => pr.id === r.id));
           if (unownedRelics.length > 0) {
-            const dropChance = isBossUnit ? 1.0 : (this.isElite ? 0.16 * dropBoost : 0.0);
+            const dropChance = isBossUnit ? 1.0 : (this.isElite ? 0.16 : 0.0);
             if (dropChance > 0 && gameRng() < dropChance) {
               const chosen = unownedRelics[Math.floor(gameRng() * unownedRelics.length)];
               relicPickups.push(new RelicPickup(this.x, this.y, chosen));
             }
           }
 
-          // Siber Sandık Düşüşü: Mini-Boss / Ana Boss veya Explorer Eye ile Elit düşmandan nadir sandık şansı
+          // Siber Sandık Düşüşü: YALNIZCA Mini-Boss (3 ödül) ve Ana Boss (5 ödül)
           if (window.ChestSystem && typeof window.ChestSystem.spawnChest === 'function') {
             if (isBossUnit) {
               const bTier = (typeof wave !== 'undefined' && wave >= 10) ? 'boss' : 'miniboss';
               window.ChestSystem.spawnChest(this.x, this.y, bTier);
-            } else if (this.isElite && player && player.dropRateBonus > 0 && gameRng() < player.dropRateBonus * 0.25) {
-              window.ChestSystem.spawnChest(this.x, this.y, 'elite');
             }
           }
 
@@ -14823,13 +13590,6 @@
             wave++;
             if (typeof window !== 'undefined') window.wave = wave;
 
-            // [PASİF 29] XP Interest (XP Faizi) -> Dalga/Boss sonunda mevcut XP üzerinden +%10 faiz
-            if (player && player.hasXpInterest) {
-              const interestXp = Math.max(15, Math.round((player.xp || 0) * 0.10 + (player.nextLevelXp || 100) * 0.10));
-              player.gainXp(interestXp);
-              textManager.add(`📈 XP FAİZİ: +${interestXp} XP!`, player.x, player.y - 36, '#10b981', 16, 1.5);
-            }
-
             if (meta.levels && meta.levels.wave_repair > 0) {
               const heal = meta.levels.wave_repair * 10;
               player.health = Math.min(player.maxHealth, player.health + heal);
@@ -14852,161 +13612,6 @@
         }
       }
 
-      draw(ctx) {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-
-        if (this.isElite) {
-          if (typeof GPUSpriteAtlas !== 'undefined' && GPUSpriteAtlas.eliteRing) {
-            ctx.save();
-            ctx.rotate(performance.now() / 250);
-            const scale = (this.radius + 7) / 24;
-            ctx.drawImage(GPUSpriteAtlas.eliteRing, -24 * scale, -24 * scale, 48 * scale, 48 * scale);
-            ctx.restore();
-          }
-
-          if (this.affix) {
-            ctx.save();
-            ctx.font = 'bold 10px "Segoe UI", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillStyle = this.secondaryAffix ? '#c084fc' : '#ffe600';
-            const tag1 = AFFIX_TAGS[this.affix] || 'ELITE';
-            const tag2 = this.secondaryAffix ? (' • ' + (AFFIX_TAGS[this.secondaryAffix] || '')) : '';
-            ctx.fillText(tag1 + tag2, 0, -this.radius - 12);
-            ctx.restore();
-          }
-
-          if (this.aegisShield > 0) {
-            if (typeof GPUSpriteAtlas !== 'undefined' && GPUSpriteAtlas.aegisRing) {
-              const scale = (this.radius + 12) / 28;
-              ctx.drawImage(GPUSpriteAtlas.aegisRing, -28 * scale, -28 * scale, 56 * scale, 56 * scale);
-            } else {
-              ctx.strokeStyle = '#00f3ff';
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.arc(0, 0, this.radius + 12, 0, Math.PI * 2);
-              ctx.stroke();
-            }
-          }
-        }
-
-        ctx.rotate(this.angle);
-
-        const sprite = (typeof GPUSpriteAtlas !== 'undefined' && GPUSpriteAtlas) ? GPUSpriteAtlas.getEnemySprite(this.type, this.flash > 0, this.isElite) : null;
-        if (sprite) {
-          ctx.drawImage(sprite.canvas, -sprite.cx, -sprite.cy);
-        } else if (this.type === 'boss' || this.type.includes('boss') || this.type === 'omega_dreadnought') {
-          // Devasa Fasetli Siber Dreadnought Zırhı (Asla Düz Daire Çizilmez)
-          const col = this.flash > 0 ? '#ffffff' : (this.color || '#ff0055');
-          const r = this.radius || 48;
-          ctx.fillStyle = this.flash > 0 ? '#ffffff' : '#14030a';
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 3.5;
-          ctx.shadowColor = col;
-          ctx.shadowBlur = this.flash > 0 ? 25 : 15;
-
-          // Açılı Ağır Şasi
-          ctx.beginPath();
-          ctx.moveTo(r, 0);
-          ctx.lineTo(r * 0.6, -r * 0.55);
-          ctx.lineTo(r * 0.25, -r * 0.95);
-          ctx.lineTo(-r * 0.5, -r * 0.95);
-          ctx.lineTo(-r * 0.9, -r * 0.5);
-          ctx.lineTo(-r * 0.75, 0);
-          ctx.lineTo(-r * 0.9, r * 0.5);
-          ctx.lineTo(-r * 0.5, r * 0.95);
-          ctx.lineTo(r * 0.25, r * 0.95);
-          ctx.lineTo(r * 0.6, r * 0.55);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // İleri Çift Ağır Top Namluları
-          ctx.fillStyle = col;
-          ctx.fillRect(r * 0.35, -r * 0.35, r * 0.75, 6);
-          ctx.fillRect(r * 0.35, r * 0.35 - 6, r * 0.75, 6);
-
-          // Merkez Kuantum Reaktörü
-          ctx.fillStyle = '#00f3ff';
-          ctx.shadowColor = '#00f3ff';
-          ctx.shadowBlur = 18;
-          ctx.beginPath();
-          ctx.moveTo(r * 0.3, 0);
-          ctx.lineTo(0, -r * 0.25);
-          ctx.lineTo(-r * 0.3, 0);
-          ctx.lineTo(0, r * 0.25);
-          ctx.closePath();
-          ctx.fill();
-
-          if (this.invulnerableTimer > 0) {
-            ctx.strokeStyle = '#ffe600';
-            ctx.lineWidth = 3;
-            ctx.globalAlpha = 0.5 + 0.5 * Math.sin(performance.now() / 40);
-            ctx.beginPath();
-            ctx.arc(0, 0, r + 10, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.globalAlpha = 1;
-          }
-        } else {
-          // Standart Düşmanlar İçin Açılı Avcı Şasisi (Asla Düz Daire Çizilmez)
-          const col = this.flash > 0 ? '#ffffff' : (this.color || '#ff0055');
-          const r = this.radius || 16;
-          ctx.fillStyle = col;
-          ctx.strokeStyle = this.flash > 0 ? '#ffffff' : '#ffffff';
-          ctx.lineWidth = 1.8;
-          ctx.shadowColor = col;
-          ctx.shadowBlur = 8;
-          ctx.beginPath();
-          ctx.moveTo(r * 1.2, 0);
-          ctx.lineTo(-r * 0.8, -r * 0.8);
-          ctx.lineTo(-r * 0.4, 0);
-          ctx.lineTo(-r * 0.8, r * 0.8);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        }
-
-        ctx.restore();
-
-        if (this.type === 'boss' || this.isBoss || Boolean(this.bossType)) {
-          const barW = 380;
-          const barH = 16;
-          const barX = W / 2 - barW / 2;
-          const barY = 38;
-
-          ctx.save();
-          // Arka plan siber çerçeve
-          ctx.fillStyle = 'rgba(5, 8, 18, 0.88)';
-          const phaseColor = this.phase === 3 ? '#ff0033' : (this.phase === 2 ? '#d946ef' : '#00f3ff');
-          ctx.strokeStyle = phaseColor;
-          ctx.lineWidth = 2;
-          ctx.fillRect(barX, barY, barW, barH);
-          ctx.strokeRect(barX, barY, barW, barH);
-
-          const hpPct = Math.max(0, Math.min(1, this.hp / this.maxHp));
-          ctx.fillStyle = phaseColor;
-          ctx.shadowColor = phaseColor;
-          ctx.shadowBlur = this.phase === 3 ? 16 : 10;
-          ctx.fillRect(barX + 2, barY + 2, (barW - 4) * hpPct, barH - 4);
-          ctx.shadowBlur = 0;
-
-          // Faz Eşik Çizgileri (%65 ve %30 sınırları)
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-          const p1Cut = barX + barW * 0.65;
-          const p2Cut = barX + barW * 0.30;
-          ctx.fillRect(p1Cut - 1, barY, 2, barH);
-          ctx.fillRect(p2Cut - 1, barY, 2, barH);
-
-          // Başlık ve Faz Durumu
-          ctx.textAlign = 'center';
-          ctx.font = 'bold 12px "Segoe UI", sans-serif';
-          ctx.fillStyle = '#ffffff';
-          const phaseTag = this.phase === 3 ? 'FAZ 3: AŞIRI YÜK (ENRAGE)' : (this.phase === 2 ? 'FAZ 2: REAKTÖR ÇATLAĞI' : 'FAZ 1: DIŞ ZIRH & TARETLER');
-          const bossLabel = this.bossName || this.bossTitle || 'OMEGA DREADNOUGHT';
-          ctx.fillText(`${bossLabel} • ${phaseTag} • %${Math.round(hpPct * 100)}`, W / 2, barY - 8);
-          ctx.restore();
-        }
-      }
       toJSON() {
         const copy = Object.assign({}, this);
         delete copy.sprite;
@@ -15657,13 +14262,6 @@
         }
 
         if (wave !== this.lastAnnouncedWave) {
-          if (this.lastAnnouncedWave >= 1 && typeof player !== 'undefined' && player && player.hasScrapShop) {
-            player.health = Math.min(player.maxHealth, player.health + 10);
-            particles.emit(player.x, player.y, '#22c55e', 14, 3.5, 2.5, 0.45);
-            if (typeof textManager !== 'undefined') {
-              textManager.add('🔧 HURDACI: +10 HP', player.x, player.y - 30, '#22c55e', 14, 1.1);
-            }
-          }
           this.lastAnnouncedWave = wave;
           this.announceWave(wave);
           // [FAZ 4] Bölüm 11.2: İsimli İntikam Düşmanı Doğumu
@@ -15902,14 +14500,19 @@
         this.value = value;
         this.radius = 5;
         this.color = '#00ffcc';
-        Object.defineProperty(this, 'sprite', { value: null, writable: true, configurable: true, enumerable: false });
+        this.sprite = null;
 
         if (typeof pixiTextures !== 'undefined' && pixiTextures.xpGem && typeof pixiGemsContainer !== 'undefined' && pixiGemsContainer) {
-          this.sprite = new PIXI.Sprite(pixiTextures.xpGem);
-          this.sprite.anchor.set(0.5);
-          this.sprite.x = this.x;
-          this.sprite.y = this.y;
-          pixiGemsContainer.addChild(this.sprite);
+          const poolMgr = window.ZortexPoolManager;
+          if (poolMgr && poolMgr.spritePools && poolMgr.spritePools.has('xpGems')) {
+            this.sprite = poolMgr.acquireSprite('xpGems', pixiTextures.xpGem, this.x, this.y);
+          } else {
+            this.sprite = new PIXI.Sprite(pixiTextures.xpGem);
+            this.sprite.anchor.set(0.5);
+            this.sprite.x = this.x;
+            this.sprite.y = this.y;
+            pixiGemsContainer.addChild(this.sprite);
+          }
         }
       }
       update(dt) {
@@ -15940,22 +14543,13 @@
       }
       destroy() {
         if (this.sprite) {
-          if (this.sprite.parent) this.sprite.parent.removeChild(this.sprite);
-          this.sprite.destroy({ texture: false });
+          if (this.sprite.__poolManaged && window.ZortexPoolManager) {
+            window.ZortexPoolManager.releaseSprite('xpGems', this.sprite);
+          } else {
+            if (this.sprite.parent) this.sprite.parent.removeChild(this.sprite);
+            this.sprite.destroy({ texture: false });
+          }
           this.sprite = null;
-        }
-      }
-      draw(ctx) {
-        if (!ctx) return;
-        if (typeof GPUSpriteAtlas !== 'undefined' && GPUSpriteAtlas && GPUSpriteAtlas.xpGem) {
-          ctx.drawImage(GPUSpriteAtlas.xpGem.canvas, this.x - GPUSpriteAtlas.xpGem.cx, this.y - GPUSpriteAtlas.xpGem.cy);
-        } else {
-          ctx.save();
-          ctx.fillStyle = this.color;
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
         }
       }
       toJSON() {
@@ -16018,14 +14612,11 @@
     // Ölen düşmandan hurda düşürür; değer dalga sayısıyla birlikte artar
     function dropScrap(enemy) {
       const t = SCRAP_DROP_TABLE[enemy.type];
-      if (!t) return;
-      const dropChanceMod = (typeof player !== 'undefined' && player && player.scrapDropBonus > 0) ? player.scrapDropBonus : 1.0;
-      if (gameRng() > Math.min(1.0, t.chance * dropChanceMod)) return;
+      if (!t || gameRng() > t.chance) return;
       const heatMult = (window.ZortexGameModes && typeof window.ZortexGameModes.getScrapMultiplier === 'function')
         ? window.ZortexGameModes.getScrapMultiplier()
         : 1.0;
-      const scrapValMod = (typeof player !== 'undefined' && player && player.scrapBonus > 0) ? player.scrapBonus : 1.0;
-      const value = Math.max(1, Math.round(t.base * (1 + (wave - 1) * 0.5) * heatMult * scrapValMod));
+      const value = Math.max(1, Math.round(t.base * (1 + (wave - 1) * 0.5) * heatMult));
       for (let i = 0; i < t.count; i++) {
         if (scraps.length >= 45) {
           if (scraps[0]) {
@@ -16051,15 +14642,20 @@
         this.vx = Math.cos(a) * 2.5;
         this.vy = Math.sin(a) * 2.5;
         this.life = 20;
-        Object.defineProperty(this, 'sprite', { value: null, writable: true, configurable: true, enumerable: false });
+        this.sprite = null;
 
         if (typeof pixiTextures !== 'undefined' && pixiTextures.scrap && typeof pixiScrapsContainer !== 'undefined' && pixiScrapsContainer) {
-          this.sprite = new PIXI.Sprite(pixiTextures.scrap);
-          this.sprite.anchor.set(0.5);
-          this.sprite.x = this.x;
-          this.sprite.y = this.y;
-          this.sprite.rotation = this.rot;
-          pixiScrapsContainer.addChild(this.sprite);
+          const poolMgr = window.ZortexPoolManager;
+          if (poolMgr && poolMgr.spritePools && poolMgr.spritePools.has('scraps')) {
+            this.sprite = poolMgr.acquireSprite('scraps', pixiTextures.scrap, this.x, this.y, this.rot);
+          } else {
+            this.sprite = new PIXI.Sprite(pixiTextures.scrap);
+            this.sprite.anchor.set(0.5);
+            this.sprite.x = this.x;
+            this.sprite.y = this.y;
+            this.sprite.rotation = this.rot;
+            pixiScrapsContainer.addChild(this.sprite);
+          }
         }
       }
       update(dt) {
@@ -16097,26 +14693,14 @@
       }
       destroy() {
         if (this.sprite) {
-          if (this.sprite.parent) this.sprite.parent.removeChild(this.sprite);
-          this.sprite.destroy({ texture: false });
+          if (this.sprite.__poolManaged && window.ZortexPoolManager) {
+            window.ZortexPoolManager.releaseSprite('scraps', this.sprite);
+          } else {
+            if (this.sprite.parent) this.sprite.parent.removeChild(this.sprite);
+            this.sprite.destroy({ texture: false });
+          }
           this.sprite = null;
         }
-      }
-      draw(ctx) {
-        if (!ctx) return;
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.rot);
-        if (this.life < 3 && Math.floor(this.life * 8) % 2 === 0) ctx.globalAlpha = 0.35;
-        if (typeof GPUSpriteAtlas !== 'undefined' && GPUSpriteAtlas && GPUSpriteAtlas.scrap) {
-          ctx.drawImage(GPUSpriteAtlas.scrap.canvas, -GPUSpriteAtlas.scrap.cx, -GPUSpriteAtlas.scrap.cy);
-        } else {
-          ctx.fillStyle = '#ffb300';
-          ctx.beginPath();
-          ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
       }
       toJSON() {
         const copy = Object.assign({}, this);
@@ -16251,54 +14835,6 @@
         for (let i = scrapStart; i < scraps.length; i++) place(scraps[i]);
       }
 
-      draw(ctx) {
-        const s = this.scale;
-        if (s <= 0) return;
-        const core = this.coreRadius;
-        const R = this.pullRadius;
-
-        ctx.save();
-        ctx.translate(this.x, this.y);
-
-        // Çekim alanı: mor hale (radyal gradyan)
-        const halo = ctx.createRadialGradient(0, 0, core, 0, 0, R);
-        halo.addColorStop(0, 'rgba(130, 30, 210, 0.38)');
-        halo.addColorStop(0.5, 'rgba(70, 10, 140, 0.13)');
-        halo.addColorStop(1, 'rgba(40, 0, 80, 0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(0, 0, R, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Dönen spiral kollar (girdap)
-        ctx.rotate(this.spin);
-        ctx.lineWidth = 2.5;
-        for (let arm = 0; arm < 4; arm++) {
-          ctx.rotate(Math.PI / 2);
-          ctx.strokeStyle = arm % 2 === 0 ? 'rgba(190, 90, 255, 0.7)' : 'rgba(255, 0, 200, 0.5)';
-          ctx.beginPath();
-          for (let k = 0; k <= 14; k++) {
-            const t = k / 14;
-            const r = core + t * (R * 0.8 - core);
-            const a = -t * 2.6;
-            const px = Math.cos(a) * r;
-            const py = Math.sin(a) * r;
-            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
-        }
-
-        // Olay ufku: siyah çekirdek ve parlak mor kenar
-        ctx.fillStyle = '#000';
-        ctx.strokeStyle = '#d07bff';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, core, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.restore();
-      }
     }
 
     // Oyuncudan adil mesafede (380-640px) sonsuz haritada kara delik oluşturur
@@ -16356,56 +14892,6 @@
         }
       }
 
-      draw(ctx) {
-        const [x1, y1, x2, y2] = this.beamEnds();
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.globalCompositeOperation = 'lighter';
-
-        const beam = () => {
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-        };
-
-        if (!this.isActive) {
-          // Uyarı: ince, yanıp sönen kesikli çizgi
-          ctx.globalAlpha = 0.3 + 0.25 * Math.sin(this.age * 25);
-          ctx.strokeStyle = '#ff8c00';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([10, 8]);
-          beam();
-          ctx.setLineDash([]);
-        } else {
-          // Aktif: geniş yarı saydam dış ışık + ince parlak çekirdek (shadowBlur yok → performans)
-          const flicker = 0.85 + Math.random() * 0.15;
-          ctx.globalAlpha = 0.35 * flicker;
-          ctx.strokeStyle = '#ff8c00';
-          ctx.lineWidth = 14;
-          beam();
-          ctx.globalAlpha = 0.9;
-          ctx.strokeStyle = '#ffe2b0';
-          ctx.lineWidth = 4;
-          beam();
-        }
-
-        // Taret gövdesi
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = '#1a0d00';
-        ctx.strokeStyle = '#ff8c00';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = this.isActive ? '#ffe600' : '#ff8c00';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 4 + (this.isActive ? 1.5 * Math.sin(this.age * 20) : 0), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
     }
 
     // Haritanın rastgele noktalarına (oyuncunun dibine değil) lazer taretleri yerleştirir
@@ -16443,9 +14929,7 @@
       let prev1 = source;
       let prev2 = null;
       let hitCount = 1;
-      const maxJumps = 2 + ((typeof player !== 'undefined' && player) ? ((player.chainJumpBonus || 0) + (player.tempestChainBonus || 0)) : 0);
-      const chainDmg = damage * ((typeof player !== 'undefined' && player && player.tempestDamageMultiplier > 0) ? player.tempestDamageMultiplier : 1.0);
-      for (let jump = 0; jump < maxJumps; jump++) {
+      for (let jump = 0; jump < 2; jump++) {
         let target = null;
         let best = 160 * 160;
         spatialGrid.queryNearInto(from.x, from.y, 160, chainCandidates);
@@ -16481,7 +14965,7 @@
           }
         }
 
-        if (target.hit(chainDmg, false)) {
+        if (target.hit(damage, false)) {
           if (window.ZortexFusions && typeof window.ZortexFusions.onEnemyKilled === 'function') {
             window.ZortexFusions.onEnemyKilled(target);
           }
@@ -16532,9 +15016,8 @@
         this.isPlayerInside = dist < this.radius;
 
         if (this.isPlayerInside) {
-          // YENİ: Spectre sınıfı hack bölgelerini %50 daha hızlı ele geçirir + hack_antenna pasifi
-          const hackMod = (player && player.hackSpeedModifier > 0) ? player.hackSpeedModifier : 1.0;
-          const rateMod = ((player.shipClassId === 'spectre') ? 1.5 : 1.0) / Math.max(0.25, hackMod);
+          // YENİ: Spectre sınıfı hack bölgelerini %50 daha hızlı ele geçirir
+          const rateMod = (player.shipClassId === 'spectre') ? 1.5 : 1.0;
           this.progress += (dt / this.duration) * rateMod;
           // Yeşil veri akışı parçacıkları
           if (Math.random() < 0.4) {
@@ -16579,61 +15062,6 @@
         }
       }
 
-      draw(ctx) {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-
-        // Şeffaf yeşil zemin
-        const fillAlpha = this.isPlayerInside ? 0.22 : 0.09;
-        ctx.fillStyle = `rgba(0, 255, 100, ${fillAlpha})`;
-        ctx.beginPath();
-        ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Dönen kesikli dış halka
-        ctx.strokeStyle = this.isPlayerInside ? '#00ff66' : 'rgba(0, 255, 100, 0.5)';
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([12, 8]);
-        ctx.rotate(this.angle);
-        ctx.beginPath();
-        ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.rotate(-this.angle);
-
-        // İç halka ve nişangah çizgileri
-        ctx.strokeStyle = 'rgba(0, 255, 120, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, this.radius * 0.5, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(-this.radius * 0.3, 0); ctx.lineTo(this.radius * 0.3, 0);
-        ctx.moveTo(0, -this.radius * 0.3); ctx.lineTo(0, this.radius * 0.3);
-        ctx.stroke();
-
-        // Çevresel ilerleme çemberi (Progress Bar)
-        if (this.progress > 0) {
-          ctx.strokeStyle = '#ffe600';
-          ctx.lineWidth = 5;
-          ctx.beginPath();
-          ctx.arc(0, 0, this.radius + 3, -Math.PI / 2, -Math.PI / 2 + this.progress * Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Merkez etiketleri
-        ctx.textAlign = 'center';
-        ctx.font = 'bold 14px "Segoe UI", sans-serif';
-        ctx.fillStyle = this.isPlayerInside ? '#ffffff' : '#00ff66';
-        const pct = Math.min(100, Math.round(this.progress * 100));
-        ctx.fillText(`HACK: %${pct}`, 0, -10);
-        ctx.font = 'bold 11px sans-serif';
-        ctx.fillStyle = this.isPlayerInside ? '#ff3366' : '#8fa0c7';
-        ctx.fillText(this.isPlayerInside ? 'RİSK: DÜŞMAN x2' : 'BÖLGEYE GİRİN', 0, 12);
-
-        ctx.restore();
-      }
     }
 
     /* ==============================================================
@@ -16727,7 +15155,6 @@
         }
       }
 
-      draw(ctx) {}
     }
 
     /* ==============================================================
@@ -16810,40 +15237,6 @@
         return true;
       }
 
-      draw(ctx) {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.spin);
-        const k = Math.max(0, this.life / this.duration);
-
-        // Dış Manyetik Çember
-        ctx.strokeStyle = '#00f3ff';
-        ctx.lineWidth = 2.5;
-        ctx.globalAlpha = 0.4 * k;
-        ctx.beginPath();
-        ctx.arc(0, 0, this.radius * (0.85 + 0.15 * Math.sin(this.spin)), 0, Math.PI * 2);
-        ctx.stroke();
-
-        // 3 kollu kuantum burgu çizgileri
-        for (let j = 0; j < 3; j++) {
-          ctx.beginPath();
-          ctx.rotate((Math.PI * 2) / 3);
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 3;
-          ctx.globalAlpha = 0.6 * k;
-          ctx.arc(0, 0, 35, 0, Math.PI * 0.85);
-          ctx.stroke();
-        }
-
-        // Merkez tekillik çekirdeği
-        ctx.fillStyle = '#ffffff';
-        ctx.globalAlpha = 0.8 * k;
-        ctx.beginPath();
-        ctx.arc(0, 0, 9 + Math.sin(this.spin * 2) * 2, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-      }
     }
 
     /* ==============================================================
@@ -16949,17 +15342,6 @@
         }
       }
 
-      draw(ctx) {
-        if (this.sprite) return; // Pixi hallediyor
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.angle);
-        ctx.fillStyle = '#00f3ff';
-        ctx.beginPath();
-        ctx.arc(0, 0, 14, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
     }
 
     // YENİ: Süperiletken Şarapnel Patlaması
@@ -17033,7 +15415,7 @@
       // ekranı sayı yağmuruna boğmamak için ~0.25 sn'lik paketler halinde uygulanır.
       // Üst üste binen segmentler hasarı katlamaz (düşman başına kare başı tek kontrol).
       if (flameTrails.length > 0) {
-        const dps = player.bulletDamage * 0.5 * (player.burnDamageMultiplier || 1.0);
+        const dps = player.bulletDamage * 0.5;
         const tickDamage = dps * 0.25;
         for (let i = enemies.length - 1; i >= 0; i--) {
           const e = enemies[i];
@@ -17373,52 +15755,201 @@
        SAF 100% WebGL 2.0 DONANIM HIZLANDIRMALI HUD SENKRONİZASYONU
        - Eski Canvas 2D (ctx) ve CPU shadowBlur tamamen devreden çıkarıldı
        - Doğrudan GPU kompozitörü ve CSS3 Hardware Transform ile sıfır gecikme
+       - [P0-1] DOM referans önbelleği (HUDRefs) + dirty diff + ~12.5 Hz throttle
        ============================================================== */
-    function updateDOMHUD() {
-      const hud = document.getElementById('gameHudOverlay');
-      const wBar = document.getElementById('weaponHudBar');
+    const HUD_UPDATE_INTERVAL = 0.08; // ~12.5 Hz (10-15 Hz hedefi)
+    let _hudUpdateAccum = 0;
+    let _hudDirty = true;
+    let HUDRefs = null;
+    const HUDCache = {
+      gameState: null,
+      hudDisplay: null,
+      wBarHidden: null,
+      vigHidden: null,
+      vigOpacity: null,
+      hpWidth: null,
+      hpCritical: null,
+      hpText: null,
+      shieldWidth: null,
+      shieldText: null,
+      ultWidth: null,
+      ultActive: null,
+      ultReady: null,
+      ultText: null,
+      xpWidth: null,
+      lvlText: null,
+      comboHidden: null,
+      comboText: null,
+      comboWidth: null,
+      scoreText: null,
+      waveStats: null,
+      scrapStats: null,
+      dashReady: null,
+      dashKey: null,
+      dashText: null,
+      decoyReady: null,
+      decoyKey: null,
+      decoyText: null,
+      anchorReady: null,
+      anchorKey: null,
+      anchorText: null,
+      shipText: null,
+      shipColor: null,
+      relicsHidden: null,
+      relicsCount: -1,
+      relicsText: null,
+      gatlingHidden: null,
+      autoFireText: null,
+      autoFireHidden: null,
+      wHintText: null,
+      lowHealthHidden: null,
+      pStatsGlitch: null
+    };
+
+    function markHUDDirty() {
+      _hudDirty = true;
+    }
+    window.markHUDDirty = markHUDDirty;
+
+    function initHUDRefs() {
+      if (HUDRefs) return HUDRefs;
+      const hpFill = document.getElementById('hudHpFill');
+      const ultFill = document.getElementById('hudUltFill');
+      HUDRefs = {
+        hud: document.getElementById('gameHudOverlay'),
+        wBar: document.getElementById('weaponHudBar'),
+        vig: document.getElementById('vignetteOverlay'),
+        hpFill,
+        hpParent: hpFill ? hpFill.parentElement : null,
+        hpText: document.getElementById('hudHpText'),
+        shieldFill: document.getElementById('hudShieldFill'),
+        shieldText: document.getElementById('hudShieldText'),
+        ultFill,
+        ultParent: ultFill ? ultFill.parentElement : null,
+        ultText: document.getElementById('hudUltText'),
+        xpFill: document.getElementById('hudXpFill'),
+        lvlText: document.getElementById('hudLevelText'),
+        comboWrap: document.getElementById('hudComboContainer'),
+        comboText: document.getElementById('hudComboText'),
+        comboFill: document.getElementById('hudComboFill'),
+        scoreText: document.getElementById('hudScoreText'),
+        waveStats: document.getElementById('hudWaveStats'),
+        scrapStats: document.getElementById('hudScrapStats'),
+        dashCard: document.getElementById('hudDashCard'),
+        dashText: document.getElementById('hudDashText'),
+        dashKey: document.getElementById('hudDashKey'),
+        decoyCard: document.getElementById('hudDecoyCard'),
+        decoyText: document.getElementById('hudDecoyText'),
+        decoyKey: document.getElementById('hudDecoyKey'),
+        anchorCard: document.getElementById('hudAnchorCard'),
+        anchorText: document.getElementById('hudAnchorText'),
+        anchorKey: document.getElementById('hudAnchorKey'),
+        shipText: document.getElementById('hudShipClassText'),
+        relicsBar: document.getElementById('hudRelicsBar'),
+        relicsIcons: document.getElementById('hudRelicsIcons'),
+        gatlingText: document.getElementById('hudGatlingText'),
+        autoText: document.getElementById('hudAutoFireText'),
+        wHint: document.getElementById('weaponHudGamepadHint'),
+        lowAlert: document.getElementById('hudLowHealthAlert'),
+        pStats: document.getElementById('playerStats')
+      };
+      return HUDRefs;
+    }
+
+    function updateDOMHUD(dt, force = false) {
+      const refs = HUDRefs || initHUDRefs();
+      const stateChanged = (gameState !== HUDCache.gameState);
+      const immediate = force || _hudDirty || stateChanged || (typeof dt !== 'number');
+
+      if (!immediate) {
+        _hudUpdateAccum += dt;
+        if (_hudUpdateAccum < HUD_UPDATE_INTERVAL) {
+          return;
+        }
+      }
+      _hudUpdateAccum = 0;
+      _hudDirty = false;
+      HUDCache.gameState = gameState;
+
       if (gameState !== 'PLAYING') {
-        if (hud) hud.style.display = 'none';
-        const vig = document.getElementById('vignetteOverlay');
-        if (vig) vig.classList.add('hidden');
-        if (wBar) wBar.classList.add('hidden');
+        if (refs.hud && HUDCache.hudDisplay !== 'none') {
+          refs.hud.style.display = 'none';
+          HUDCache.hudDisplay = 'none';
+        }
+        if (refs.vig && HUDCache.vigHidden !== true) {
+          refs.vig.classList.add('hidden');
+          HUDCache.vigHidden = true;
+        }
+        if (refs.wBar && HUDCache.wBarHidden !== true) {
+          refs.wBar.classList.add('hidden');
+          HUDCache.wBarHidden = true;
+        }
         return;
       }
-      if (hud) hud.style.display = 'block';
-      if (wBar) wBar.classList.remove('hidden');
+
+      if (refs.hud && HUDCache.hudDisplay !== 'block') {
+        refs.hud.style.display = 'block';
+        HUDCache.hudDisplay = 'block';
+      }
+      if (refs.wBar && HUDCache.wBarHidden !== false) {
+        refs.wBar.classList.remove('hidden');
+        HUDCache.wBarHidden = false;
+      }
 
       // 1. HP Bar
       const hpPct = Math.max(0, Math.min(1, player.health / player.maxHealth));
-      const hpFill = document.getElementById('hudHpFill');
-      const hpText = document.getElementById('hudHpText');
-      if (hpFill) {
-        hpFill.style.width = (hpPct * 100) + '%';
-        if (hpFill.parentElement) {
-          hpFill.parentElement.classList.toggle('critical', hpPct <= 0.25);
-        }
+      const hpWidth = (hpPct * 100).toFixed(2) + '%';
+      const hpCrit = hpPct <= 0.25;
+      if (refs.hpFill && HUDCache.hpWidth !== hpWidth) {
+        refs.hpFill.style.width = hpWidth;
+        HUDCache.hpWidth = hpWidth;
       }
-      if (hpText) hpText.textContent = `CAN: ${Math.round(player.health)}/${player.maxHealth}`;
+      if (refs.hpParent && HUDCache.hpCritical !== hpCrit) {
+        refs.hpParent.classList.toggle('critical', hpCrit);
+        HUDCache.hpCritical = hpCrit;
+      }
+      const hpTextStr = `CAN: ${Math.round(player.health)}/${player.maxHealth}`;
+      if (refs.hpText && HUDCache.hpText !== hpTextStr) {
+        refs.hpText.textContent = hpTextStr;
+        HUDCache.hpText = hpTextStr;
+      }
 
       // 2. Shield Bar
       const shieldPct = player.maxShield > 0 ? Math.max(0, Math.min(1, player.shield / player.maxShield)) : 0;
-      const shieldFill = document.getElementById('hudShieldFill');
-      const shieldText = document.getElementById('hudShieldText');
-      if (shieldFill) shieldFill.style.width = (shieldPct * 100) + '%';
-      if (shieldText) shieldText.textContent = `KALKAN: ${Math.round(player.shield)}/${player.maxShield}`;
+      const shieldWidth = (shieldPct * 100).toFixed(2) + '%';
+      if (refs.shieldFill && HUDCache.shieldWidth !== shieldWidth) {
+        refs.shieldFill.style.width = shieldWidth;
+        HUDCache.shieldWidth = shieldWidth;
+      }
+      const shieldTextStr = `KALKAN: ${Math.round(player.shield)}/${player.maxShield}`;
+      if (refs.shieldText && HUDCache.shieldText !== shieldTextStr) {
+        refs.shieldText.textContent = shieldTextStr;
+        HUDCache.shieldText = shieldTextStr;
+      }
 
       // 3. Ultimate Bar
       const ultPct = Math.min(1, player.ultimateCharge / player.maxUltimate);
-      const ultFill = document.getElementById('hudUltFill');
-      const ultText = document.getElementById('hudUltText');
-      if (ultFill) {
-        ultFill.style.width = (ultPct * 100) + '%';
-        ultFill.classList.toggle('active', !!player.isUltimateActive);
-        if (ultFill.parentElement) {
-          ultFill.parentElement.classList.toggle('ready', ultPct >= 1 && !player.isUltimateActive);
+      const ultWidth = (ultPct * 100).toFixed(2) + '%';
+      const ultActive = !!player.isUltimateActive;
+      const ultReady = ultPct >= 1 && !ultActive;
+      if (refs.ultFill) {
+        if (HUDCache.ultWidth !== ultWidth) {
+          refs.ultFill.style.width = ultWidth;
+          HUDCache.ultWidth = ultWidth;
+        }
+        if (HUDCache.ultActive !== ultActive) {
+          refs.ultFill.classList.toggle('active', ultActive);
+          HUDCache.ultActive = ultActive;
         }
       }
-      if (ultText) {
-        ultText.textContent = player.isUltimateActive ? 'OVERDRIVE AKTİF!' : (ultPct >= 1 ? (gamepadConnected ? 'HAZIR (Y)' : 'HAZIR (Q)') : 'OVERDRIVE');
+      if (refs.ultParent && HUDCache.ultReady !== ultReady) {
+        refs.ultParent.classList.toggle('ready', ultReady);
+        HUDCache.ultReady = ultReady;
+      }
+      const ultTextStr = ultActive ? 'OVERDRIVE AKTİF!' : (ultPct >= 1 ? (gamepadConnected ? 'HAZIR (Y)' : 'HAZIR (Q)') : 'OVERDRIVE');
+      if (refs.ultText && HUDCache.ultText !== ultTextStr) {
+        refs.ultText.textContent = ultTextStr;
+        HUDCache.ultText = ultTextStr;
       }
 
       // 4. Level & XP
@@ -17429,28 +15960,41 @@
       player.xp = curXp;
       player.nextLevelXp = curNextXp;
       const xpPct = Math.max(0, Math.min(1, curXp / curNextXp));
-      const xpFill = document.getElementById('hudXpFill');
-      const lvlText = document.getElementById('hudLevelText');
-      if (xpFill) xpFill.style.width = (xpPct * 100) + '%';
-      if (lvlText) lvlText.textContent = `SEVİYE ${curLvl}`;
+      const xpWidth = (xpPct * 100).toFixed(2) + '%';
+      if (refs.xpFill && HUDCache.xpWidth !== xpWidth) {
+        refs.xpFill.style.width = xpWidth;
+        HUDCache.xpWidth = xpWidth;
+      }
+      const lvlTextStr = `SEVİYE ${curLvl}`;
+      if (refs.lvlText && HUDCache.lvlText !== lvlTextStr) {
+        refs.lvlText.textContent = lvlTextStr;
+        HUDCache.lvlText = lvlTextStr;
+      }
 
       // 5. Combo
-      const comboWrap = document.getElementById('hudComboContainer');
-      if (comboWrap) {
+      if (refs.comboWrap) {
         const cVal = (typeof player.combo === 'number' && !isNaN(player.combo)) ? Math.max(0, player.combo) : 0;
         player.combo = cVal;
-        if (cVal > 1) {
-          comboWrap.classList.remove('hidden');
+        const comboHidden = !(cVal > 1);
+        if (HUDCache.comboHidden !== comboHidden) {
+          refs.comboWrap.classList.toggle('hidden', comboHidden);
+          HUDCache.comboHidden = comboHidden;
+        }
+        if (!comboHidden) {
           const mult = (1.0 + Math.min(3.0, Math.floor(cVal / 10) * 0.5)).toFixed(1);
-          const comboText = document.getElementById('hudComboText');
-          if (comboText) comboText.textContent = `${cVal}x KOMBO (x${mult} SKOR)`;
-          const comboFill = document.getElementById('hudComboFill');
-          if (comboFill) {
-            const cPct = Math.max(0, Math.min(1, (player.comboTimer || 0) / 3.5));
-            comboFill.style.width = (cPct * 100) + '%';
+          const comboTextStr = `${cVal}x KOMBO (x${mult} SKOR)`;
+          if (refs.comboText && HUDCache.comboText !== comboTextStr) {
+            refs.comboText.textContent = comboTextStr;
+            HUDCache.comboText = comboTextStr;
           }
-        } else {
-          comboWrap.classList.add('hidden');
+          if (refs.comboFill) {
+            const cPct = Math.max(0, Math.min(1, (player.comboTimer || 0) / 3.5));
+            const comboWidth = (cPct * 100).toFixed(2) + '%';
+            if (HUDCache.comboWidth !== comboWidth) {
+              refs.comboFill.style.width = comboWidth;
+              HUDCache.comboWidth = comboWidth;
+            }
+          }
         }
       }
 
@@ -17459,109 +16003,167 @@
       const safeScore = Math.max(0, Math.round(currentRawScore));
       score = safeScore;
       window.score = safeScore;
-      const scoreText = document.getElementById('hudScoreText');
-      if (scoreText) scoreText.textContent = `SKOR: ${safeScore}`;
-      const waveStats = document.getElementById('hudWaveStats');
-      if (waveStats) {
-        const fpsStr = (gameSettings.showFps !== false) ? `  •  ${fpsSmoothed} FPS` : '';
-        waveStats.textContent = `İmha: ${kills} | Dalga: ${wave}${fpsStr}`;
+      const scoreTextStr = `SKOR: ${safeScore}`;
+      if (refs.scoreText && HUDCache.scoreText !== scoreTextStr) {
+        refs.scoreText.textContent = scoreTextStr;
+        HUDCache.scoreText = scoreTextStr;
       }
-      const scrapStats = document.getElementById('hudScrapStats');
-      if (scrapStats) scrapStats.textContent = `🔩 Hurda: ${runScrap}`;
+      if (refs.waveStats) {
+        const fpsStr = (gameSettings.showFps !== false) ? `  •  ${fpsSmoothed} FPS` : '';
+        const waveStatsStr = `İmha: ${kills} | Dalga: ${wave}${fpsStr}`;
+        if (HUDCache.waveStats !== waveStatsStr) {
+          refs.waveStats.textContent = waveStatsStr;
+          HUDCache.waveStats = waveStatsStr;
+        }
+      }
+      const scrapStatsStr = `🔩 Hurda: ${runScrap}`;
+      if (refs.scrapStats && HUDCache.scrapStats !== scrapStatsStr) {
+        refs.scrapStats.textContent = scrapStatsStr;
+        HUDCache.scrapStats = scrapStatsStr;
+      }
 
       // 7. Status lines & Ability Action Cards
       const dashReady = player.dashCooldown <= 0;
-      const dashCard = document.getElementById('hudDashCard');
-      const dashText = document.getElementById('hudDashText');
-      const dashKey = document.getElementById('hudDashKey');
-      if (dashCard) {
-        dashCard.classList.toggle('ready', dashReady);
-        dashCard.classList.toggle('cooldown', !dashReady);
+      if (refs.dashCard && HUDCache.dashReady !== dashReady) {
+        refs.dashCard.classList.toggle('ready', dashReady);
+        refs.dashCard.classList.toggle('cooldown', !dashReady);
+        HUDCache.dashReady = dashReady;
       }
-      if (dashKey) dashKey.textContent = gamepadConnected ? 'LT' : 'SPACE';
-      if (dashText) {
-        dashText.textContent = dashReady ? 'HAZIR' : `${Math.ceil(player.dashCooldown)}s`;
+      const dashKeyStr = gamepadConnected ? 'LT' : 'SPACE';
+      if (refs.dashKey && HUDCache.dashKey !== dashKeyStr) {
+        refs.dashKey.textContent = dashKeyStr;
+        HUDCache.dashKey = dashKeyStr;
+      }
+      const dashTextStr = dashReady ? 'HAZIR' : `${Math.ceil(player.dashCooldown)}s`;
+      if (refs.dashText && HUDCache.dashText !== dashTextStr) {
+        refs.dashText.textContent = dashTextStr;
+        HUDCache.dashText = dashTextStr;
       }
 
       const decoyReady = player.decoyCooldown <= 0;
-      const decoyCard = document.getElementById('hudDecoyCard');
-      const decoyText = document.getElementById('hudDecoyText');
-      const decoyKey = document.getElementById('hudDecoyKey');
-      if (decoyCard) {
-        decoyCard.classList.toggle('ready', decoyReady);
-        decoyCard.classList.toggle('cooldown', !decoyReady);
+      if (refs.decoyCard && HUDCache.decoyReady !== decoyReady) {
+        refs.decoyCard.classList.toggle('ready', decoyReady);
+        refs.decoyCard.classList.toggle('cooldown', !decoyReady);
+        HUDCache.decoyReady = decoyReady;
       }
-      if (decoyKey) decoyKey.textContent = gamepadConnected ? 'B' : 'C';
-      if (decoyText) {
-        decoyText.textContent = decoyReady ? 'HAZIR' : `${Math.ceil(player.decoyCooldown)}s`;
+      const decoyKeyStr = gamepadConnected ? 'B' : 'C';
+      if (refs.decoyKey && HUDCache.decoyKey !== decoyKeyStr) {
+        refs.decoyKey.textContent = decoyKeyStr;
+        HUDCache.decoyKey = decoyKeyStr;
+      }
+      const decoyTextStr = decoyReady ? 'HAZIR' : `${Math.ceil(player.decoyCooldown)}s`;
+      if (refs.decoyText && HUDCache.decoyText !== decoyTextStr) {
+        refs.decoyText.textContent = decoyTextStr;
+        HUDCache.decoyText = decoyTextStr;
       }
 
       const anchorReady = (player.gravityAnchorCooldown || 0) <= 0;
-      const anchorCard = document.getElementById('hudAnchorCard');
-      const anchorText = document.getElementById('hudAnchorText');
-      const anchorKey = document.getElementById('hudAnchorKey');
-      if (anchorCard) {
-        anchorCard.classList.toggle('ready', anchorReady);
-        anchorCard.classList.toggle('cooldown', !anchorReady);
+      if (refs.anchorCard && HUDCache.anchorReady !== anchorReady) {
+        refs.anchorCard.classList.toggle('ready', anchorReady);
+        refs.anchorCard.classList.toggle('cooldown', !anchorReady);
+        HUDCache.anchorReady = anchorReady;
       }
-      if (anchorKey) anchorKey.textContent = gamepadConnected ? 'X' : 'E';
-      if (anchorText) {
-        anchorText.textContent = anchorReady ? 'HAZIR' : `${Math.ceil(player.gravityAnchorCooldown || 0)}s`;
+      const anchorKeyStr = gamepadConnected ? 'X' : 'E';
+      if (refs.anchorKey && HUDCache.anchorKey !== anchorKeyStr) {
+        refs.anchorKey.textContent = anchorKeyStr;
+        HUDCache.anchorKey = anchorKeyStr;
       }
-
-      const shipText = document.getElementById('hudShipClassText');
-      if (shipText && player.shipClass) {
-        shipText.textContent = `[${player.shipClass.name}] ${player.shipClass.role.toUpperCase()}`;
-        shipText.style.color = player.shipClass.color || '#00f3ff';
+      const anchorTextStr = anchorReady ? 'HAZIR' : `${Math.ceil(player.gravityAnchorCooldown || 0)}s`;
+      if (refs.anchorText && HUDCache.anchorText !== anchorTextStr) {
+        refs.anchorText.textContent = anchorTextStr;
+        HUDCache.anchorText = anchorTextStr;
       }
 
-      const relicsBar = document.getElementById('hudRelicsBar');
-      const relicsIcons = document.getElementById('hudRelicsIcons');
-      if (relicsBar && relicsIcons) {
-        if (player.relics && player.relics.length > 0) {
-          relicsBar.classList.remove('hidden');
-          relicsIcons.textContent = player.relics.map(r => r.icon).join(' ');
-        } else {
-          relicsBar.classList.add('hidden');
+      if (refs.shipText && player.shipClass) {
+        const shipTextStr = `[${player.shipClass.name}] ${player.shipClass.role.toUpperCase()}`;
+        const shipColorStr = player.shipClass.color || '#00f3ff';
+        if (HUDCache.shipText !== shipTextStr) {
+          refs.shipText.textContent = shipTextStr;
+          HUDCache.shipText = shipTextStr;
+        }
+        if (HUDCache.shipColor !== shipColorStr) {
+          refs.shipText.style.color = shipColorStr;
+          HUDCache.shipColor = shipColorStr;
         }
       }
 
-      const gatlingText = document.getElementById('hudGatlingText');
-      if (gatlingText) gatlingText.classList.toggle('hidden', !player.hasGatlingLaser);
-
-      const autoText = document.getElementById('hudAutoFireText');
-      if (autoText) {
-        autoText.textContent = gamepadConnected ? 'OTO ATEŞ: AÇIK [R3]' : 'OTO ATEŞ: AÇIK [F]';
-        autoText.classList.toggle('hidden', !autoFire);
+      if (refs.relicsBar && refs.relicsIcons) {
+        const relicsLen = player.relics ? player.relics.length : 0;
+        const relicsHidden = relicsLen === 0;
+        if (HUDCache.relicsHidden !== relicsHidden) {
+          refs.relicsBar.classList.toggle('hidden', relicsHidden);
+          HUDCache.relicsHidden = relicsHidden;
+        }
+        if (!relicsHidden && HUDCache.relicsCount !== relicsLen) {
+          const relicsTextStr = player.relics.map(r => r.icon).join(' ');
+          if (HUDCache.relicsText !== relicsTextStr) {
+            refs.relicsIcons.textContent = relicsTextStr;
+            HUDCache.relicsText = relicsTextStr;
+          }
+          HUDCache.relicsCount = relicsLen;
+        } else if (relicsHidden) {
+          HUDCache.relicsCount = 0;
+        }
       }
 
-      const wHint = document.getElementById('weaponHudGamepadHint');
-      if (wHint) {
-        wHint.textContent = gamepadConnected
+      const gatlingHidden = !player.hasGatlingLaser;
+      if (refs.gatlingText && HUDCache.gatlingHidden !== gatlingHidden) {
+        refs.gatlingText.classList.toggle('hidden', gatlingHidden);
+        HUDCache.gatlingHidden = gatlingHidden;
+      }
+
+      if (refs.autoText) {
+        const autoFireTextStr = gamepadConnected ? 'OTO ATEŞ: AÇIK [R3]' : 'OTO ATEŞ: AÇIK [F]';
+        const autoFireHidden = !autoFire;
+        if (HUDCache.autoFireText !== autoFireTextStr) {
+          refs.autoText.textContent = autoFireTextStr;
+          HUDCache.autoFireText = autoFireTextStr;
+        }
+        if (HUDCache.autoFireHidden !== autoFireHidden) {
+          refs.autoText.classList.toggle('hidden', autoFireHidden);
+          HUDCache.autoFireHidden = autoFireHidden;
+        }
+      }
+
+      if (refs.wHint) {
+        const wHintStr = gamepadConnected
           ? '[LB/RB] Silah Değiştir • [RT] Ateş • [Y] Overdrive'
           : '[1-4 / Scroll] Silah Değiştir • [Sol Tık] Ateş • [Q] Overdrive';
+        if (HUDCache.wHintText !== wHintStr) {
+          refs.wHint.textContent = wHintStr;
+          HUDCache.wHintText = wHintStr;
+        }
       }
 
       // Low health alert line & GPU Vignette & Diegetic Glitch
-      const isLowHealth = (player.health / player.maxHealth <= 0.25);
-      const lowAlert = document.getElementById('hudLowHealthAlert');
-      if (lowAlert) lowAlert.classList.toggle('hidden', !isLowHealth);
-
-      const pStats = document.getElementById('playerStats');
-      if (pStats) pStats.classList.toggle('hud-glitch', isLowHealth);
-
-      const vig = document.getElementById('vignetteOverlay');
-      if (vig) {
-        if (isLowHealth) {
-          vig.classList.remove('hidden');
-          const pulse = 0.25 + 0.15 * Math.sin(performance.now() / 140);
-          vig.style.opacity = pulse;
-        } else {
-          vig.classList.add('hidden');
-        }
+      const isLowHealth = hpCrit;
+      const lowHidden = !isLowHealth;
+      if (refs.lowAlert && HUDCache.lowHealthHidden !== lowHidden) {
+        refs.lowAlert.classList.toggle('hidden', lowHidden);
+        HUDCache.lowHealthHidden = lowHidden;
       }
 
-      if (wBar) wBar.classList.toggle('hidden', gameState !== 'PLAYING');
+      if (refs.pStats && HUDCache.pStatsGlitch !== isLowHealth) {
+        refs.pStats.classList.toggle('hud-glitch', isLowHealth);
+        HUDCache.pStatsGlitch = isLowHealth;
+      }
+
+      if (refs.vig) {
+        if (isLowHealth) {
+          if (HUDCache.vigHidden !== false) {
+            refs.vig.classList.remove('hidden');
+            HUDCache.vigHidden = false;
+          }
+          const pulse = (0.25 + 0.15 * Math.sin(performance.now() / 140)).toFixed(2);
+          if (HUDCache.vigOpacity !== pulse) {
+            refs.vig.style.opacity = pulse;
+            HUDCache.vigOpacity = pulse;
+          }
+        } else if (HUDCache.vigHidden !== true) {
+          refs.vig.classList.add('hidden');
+          HUDCache.vigHidden = true;
+        }
+      }
     }
 
     // HUD Seviye Göstergesi Altında Sabit Boss/Tehdit Bildirim Bannerı
@@ -17631,8 +16233,6 @@
     }
     window.showEventNotification = showEventNotification;
 
-    function drawHUD(ctx) { updateDOMHUD(); }
-    window.drawHUD = drawHUD;
     window.updateDOMHUD = updateDOMHUD;
 
     /* ==============================================================
@@ -17830,15 +16430,17 @@
           }
 
           // Bullets update & Uzamsal Sıfır-Tahsis Hızlı Çarpışma (Zero-GC)
+          // [P0-2] Loop-invariant kamera ve cull sınırları döngü dışında tek seferde hesaplanır
+          const _bCam = window.ZortexCamera;
+          const _bCamZoom = (_bCam && _bCam.zoom) ? _bCam.zoom : 1.0;
+          const _bCheckCamX = (_bCam && isFinite(_bCam.worldX)) ? _bCam.worldX : (isFinite(camX) ? camX : (player ? player.x : W * 0.5));
+          const _bCheckCamY = (_bCam && isFinite(_bCam.worldY)) ? _bCam.worldY : (isFinite(camY) ? camY : (player ? player.y : H * 0.5));
+          const _bLimitX = (W * 0.5) / _bCamZoom + 160;
+          const _bLimitY = (H * 0.5) / _bCamZoom + 160;
           for (let i = bullets.length - 1; i >= 0; i--) {
             const b = bullets[i];
             b.update(dt);
-            const curCamZoom = (window.ZortexCamera && window.ZortexCamera.zoom) ? window.ZortexCamera.zoom : 1.0;
-            const checkCamX = (window.ZortexCamera && isFinite(window.ZortexCamera.worldX)) ? window.ZortexCamera.worldX : (isFinite(camX) ? camX : (player ? player.x : W * 0.5));
-            const checkCamY = (window.ZortexCamera && isFinite(window.ZortexCamera.worldY)) ? window.ZortexCamera.worldY : (isFinite(camY) ? camY : (player ? player.y : H * 0.5));
-            const bLimitX = (W * 0.5) / curCamZoom + 160;
-            const bLimitY = (H * 0.5) / curCamZoom + 160;
-            if (b.life <= 0 || Math.abs(b.x - checkCamX) > bLimitX || Math.abs(b.y - checkCamY) > bLimitY) {
+            if (b.life <= 0 || Math.abs(b.x - _bCheckCamX) > _bLimitX || Math.abs(b.y - _bCheckCamY) > _bLimitY) {
               if (b.destroy) b.destroy();
               swapAndPop(bullets, i);
               continue;
@@ -17859,14 +16461,10 @@
                   b.hitSet.add(e);
                 }
 
-                // Cryo / Glacier Yavaşlatma (+ cryo_heart pasifi)
-                if (b.isCryo || b.isGlacier || player.hasAbsoluteZero || (player.cryoDurationMultiplier && player.cryoDurationMultiplier > 1.0)) {
-                  const cryoMult = (player && player.cryoDurationMultiplier > 1.0) ? player.cryoDurationMultiplier : 1.0;
+                // Cryo / Glacier Yavaşlatma
+                if (b.isCryo || b.isGlacier || player.hasAbsoluteZero) {
                   e.speed = Math.max(0.4, e.speed * (player.hasAbsoluteZero ? 0.25 : (b.isGlacier ? 0.35 : 0.65)));
-                  e.isFrosted = Math.max(e.isFrosted || 0, 2.2 * cryoMult);
-                  if (player.hasAbsoluteZero || cryoMult > 1.25) {
-                    e.freezeTimer = Math.max(e.freezeTimer || 0, (player.hasAbsoluteZero ? 1.8 : 0.85) * cryoMult);
-                  }
+                  if (player.hasAbsoluteZero) e.freezeTimer = Math.max(e.freezeTimer || 0, 1.8);
                   particles.emit(e.x, e.y, '#7df9ff', 8, 2.5, 2);
                 }
 
@@ -17923,19 +16521,6 @@
                   if (typeof triggerSuperconductorShrapnel === 'function') {
                     triggerSuperconductorShrapnel(b.x, b.y, b.angle, b.damage * 0.40);
                   }
-                }
-
-                // [PASSIVE: shrapnel_shell] Parçacık Kovanı: İsabet noktasında 3 mini şarapnel saçar
-                if (player && player.hasShrapnel && !b.isShrapnel && !b.isNanite) {
-                  for (let shi = -1; shi <= 1; shi++) {
-                    const shAng = b.angle + shi * 0.42 + (Math.random() * 0.14 - 0.07);
-                    const shrap = new Bullet(b.x, b.y, shAng, b.damage * 0.30, '#f59e0b', 15, false);
-                    shrap.isShrapnel = true;
-                    shrap.life = 0.38;
-                    shrap.radius = 3.2;
-                    bullets.push(shrap);
-                  }
-                  particles.emit(b.x, b.y, '#f59e0b', 5, 3, 2, 0.2);
                 }
 
                 // [SKILL] Nanit Kovanı: Düşmana çarpan otonom nanit gövdeyi +2 HP onarır
@@ -18008,15 +16593,17 @@
             enemyBullets.splice(0, dropCount);
           }
           const enemyBulletDt = dt * ((player && player.chronosWarpTimer > 0) ? 0.28 : 1.0) * timeScale;
+          // [P0-2] Loop-invariant kamera ve cull sınırları döngü dışında tek seferde hesaplanır
+          const _ebCam = window.ZortexCamera;
+          const _ebCamZoom = (_ebCam && _ebCam.zoom) ? _ebCam.zoom : 1.0;
+          const _ebCheckCamX = (_ebCam && isFinite(_ebCam.worldX)) ? _ebCam.worldX : (isFinite(camX) ? camX : (player ? player.x : W * 0.5));
+          const _ebCheckCamY = (_ebCam && isFinite(_ebCam.worldY)) ? _ebCam.worldY : (isFinite(camY) ? camY : (player ? player.y : H * 0.5));
+          const _ebLimitX = (W * 0.5) / _ebCamZoom + 200;
+          const _ebLimitY = (H * 0.5) / _ebCamZoom + 200;
           for (let i = enemyBullets.length - 1; i >= 0; i--) {
             const b = enemyBullets[i];
             b.update(enemyBulletDt);
-            const curCamZoom = (window.ZortexCamera && window.ZortexCamera.zoom) ? window.ZortexCamera.zoom : 1.0;
-            const checkCamX = (window.ZortexCamera && isFinite(window.ZortexCamera.worldX)) ? window.ZortexCamera.worldX : (isFinite(camX) ? camX : (player ? player.x : W * 0.5));
-            const checkCamY = (window.ZortexCamera && isFinite(window.ZortexCamera.worldY)) ? window.ZortexCamera.worldY : (isFinite(camY) ? camY : (player ? player.y : H * 0.5));
-            const ebLimitX = (W * 0.5) / curCamZoom + 200;
-            const ebLimitY = (H * 0.5) / curCamZoom + 200;
-            if (b.life <= 0 || Math.abs(b.x - checkCamX) > ebLimitX || Math.abs(b.y - checkCamY) > ebLimitY) {
+            if (b.life <= 0 || Math.abs(b.x - _ebCheckCamX) > _ebLimitX || Math.abs(b.y - _ebCheckCamY) > _ebLimitY) {
               if (b.destroy) b.destroy();
               swapAndPop(enemyBullets, i);
               continue;
@@ -18047,37 +16634,7 @@
             const pdx = player.x - b.x;
             const pdy = player.y - b.y;
             const pR = player.radius + b.radius;
-            const distSq = pdx * pdx + pdy * pdy;
-
-            // [PASSIVE: cyber_instinct] Siber İçgüdü: Mermi çok yakından teğet geçtiğinde zamanı yavaşlatır
-            if (player.hasCyberInstinct && !b._instinctTriggered && (player.cyberInstinctCd || 0) <= 0) {
-              const nearR = pR + 28;
-              if (distSq < nearR * nearR && distSq >= pR * pR) {
-                b._instinctTriggered = true;
-                player.cyberInstinctCd = 4.0;
-                if (typeof triggerBulletTime === 'function') triggerBulletTime(0.45, 0.28);
-                particles.emit(player.x, player.y, '#38bdf8', 10, 3, 2, 0.3);
-                if (typeof textManager !== 'undefined') {
-                  textManager.add('👁️ SİBER İÇGÜDÜ!', player.x, player.y - 30, '#38bdf8', 14, 0.75);
-                }
-              }
-            }
-
-            if (distSq < pR * pR) {
-              // [PASSIVE: reflect_plate] Yansıtıcı Plaka: Kalkan varken mermiyi %25 şansla geri yansıtır
-              if (player.shield > 0 && player.reflectChance > 0 && Math.random() < player.reflectChance) {
-                const refAngle = Math.atan2(-b.vy, -b.vx);
-                const refBullet = new Bullet(b.x, b.y, refAngle, (b.damage || 15) * 2.5, '#00f3ff', 18, true);
-                bullets.push(refBullet);
-                particles.emit(b.x, b.y, '#00f3ff', 10, 4, 2.5, 0.3);
-                if (audio && audio.ctx) audio.playZap();
-                if (typeof textManager !== 'undefined') {
-                  textManager.add('🛡️ YANSITILDI!', player.x, player.y - 26, '#00f3ff', 13, 0.65);
-                }
-                if (b.destroy) b.destroy();
-                swapAndPop(enemyBullets, i);
-                continue;
-              }
+            if (pdx * pdx + pdy * pdy < pR * pR) {
               player.takeDamage(b.damage, (b.sourceEnemy || b.weaponType || 'DÜŞMAN MERMİSİ').toUpperCase());
               if (b.destroy) b.destroy();
               swapAndPop(enemyBullets, i);
@@ -18110,6 +16667,9 @@
 
           // Enemies update & Player Collision
           const enemyDt = dt * ((player && player.chronosWarpTimer > 0) ? 0.28 : 1.0) * timeScale;
+          // [P2-11] Ekran dışı + uzak sıradan düşmanlar için hafif hareket eşiği
+          const _farAiDist = Math.max(W, H) * 0.75 + 260;
+          const _farAiDist2 = _farAiDist * _farAiDist;
           for (let i = enemies.length - 1; i >= 0; i--) {
             const e = enemies[i];
             // Sonsuz Harita: Oyuncudan çok uzaklaşmış (2800px+) sıradan düşmanları temizle (Bellek & Spawn havuzu koruması)
@@ -18121,6 +16681,30 @@
                 e.dead = true;
                 e.markedForRemoval = true;
                 continue;
+              }
+              // [P2-11] Uzak & ekran dışı sıradan düşmanlarda ağır AI/yetenek yerine hafif yaklaşma güncellemesi
+              // [P2-11] Durum sayaçları (donma/flash) aktifken hafif moda girme;
+              // aksi halde uzaktaki düşmanın freeze/flash süreleri hiç ilerlemez.
+              const _eHasTimedState = (e.freezeTimer > 0) || (e.flash > 0) || (e.isFrosted > 0);
+              if (!e.isElite && !_eHasTimedState && (pDistX * pDistX + pDistY * pDistY) > _farAiDist2) {
+                const dxFar = player.x - e.x;
+                const dyFar = player.y - e.y;
+                const dFar = Math.hypot(dxFar, dyFar) || 1;
+                const spdFar = (typeof e.speed === 'number' && e.speed > 0) ? e.speed : 1.8;
+                const stepFar = spdFar * enemyDt * 60;
+                e.x += (dxFar / dFar) * stepFar;
+                e.y += (dyFar / dFar) * stepFar;
+                e.angle = Math.atan2(dyFar, dxFar);
+                if (e.sprite) {
+                  e.sprite.x = e.x;
+                  e.sprite.y = e.y;
+                  e.sprite.visible = false;
+                }
+                if (e.shadowSprite) e.shadowSprite.visible = false;
+                continue;
+              } else {
+                if (e.sprite && !e.sprite.visible && !e.dead) e.sprite.visible = true;
+                if (e.shadowSprite && !e.shadowSprite.visible && !e.dead) e.shadowSprite.visible = true;
               }
             }
             e.update(enemyDt);
@@ -18293,9 +16877,16 @@
         }
 
         // 3. WebGL GPU Vektörel Tehlikeler
+        // [P2-10] Kara delik statik halkaları için generateTexture önbelleği + sprite havuzu
+        if (!window._bhStaticCache) {
+          window._bhStaticCache = { textures: new Map(), sprites: [] };
+        }
         if (pixiHazardsBelow) {
           pixiHazardsBelow.clear();
-          // Kara Delikler (YOL A: %100 Dünya Koordinatlı Sıfır-Kayma Relativistik GPU Accretion Disk)
+          const bhCache = window._bhStaticCache;
+          let bhSpriteUsed = 0;
+
+          // Kara Delikler (YOL A: Statik halkalar GPU texture cache, yalnızca dönen parçalar vektör çizim)
           for (let i = 0; i < blackHoles.length; i++) {
             const bh = blackHoles[i];
             const s = bh.scale;
@@ -18304,38 +16895,87 @@
             const pullR = bh.pullRadius;
             const spin = bh.spin || 0;
 
-            // 1. Taktiksel Radar Uyarı Sınırı (Pull Boundary Radar Perimeter)
-            pixiHazardsBelow.lineStyle(1.6, 0x00f3ff, 0.40 * s);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR);
-            // Dönen radar gösterge tırnakları
+            // 1, 2, 5, 6. Statik halkalar (Radar çemberi + 4 Lensing Koronası + 2 Foton Halkası + Olay Ufku) -> generateTexture cache
+            let usedCachedStatic = false;
+            if (pixiApp && pixiApp.renderer && typeof pixiApp.renderer.generateTexture === 'function' && pixiHazardsBelow.parent) {
+              const cacheKey = `${Math.round(pullR)}_${Math.round(coreR)}`;
+              let staticTex = bhCache.textures.get(cacheKey);
+              if (!staticTex) {
+                const g = new PIXI.Graphics();
+                const pad = 8;
+                const cx = pullR + pad;
+                const cy = pullR + pad;
+                // Radar çemberi
+                g.circle(cx, cy, pullR).stroke({ width: 1.6, color: 0x00f3ff, alpha: 0.40 });
+                // 4 Lensing Corona katmanı
+                g.circle(cx, cy, pullR * 0.92).fill({ color: 0x1e1b4b, alpha: 0.08 });
+                g.circle(cx, cy, pullR * 0.68).fill({ color: 0x3b0764, alpha: 0.14 });
+                g.circle(cx, cy, pullR * 0.44).fill({ color: 0x581c87, alpha: 0.20 });
+                g.circle(cx, cy, pullR * 0.26).fill({ color: 0x7e22ce, alpha: 0.26 });
+                // 2 Foton Halkası
+                g.circle(cx, cy, coreR * 1.34).stroke({ width: 3.4, color: 0xd946ef, alpha: 0.95 });
+                g.circle(cx, cy, coreR * 1.12).stroke({ width: 2.2, color: 0xffffff, alpha: 1.0 });
+                // Olay Ufku çekirdeği
+                g.circle(cx, cy, coreR).fill({ color: 0x000000, alpha: 1.0 }).stroke({ width: 2.4, color: 0x9333ea, alpha: 0.95 });
+                try {
+                  staticTex = pixiApp.renderer.generateTexture(g);
+                  bhCache.textures.set(cacheKey, staticTex);
+                } catch (_) {}
+                g.destroy();
+              }
+              if (staticTex) {
+                let sp = bhCache.sprites[bhSpriteUsed];
+                if (!sp) {
+                  sp = new PIXI.Sprite(staticTex);
+                  sp.anchor.set(0.5);
+                  const idxBelow = pixiHazardsBelow.parent.getChildIndex(pixiHazardsBelow);
+                  pixiHazardsBelow.parent.addChildAt(sp, idxBelow);
+                  bhCache.sprites.push(sp);
+                } else if (sp.texture !== staticTex) {
+                  sp.texture = staticTex;
+                }
+                sp.x = bh.x;
+                sp.y = bh.y;
+                sp.alpha = s;
+                sp.visible = true;
+                bhSpriteUsed++;
+                usedCachedStatic = true;
+              }
+            }
+
+            if (!usedCachedStatic) {
+              // Fallback: renderer henüz hazır değilse doğrudan çiz
+              pixiHazardsBelow.lineStyle(1.6, 0x00f3ff, 0.40 * s);
+              pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR);
+              pixiHazardsBelow.lineStyle(0);
+              pixiHazardsBelow.beginFill(0x1e1b4b, 0.08 * s);
+              pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR * 0.92);
+              pixiHazardsBelow.endFill();
+              pixiHazardsBelow.beginFill(0x581c87, 0.20 * s);
+              pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR * 0.44);
+              pixiHazardsBelow.endFill();
+              pixiHazardsBelow.lineStyle(3.4, 0xd946ef, 0.95 * s);
+              pixiHazardsBelow.drawCircle(bh.x, bh.y, coreR * 1.34);
+              pixiHazardsBelow.lineStyle(2.4, 0x9333ea, 0.95 * s);
+              pixiHazardsBelow.beginFill(0x000000, 1.0);
+              pixiHazardsBelow.drawCircle(bh.x, bh.y, coreR);
+              pixiHazardsBelow.endFill();
+            }
+
+            // Dönen radar gösterge tırnakları (dinamik parça)
+            pixiHazardsBelow.lineStyle(2.4, 0x00f3ff, 0.65 * s);
             for (let seg = 0; seg < 12; seg++) {
               const a1 = (seg * Math.PI * 2) / 12 + spin * 0.2;
               const a2 = a1 + 0.18;
-              pixiHazardsBelow.lineStyle(2.4, 0x00f3ff, 0.65 * s);
               pixiHazardsBelow.moveTo(bh.x + Math.cos(a1) * pullR, bh.y + Math.sin(a1) * pullR);
               pixiHazardsBelow.lineTo(bh.x + Math.cos(a2) * pullR, bh.y + Math.sin(a2) * pullR);
             }
 
-            // 2. Kütleçekimsel Mercekleme Koronası (Lensing Corona Gradients)
-            pixiHazardsBelow.lineStyle(0);
-            pixiHazardsBelow.beginFill(0x1e1b4b, 0.08 * s);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR * 0.92);
-            pixiHazardsBelow.endFill();
-            pixiHazardsBelow.beginFill(0x3b0764, 0.14 * s);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR * 0.68);
-            pixiHazardsBelow.endFill();
-            pixiHazardsBelow.beginFill(0x581c87, 0.20 * s);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR * 0.44);
-            pixiHazardsBelow.endFill();
-            pixiHazardsBelow.beginFill(0x7e22ce, 0.26 * s);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, pullR * 0.26);
-            pixiHazardsBelow.endFill();
-
-            // 3. Relativistik Birikim Diski & 8 Kollu Doppler Işıması (Accretion Disk Spirals)
+            // 3. Relativistik Birikim Diski & 8 Kollu Doppler Işıması (8 kol x 8 segment: %43 daha az geometri)
             const arms = 8;
+            const steps = 8;
             for (let arm = 0; arm < arms; arm++) {
               const armAngle = spin * 2.4 + (arm * Math.PI * 2) / arms;
-              const steps = 14;
               for (let st = 0; st < steps; st++) {
                 const frac1 = st / steps;
                 const frac2 = (st + 1) / steps;
@@ -18344,7 +16984,6 @@
                 const a1 = armAngle - frac1 * 3.2;
                 const a2 = armAngle - frac2 * 3.2;
 
-                // Relativistik Doppler Işıması: Yaklaşan taraf akkor beyaz/amber, uzaklaşan taraf soğuk eflatun
                 const doppler = Math.cos(a1 - spin);
                 let col = 0xc084fc, alpha = 0.50 * s, w = 2.0;
                 if (doppler > 0.35) {
@@ -18361,26 +17000,18 @@
               }
             }
 
-            // 4. İçe Çekilen Relativistik Akış Çizgileri (Inflowing Accretion Streaks)
+            // 4. İçe Çekilen Relativistik Akış Çizgileri (dinamik parça)
+            pixiHazardsBelow.lineStyle(2.0, 0xffffff, 0.80 * s);
             for (let st = 0; st < 12; st++) {
               const sAng = spin * 3.6 + (st * Math.PI * 2) / 12;
               const inR = coreR * 1.35 + ((st * 20) % (pullR * 0.50));
-              pixiHazardsBelow.lineStyle(2.0, 0xffffff, 0.80 * s);
               pixiHazardsBelow.moveTo(bh.x + Math.cos(sAng) * inR, bh.y + Math.sin(sAng) * inR);
               pixiHazardsBelow.lineTo(bh.x + Math.cos(sAng + 0.16) * (inR * 0.82), bh.y + Math.sin(sAng + 0.16) * (inR * 0.82));
             }
-
-            // 5. Göreli Foton Halkası (Relativistic Photon Sphere Ring)
-            pixiHazardsBelow.lineStyle(3.4, 0xd946ef, 0.95 * s);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, coreR * 1.34);
-            pixiHazardsBelow.lineStyle(2.2, 0xffffff, 1.0 * s);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, coreR * 1.12);
-
-            // 6. Olay Ufku ve Mutlak Boşluk Tekilliği (Singularity Event Horizon)
-            pixiHazardsBelow.lineStyle(2.4, 0x9333ea, 0.95 * s);
-            pixiHazardsBelow.beginFill(0x000000, 1.0);
-            pixiHazardsBelow.drawCircle(bh.x, bh.y, coreR);
-            pixiHazardsBelow.endFill();
+          }
+          // Kullanılmayan kara delik statik sprite'larını gizle
+          for (let h = bhSpriteUsed; h < bhCache.sprites.length; h++) {
+            bhCache.sprites[h].visible = false;
           }
           // Hack Zone
           if (activeHackZone) {
@@ -18779,7 +17410,7 @@
         if (pixiPlayerThrusters) {
           pixiPlayerThrusters.clear();
           if (player && (typeof gameState !== 'undefined' && (gameState === 'PLAYING' || gameState === 'UPGRADE'))) {
-            const isMoving = Boolean(keys['KeyW'] || keys['KeyZ'] || keys['KeyS'] || keys['KeyA'] || keys['KeyQ'] || keys['KeyD'] || (typeof gamepadAxes !== 'undefined' && Math.hypot(gamepadAxes.moveX || 0, gamepadAxes.moveY || 0) > 0.15) || player.isDashing);
+            const isMoving = Boolean(keys['KeyW'] || keys['KeyS'] || keys['KeyA'] || keys['KeyD'] || (typeof gamepadAxes !== 'undefined' && Math.hypot(gamepadAxes.moveX || 0, gamepadAxes.moveY || 0) > 0.15) || player.isDashing);
             const isDashing = player.isDashing;
             const t = performance.now() * 0.001;
 
@@ -19496,7 +18127,7 @@
         }
 
         // 4. Saf 100% WebGL 2.0 Donanım Hızlandırmalı HUD Senkronizasyonu (Zero CPU Drawing / Zero Software Rasterization)
-        updateDOMHUD();
+        updateDOMHUD(rawDt);
 
         // WebGL Sahnesini GPU ile Ekrana Çiz
         if (pixiApp && pixiApp.renderer) {
@@ -19564,6 +18195,14 @@
       if (enemyBullets && enemyBullets.length > 0) {
         for (let eb of enemyBullets) { if (eb && eb.destroy) eb.destroy(); }
       }
+      // [RESET] Havuz sprite'ları clearEntityContainers'ta iade edilmeden önce
+      // düşman nesnelerinin kendi temizliğini yapmasını sağla.
+      if (enemies && enemies.length > 0) {
+        for (let i = 0; i < enemies.length; i++) {
+          const e = enemies[i];
+          if (e && typeof e.destroy === 'function') e.destroy();
+        }
+      }
       clearEntityContainers();
       if (typeof prewarmBulletPools === 'function') {
         prewarmBulletPools();
@@ -19626,32 +18265,10 @@
 
       gameState = 'PLAYING';
       window.gameState = gameState;
-      if (typeof window !== 'undefined') window.focus();
-      const gCanvasFocus = document.getElementById('gameCanvas');
-      if (gCanvasFocus && typeof gCanvasFocus.focus === 'function') gCanvasFocus.focus();
-      if (typeof player !== 'undefined' && player) player._revivedByAd = false;
-      if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.gameplayStart === 'function') {
-        window.ZortexCrazyGames.gameplayStart();
-      }
       const wBar = document.getElementById('weaponHudBar');
       if (wBar) wBar.classList.remove('hidden');
       const invBar = document.getElementById('inventory12SlotsBar');
       if (invBar) invBar.classList.remove('hidden');
-
-      // [ONBOARDING] Hızlı kontrol rehberi HUD ipucu
-      const onboardBanner = document.getElementById('gameplayOnboardBanner');
-      if (onboardBanner) {
-        onboardBanner.classList.remove('hidden', 'fade-out');
-        if (window.__onboardTimer) clearTimeout(window.__onboardTimer);
-        window.__onboardTimer = setTimeout(() => {
-          const b = document.getElementById('gameplayOnboardBanner');
-          if (b) {
-            b.classList.add('fade-out');
-            setTimeout(() => { if (b) b.classList.add('hidden'); }, 850);
-          }
-        }, 5500);
-      }
-
       if (window.inventoryManager) window.inventoryManager.reset();
       if (window.ChestSystem) window.ChestSystem.activeChests = [];
       if (window.timedEventsManager) window.timedEventsManager.reset();
@@ -19974,23 +18591,15 @@
       if (gameState === 'PLAYING') {
         gameState = 'PAUSED';
         window.gameState = gameState;
-        if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.gameplayStop === 'function') {
-          window.ZortexCrazyGames.gameplayStop();
-        }
         GamepadUI.focusIndex = 0;
         const gCanvas = document.getElementById('gameCanvas');
         if (gCanvas) gCanvas.style.filter = 'none';
         if (wBar) wBar.classList.add('hidden');
         if (invBar) invBar.classList.add('hidden');
-        const onboardBanner = document.getElementById('gameplayOnboardBanner');
-        if (onboardBanner) onboardBanner.classList.add('hidden');
         document.getElementById('pauseOverlay').classList.remove('hidden');
       } else if (gameState === 'PAUSED') {
         gameState = 'PLAYING';
         window.gameState = gameState;
-        if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.gameplayStart === 'function') {
-          window.ZortexCrazyGames.gameplayStart();
-        }
         lastTime = performance.now();
         lastFrameExecuteTime = performance.now();
         for (const k in keys) keys[k] = false;
@@ -20465,6 +19074,13 @@
       }
       if (window.ZortexDailyRun) {
         window.ZortexDailyRun.stopDailyRun();
+      }
+      // [RESET] Menüye dönerken düşman nesnelerini de temizle (havuz güvenliği).
+      if (enemies && enemies.length > 0) {
+        for (let i = 0; i < enemies.length; i++) {
+          const e = enemies[i];
+          if (e && typeof e.destroy === 'function') e.destroy();
+        }
       }
       clearEntityContainers();
       bullets = [];
@@ -21018,12 +19634,7 @@
         }
       ];
 
-      const isCrazyGamesOrIframe = (typeof window !== 'undefined' && (window.self !== window.top || (window.ZortexCrazyGames && window.ZortexCrazyGames.isAvailable)));
-      const filteredItems = items.filter(it => {
-        if (it.category !== currentSettingsTab) return false;
-        if (it.key === 'fullscreen' && isCrazyGamesOrIframe) return false;
-        return true;
-      });
+      const filteredItems = items.filter(it => it.category === currentSettingsTab);
 
       filteredItems.forEach(it => {
         const row = document.createElement('div');
@@ -21146,13 +19757,6 @@
       // Aynı karede birden fazla ölümcül vuruş gelirse ikinci kez çalışmasın
       if (gameState === 'GAMEOVER') return;
       gameState = 'GAMEOVER';
-      if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.gameplayStop === 'function') {
-        window.ZortexCrazyGames.gameplayStop();
-      }
-      const reviveBtn = document.getElementById('adReviveBtn');
-      if (reviveBtn) {
-        reviveBtn.style.display = (typeof player !== 'undefined' && player && !player._revivedByAd) ? 'block' : 'none';
-      }
       bossSpawned = false;
       if (typeof window !== 'undefined') window.bossSpawned = false;
       if (window.BiomeBossManager && typeof window.BiomeBossManager.reset === 'function') {
@@ -21230,51 +19834,18 @@
 
       const wBar = document.getElementById('weaponHudBar');
       if (wBar) wBar.classList.add('hidden');
-      const onboardBanner = document.getElementById('gameplayOnboardBanner');
-      if (onboardBanner) onboardBanner.classList.add('hidden');
       document.getElementById('gameOverOverlay').classList.remove('hidden');
     }
 
     // UI Buttons Event Listeners
     document.getElementById('startBtn').addEventListener('click', () => {
-      startGame();
-    });
-    document.getElementById('restartBtn').addEventListener('click', () => {
-      if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.requestMidgameAd === 'function') {
-        window.ZortexCrazyGames.requestMidgameAd({
-          adFinished: () => startGame()
-        });
+      if (window.ZortexMetaProgression && typeof window.ZortexMetaProgression.openRunSetup === 'function') {
+        window.ZortexMetaProgression.openRunSetup();
       } else {
         startGame();
       }
     });
-    const adReviveBtnEl = document.getElementById('adReviveBtn');
-    if (adReviveBtnEl) {
-      adReviveBtnEl.addEventListener('click', () => {
-        if (window.ZortexCrazyGames && typeof window.ZortexCrazyGames.requestRewardedAd === 'function') {
-          window.ZortexCrazyGames.requestRewardedAd({
-            onReward: () => {
-              if (typeof player !== 'undefined' && player) {
-                player._revivedByAd = true;
-                player.health = Math.round(player.maxHealth * 0.5);
-                player.shield = Math.round(player.maxShield * 0.5);
-                player.invulnerableTimer = 3.5;
-                gameState = 'PLAYING';
-                window.gameState = gameState;
-                document.getElementById('gameOverOverlay').classList.add('hidden');
-                const wBar = document.getElementById('weaponHudBar');
-                if (wBar) wBar.classList.remove('hidden');
-                if (window.ZortexCrazyGames) window.ZortexCrazyGames.gameplayStart();
-                if (audio) audio.setLowHealthMuffle(false);
-                if (window.textManager) {
-                  window.textManager.add('⚡ AD REVIVE ACTIVE! 3.5s INVULNERABLE', player.x, player.y - 30, '#10b981', 16, 1.5);
-                }
-              }
-            }
-          });
-        }
-      });
-    }
+    document.getElementById('restartBtn').addEventListener('click', startGame);
     document.getElementById('resumeBtn').addEventListener('click', togglePause);
     document.getElementById('restartFromPauseBtn').addEventListener('click', startGame);
     document.getElementById('pauseBtn').addEventListener('click', togglePause);
@@ -21419,6 +19990,9 @@
               saveSettings();
             }
             meta = loadMeta();
+            if (window.ZortexMetaProgression && typeof window.ZortexMetaProgression.reloadForActiveProfile === 'function') {
+              window.ZortexMetaProgression.reloadForActiveProfile();
+            }
             renderProfileList();
             updateActiveProfileUI();
             if (typeof audio !== 'undefined' && audio && audio.playLevelUp) audio.playLevelUp();
@@ -21484,14 +20058,8 @@
       window.ZortexI18n.applyToDOM();
     }
 
-    // CrazyGames & Web Standart: Doğrudan Ana Menüye in (Max 1 click to gameplay)
-    loadAllProfiles();
-    updateActiveProfileUI();
-    gameState = 'MENU';
-    const profileOverlayEl = document.getElementById('profileOverlay');
-    if (profileOverlayEl) profileOverlayEl.classList.add('hidden');
-    const menuOverlayEl = document.getElementById('menuOverlay');
-    if (menuOverlayEl) menuOverlayEl.classList.remove('hidden');
+    // Kullanıcı İsteği: Oyun açıldığında Ana Menüden önce "PROFİL SEÇ / OLUŞTUR" ekranı gelsin
+    openProfileMenu();
 
     // [FX] ZortexFX Başlatma Kancası
     if (window.ZortexFX && typeof window.ZortexFX.init === 'function') {

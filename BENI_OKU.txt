@@ -1,0 +1,49 @@
+================================================================================
+             ZORTEX: CYBER SURVIVOR - OYUNCU SURUMU (STANDALONE)
+================================================================================
+
+Bu paket, baska bir laptop veya bilgisayarda ZORTEX oyununu oynamak icin hazirlanmis
+temiz, bagimsiz surumdur. Hicbir gelistirici veya admin dosyasi icermez.
+
+YENI OZELLIKLER (20 MINUTES TILL DAWN & NOVA DRIFT ESINTILI SEFER SISTEMI):
+--------------------------------------------------------------------------------
+- SEFER HAZIRLIGI (LOADOUT BAY):
+  * 10 Farkli Siber Savas Gemisi (Interceptor, Vanguard, Phantom, Titan, Spectre, Tesla Storm, Hive Carrier, Cryo Warden, Overclocker, Singularity)
+  * 13 Fonksiyonel Silah Cephaneligi (Blaster, Spread-Shot, Plasma Beam, Railgun, Gudumlu Fuzeler, Tesla Bobini, Yorunge Bicaklari, Tekillik Topu, Siber Mayin, Savunma Uydusu, Prizma Lazeri, Golge Klonu, Gatling Vulcan)
+  * 16 Noral Matris Cipi (Saldiri ve Savunma dallari, her dalda 4 kademe derin meta ilerleme)
+  * Zor Kazanilan Hurda (Scrap) Meta Para Birimi
+
+KURULUM VE OYNAMA TALIMATI:
+--------------------------------------------------------------------------------
+1. OYUNU HEMEN BASLATMAK ICIN:
+   - 'ZORTEX_OYNA.bat' dosyasina cift tiklayin.
+   - Oyun tam ekran/pencere uygulama modunda GPU donanim hizlandirma ile acilir.
+
+2. MASAUSTUNE KISAYOL EKLEMEK ICIN (ISTEGE BAGLI):
+   - 'Masaustune_Kisayol_Ekle.bat' dosyasina cift tiklayin.
+   - Masaustunuzde 'ZORTEX - Cyber Survivor' adinda tek tikla acilan kisayol olusur.
+
+SISTEM GEREKSINIMLERI:
+--------------------------------------------------------------------------------
+- Windows 10 veya Windows 11 (Microsoft Edge veya Google Chrome kurulu olmasi yeterlidir).
+- Python, Node.js veya herhangi bir ek yazilim KURMANIZA GEREK YOKTUR!
+- Klavye / Fare veya Gamepad (Xbox, DualShock/DualSense) ile tam uyumludur.
+
+KONTROLLER:
+--------------------------------------------------------------------------------
+- SEFER HAZIRLIGI (LOADOUT BAY):
+  * 1, 2, 3: Gemiler, Silahlar ve Noral Yongalar sekmeleri arasinda hizli gecis
+  * TAB: Sekmeler arasinda sirayla gecis
+  * ENTER: Sefere Basla (Launch Run)
+  * ESC: Ana Menuye Don
+
+- OYUN ICI:
+  * Hareket: W, A, S, D veya Yon Tuslari / Sol Analog Cubuk
+  * Nisan & Ates: Fare / Sag Analog Cubuk
+  * Atilma (Dash): Space (Bosluk) / LB / L1
+  * Silah Secimi: 1-9, 0 veya Fare Tekerlegi / Gamepad D-pad & RB / R1
+  * Ulti / Ozel Yetenek: E veya Q / Y veya Sag Tetik
+  * Duraklatma / Ayarlar: ESC / P / Start Butonu
+
+Iyi oyunlar!
+================================================================================

@@ -57,13 +57,44 @@
     }
 
     /**
-     * Ses kimliğinin (id) AudioBroker tamponlarında hazır olup olmadığını kontrol eder
+     * Ses kimliğinin (id) AudioBroker tamponlarında hazır olup olmadığını kontrol eder.
+     * [P1-7] Manifest'te kayıtlı ama henüz çözülmemişse arka planda tembel yüklemeyi tetikler.
      */
     hasSound(id) {
       if (!id) return false;
       const pool = this.samplePools.get(id);
       if (pool && pool.length > 0) return true;
-      return this.buffers.has(id);
+      if (this.buffers.has(id)) return true;
+      if (this.soundConfigs.has(id)) {
+        this.ensureLoaded(id);
+      }
+      return false;
+    }
+
+    /**
+     * [P1-7] Kayıtlı ama henüz decode edilmemiş ses kimliğini ilk kullanımda arka planda yükler
+     */
+    ensureLoaded(id) {
+      if (!id || !this.soundConfigs.has(id)) return null;
+      if (!this._loadingSounds) this._loadingSounds = new Set();
+      if (this._loadingSounds.has(id)) return null;
+      const pool = this.samplePools.get(id);
+      if ((pool && pool.length > 0) || this.buffers.has(id)) return null;
+
+      const cfg = this.soundConfigs.get(id);
+      let loadPromise = null;
+      if (Array.isArray(cfg.sources) && cfg.sources.length > 0) {
+        loadPromise = this.loadSamplePool(id, cfg.sources);
+      } else if (cfg.src && typeof cfg.src === 'string') {
+        loadPromise = this.loadSound(id, cfg.src);
+      }
+      if (loadPromise) {
+        this._loadingSounds.add(id);
+        loadPromise.finally(() => {
+          this._loadingSounds.delete(id);
+        });
+      }
+      return loadPromise;
     }
 
     /**
@@ -137,7 +168,7 @@
      * @param {string} id Ses tanıtıcısı (örn: 'laser_blaster', 'explosion_crunch')
      * @param {Object} config Yapılandırma parametreleri
      */
-    register(id, config = {}) {
+    register(id, config = {}, lazy = false) {
       const defaultConfig = {
         src: null,                 // Tekil dosya yolu
         sources: null,             // Çoklu varyasyon havuzu (Array of string)
@@ -159,6 +190,10 @@
       }
       if (!this.samplePools.has(id)) {
         this.samplePools.set(id, []);
+      }
+
+      if (lazy) {
+        return Promise.resolve(null);
       }
 
       if (Array.isArray(finalConfig.sources) && finalConfig.sources.length > 0) {
@@ -239,13 +274,13 @@
     /**
      * Çoklu ses dosyası listesini toplu yükler
      */
-    async loadManifest(manifest, onProgress = null) {
+    async loadManifest(manifest, onProgress = null, lazy = false) {
       if (!Array.isArray(manifest) || manifest.length === 0) return;
       let loaded = 0;
       const total = manifest.length;
 
       const promises = manifest.map(async item => {
-        await this.register(item.id, item);
+        await this.register(item.id, item, lazy);
         loaded++;
         if (typeof onProgress === 'function') {
           onProgress(loaded, total);
@@ -253,13 +288,17 @@
       });
 
       await Promise.all(promises);
-      console.log(`[AudioBroker] AAA Foley ses bankası yüklendi: ${loaded}/${total} paket (${this.urlBufferCache.size} toplam ses örneği).`);
+      if (lazy) {
+        console.log(`[AudioBroker] AAA Foley ses manifesti tembel (lazy) modda kaydedildi: ${loaded}/${total} paket (ilk çalmada decode edilir).`);
+      } else {
+        console.log(`[AudioBroker] AAA Foley ses bankası yüklendi: ${loaded}/${total} paket (${this.urlBufferCache.size} toplam ses örneği).`);
+      }
     }
 
     /**
-     * Zortex için Yüksek Kalite CC0 AAA Foley Paketlerini Önceden Yükler
+     * Zortex için Yüksek Kalite CC0 AAA Foley Paketlerini Kaydeder (varsayılan: lazy/tembel decode)
      */
-    preloadDefaultGameAudio() {
+    preloadDefaultGameAudio(lazy = true) {
       const defaultManifest = [
         // 1. Standart Blaster Lazerleri (5 Farklı varyasyon - Kısılmış & Kulak Yormayan)
         {
@@ -477,7 +516,7 @@
         }
       ];
 
-      return this.loadManifest(defaultManifest);
+      return this.loadManifest(defaultManifest, null, lazy);
     }
 
     /**
@@ -519,8 +558,9 @@
         buffer = this.buffers.get(id);
       }
 
-      // HARİCİ FOLEY YÜKLENMEMİŞSE: Prosedürel ses motoruna (Fallback) devret
+      // HARİCİ FOLEY YÜKLENMEMİŞSE: Arka planda tembel yüklemeyi başlat ve prosedürel ses motoruna (Fallback) devret
       if (!buffer) {
+        this.ensureLoaded(id);
         if (typeof this.fallbackHandler === 'function') {
           this.stats.fallbacksTriggered++;
           return this.fallbackHandler(id, options);

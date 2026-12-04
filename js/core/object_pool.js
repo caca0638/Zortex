@@ -154,6 +154,10 @@
       this.freeList = [];
       this.activeSet = new Set();
 
+      // [POOL-METRICS] Gerçek yeniden kullanım istatistikleri
+      this.allocationsCount = 0;
+      this.recyclesCount = 0;
+
       const initCount = options.initialSize || 40;
       this.preallocate(initCount);
     }
@@ -168,6 +172,7 @@
         sprite.visible = false;
         sprite.renderable = false; // Görünmezken GPU rasterize yükünü de sıfırla
         sprite.__poolActive = false;
+        sprite.__poolManaged = true;
 
         this.parentContainer.addChild(sprite);
         this.freeList.push(sprite);
@@ -189,16 +194,30 @@
 
       if (this.freeList.length > 0) {
         sprite = this.freeList.pop();
-      } else if (this.activeSet.size < this.maxSize && typeof PIXI !== 'undefined') {
+        this.recyclesCount++;
+      } else if (typeof PIXI !== 'undefined') {
+        // [POOL-SAFE] Sert tavan aşıldığında canlı bir sprite "çalınmaz".
+        // Eski davranış activeSet'ten sprite kapıyordu; bu, sprite'ın gerçek
+        // sahibinin görselini bozuyordu. Bunun yerine tavan yumuşak kabul
+        // edilir ve yeni sprite üretilir; maxSize yalnızca serbest liste
+        // tavanı olarak kalır.
+        if (this.activeSet.size >= this.maxSize && !this._overflowWarned) {
+          this._overflowWarned = true;
+          console.warn(`[PixiSpritePool] Yumuşak tavan aşıldı (${this.activeSet.size}/${this.maxSize}); havuz büyütülüyor.`);
+        }
         sprite = new PIXI.Sprite(texture || this.defaultTexture);
         sprite.anchor.set(0.5);
+        sprite.__poolManaged = true;
+        this.allocationsCount++;
         if (this.parentContainer) this.parentContainer.addChild(sprite);
       } else {
-        sprite = this.activeSet.values().next().value;
-        this.activeSet.delete(sprite);
+        return null;
       }
 
-      if (texture) sprite.texture = texture;
+      if (this.parentContainer && sprite.parent !== this.parentContainer) {
+        this.parentContainer.addChild(sprite);
+      }
+      if (texture && sprite.texture !== texture) sprite.texture = texture;
       sprite.x = x;
       sprite.y = y;
       sprite.rotation = rotation;
@@ -227,6 +246,10 @@
 
       if (this.freeList.length < this.maxSize) {
         this.freeList.push(sprite);
+      } else {
+        // Serbest liste tavanındaysa sprite sahne ağacında yetim bırakılmaz.
+        if (sprite.parent) sprite.parent.removeChild(sprite);
+        try { sprite.destroy({ texture: false }); } catch (_) {}
       }
     }
 
@@ -240,6 +263,9 @@
         sprite.renderable = false;
         if (this.freeList.length < this.maxSize) {
           this.freeList.push(sprite);
+        } else {
+          if (sprite.parent) sprite.parent.removeChild(sprite);
+          try { sprite.destroy({ texture: false }); } catch (_) {}
         }
       });
       this.activeSet.clear();
@@ -328,6 +354,16 @@
     }
 
     /**
+     * Belirli bir sprite havuzundaki tüm aktif sprite'ları gizleyip iade eder
+     */
+    releaseSpritePool(poolName) {
+      const pool = this.spritePools.get(poolName);
+      if (pool) {
+        pool.releaseAll();
+      }
+    }
+
+    /**
      * Tüm havuzları sıfırlar (Oyun yeniden başlarken)
      */
     releaseAll() {
@@ -352,6 +388,7 @@
       this.spritePools.forEach(sp => {
         totalActive += sp.activeSet.size;
         totalFree += sp.freeList.length;
+        totalRecycles += sp.recyclesCount;
       });
 
       return {

@@ -36,10 +36,22 @@ def zip_directory(src_dir, zip_path):
 
 def sync_core_files_to_dist(dest_dir):
     import shutil
-    os.makedirs(os.path.join(dest_dir, "js", "core"), exist_ok=True)
-    shutil.copy2(os.path.join(ROOT_DIR, "index.html"), os.path.join(dest_dir, "index.html"))
-    shutil.copy2(os.path.join(ROOT_DIR, "js", "core", "localization.js"), os.path.join(dest_dir, "js", "core", "localization.js"))
-    shutil.copy2(os.path.join(ROOT_DIR, "js", "core", "crazygames_sdk.js"), os.path.join(dest_dir, "js", "core", "crazygames_sdk.js"))
+    # 1. Root web entry files
+    for root_file in ["index.html", "pixi.v8.min.js"]:
+        src_path = os.path.join(ROOT_DIR, root_file)
+        if os.path.isfile(src_path):
+            shutil.copy2(src_path, os.path.join(dest_dir, root_file))
+
+    # 2. All JavaScript modules under js/
+    js_src_dir = os.path.join(ROOT_DIR, "js")
+    if os.path.isdir(js_src_dir):
+        for root, _, files in os.walk(js_src_dir):
+            for file in files:
+                full_src = os.path.join(root, file)
+                rel_path = os.path.relpath(full_src, ROOT_DIR)
+                full_dest = os.path.join(dest_dir, rel_path)
+                os.makedirs(os.path.dirname(full_dest), exist_ok=True)
+                shutil.copy2(full_src, full_dest)
 
 
 def main():

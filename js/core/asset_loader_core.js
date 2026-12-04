@@ -384,15 +384,17 @@
 
       const tasks = [];
 
-      // 1. Space Shooter 2 Ana Doku Atlası (556 frame: Gemiler, İstasyonlar, Roketler, Efektler)
-      tasks.push(
-        this.loadAtlas('space_shooter_ext', 'assets/sprites/space-shooter-extension/Spritesheet/spaceShooter2_spritesheet.json')
-      );
-
-      // 2. Simple Space Atlası (96 frame: Düşmanlar A-E, Gemiler A-C, Meteorlar, Lazer efektleri)
-      tasks.push(
-        this.loadAtlas('simple_space', 'assets/sprites/simple-space/Spritesheet/simpleSpace_sheet.json')
-      );
+      // [P1-6] 556+96 frame'lik tam atlaslar yerine yalnızca kullanılan 5 mermi/efekt PNG'si doğrudan yüklenir
+      const usedAtlasFrames = [
+        ['spaceMissiles_002', 'assets/sprites/space-shooter-extension/PNG/Sprites/Missiles/spaceMissiles_002.png'],
+        ['spaceEffects_005',  'assets/sprites/space-shooter-extension/PNG/Sprites/Effects/spaceEffects_005.png'],
+        ['spaceEffects_006',  'assets/sprites/space-shooter-extension/PNG/Sprites/Effects/spaceEffects_006.png'],
+        ['spaceEffects_007',  'assets/sprites/space-shooter-extension/PNG/Sprites/Effects/spaceEffects_007.png'],
+        ['effect_purple',     'assets/sprites/simple-space/PNG/Default/effect_purple.png']
+      ];
+      for (const [frameId, frameUrl] of usedAtlasFrames) {
+        tasks.push(this.loadTexture(frameId, frameUrl));
+      }
 
       // 3. HD Şeffaf Partikül Dokuları (Alev, Duman, Işık, Namlu Parıltısı, Kıvılcım, Yıldız)
       const particleNames = ['fire_01', 'flame_01', 'flare_01', 'light_01', 'muzzle_01', 'smoke_01', 'spark_01', 'star_01'];

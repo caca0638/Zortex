@@ -127,7 +127,7 @@ function startEmbeddedServer() {
       // API Endpoints (/api/save & /api/health)
       if (cleanPath === '/api/health' && req.method === 'GET') {
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ status: 'ok', server: 'Zortex Native Engine 2.5' }));
+        res.end(JSON.stringify({ status: 'ok', server: 'Zortex Native Engine 1.1.0' }));
         return;
       }
 
