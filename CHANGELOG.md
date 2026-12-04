@@ -1,5 +1,24 @@
 # ZORTEX: Cyber Survivor — Changelog
 
+## 1.1.2 — Lint ve Bağımlılık Katmanı
+
+### Araçlar
+- ESLint (flat config) eklendi: `npm run lint` → 0 hata, 0 uyarı.
+- Kurallar: `no-undef`, `no-dupe-keys`, `no-redeclare`, `no-unreachable`, `no-self-assign`,
+  `no-cond-assign`, `no-fallthrough`, `no-unused-vars`.
+- `npm run check` + `npm run lint` + `check:arch` birlikte çalışıyor.
+
+### Düzeltmeler
+- `js/core/localization.js`: her dilde tekrarlanan `ach_completed`, `ach_locked`, `tp_reward`
+  anahtarları kaldırıldı (değerler aynıydı).
+- Kullanılmayan 3 değişken temizlendi (`biome_bosses`, `events_enemies_system`, `gamemode_audio_system`).
+
+### Mimari
+- `js/core/game_context.js`: bağımlılık erişim katmanı (`get`/`require`/`register`).
+  Modüller global değişkenlere doğrudan erişmek yerine buradan okuyabilir.
+- `threat_system` bu katmana geçirildi (partikül erişimi).
+- `game_context` için 4 unit test eklendi (toplam 18).
+
 ## 1.1.1 — Mimari ve Test Altyapısı
 
 ### Düzeltmeler

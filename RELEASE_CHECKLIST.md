@@ -4,9 +4,10 @@ Tek kaynak depo: **`zort/`** (git). `zort_backup_144hz/` arşivdir; release bund
 Yayın kopyası yalnızca `python tools/build_release.py` ile üretilir; elle düzenlenmez.
 
 ## 1. Kod doğrulama
+- [ ] `npm run lint` → 0 hata
 - [ ] `npm run check` → `PASS`
 - [ ] `npm run check:arch` → `PASS`
-- [ ] `npm run test:unit` → 14/14
+- [ ] `npm run test:unit` → 18/18
 - [ ] `npm run test:schema` → `PASS (14 fixture)`
 - [ ] `npm run test:smoke` → `PASS`
 - [ ] `npm run test:smoke -- --dir ../dist/ZORTEX_Cyber_Survivor` → `PASS`

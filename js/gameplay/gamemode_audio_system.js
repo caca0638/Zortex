@@ -591,7 +591,6 @@
       this.mode = 'endless';
       this.syncUI();
       window.gameState = 'PLAYING';
-      const wBar = document.getElementById('weaponHudBar');
       if (typeof window.showEventNotification === 'function') {
         window.showEventNotification('♾️ MOD GEÇİŞİ', 'SONSUZ MOD ETKİN', 'DERİN UZAYA VE ZORLU DALGALARA DEVAM EDİLİYOR', '#00f3ff', 3.5);
       }

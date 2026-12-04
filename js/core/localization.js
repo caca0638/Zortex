@@ -347,9 +347,6 @@
 
       // Ölüm Özeti & Başarım Arayüzü (Bölüm 11.3)
       death_killer_label: '☠️ ÖLÜMCÜL DARBE:',
-      ach_completed: 'TAMAMLANDI',
-      ach_locked: 'KİLİTLİ',
-      tp_reward: 'TP Ödül',
       tp_points_badge: 'Teknoloji Puanı (TP)',
 
       // Başarımlar (37 Adet - 93 TP Tam Denge)
@@ -764,9 +761,6 @@
 
       // Death Recap & Achievement UI
       death_killer_label: '☠️ FATAL BLOW:',
-      ach_completed: 'COMPLETED',
-      ach_locked: 'LOCKED',
-      tp_reward: 'TP Reward',
       tp_points_badge: 'Tech Points (TP)',
 
       // Achievements (37 Total - 93 TP Exact Balance)
@@ -1181,9 +1175,6 @@
 
       // Resumen de Muerte y Logros
       death_killer_label: '☠️ GOLPE FATAL:',
-      ach_completed: 'COMPLETADO',
-      ach_locked: 'BLOQUEADO',
-      tp_reward: 'Recompensa TP',
       tp_points_badge: 'Puntos de Tecnología (TP)',
 
       // Logros (37 en Total - 93 TP Equilibrio Exacto)
@@ -1598,9 +1589,6 @@
 
       // Todesbericht & Erfolgs-Interface
       death_killer_label: '☠️ TÖDLICHER STOSS:',
-      ach_completed: 'ABGESCHLOSSEN',
-      ach_locked: 'GESPERRT',
-      tp_reward: 'TP-Belohnung',
       tp_points_badge: 'Technologiepunkte (TP)',
 
       // Erfolge (37 Gesamt - 93 TP Exakte Balance)

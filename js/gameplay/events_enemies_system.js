@@ -558,7 +558,6 @@
 
     drawPixi(g) {
       if (!g || this.dead) return;
-      const t = performance.now() * 0.001;
       const fillCol = (this.flash > 0) ? 0xffffff : 0xbe185d;
       const r = this.radius;
       const a = this.angle || 0;

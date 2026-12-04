@@ -252,7 +252,6 @@
         const dtNorm = dt * 60;
         const dx = p.x - boss.x;
         const dy = p.y - boss.y;
-        const dist = Math.hypot(dx, dy) || 1;
         const angle = Math.atan2(dy, dx);
 
         // FAZ 3: Klon Üretimi (%35 can altına inince 2 adet gölge klonu yaratır)

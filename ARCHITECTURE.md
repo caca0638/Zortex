@@ -21,7 +21,9 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 ## Kurallar
 1. Yeni sistem `js/` altına modül olarak eklenir; `index.html` yalnızca ince kancalar içerir.
 2. Global (`window.X`) yalnızca modül kökünde tanımlanır; modül içinde başka modülün
-   globaline doğrudan yazılmaz. Mevcut borç `tests/arch_budget.json` ile sabitlenmiştir.
+   globaline doğrudan yazılmaz. Bağımlılıklar `window.ZortexContext.get('player')` ile
+   okunabilir; kritik bağımlılıklar için `require()` kullanılır (eksikse hata verir).
+   Mevcut borç `tests/arch_budget.json` ile sabitlenmiştir.
 3. Kayıt (save) şeması tek kaynaktan türetilir:
    - sözleşme: `save_schema.json`
    - tarayıcı: `js/core/save_schema.js`
@@ -35,7 +37,8 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 | Komut | İş |
 |---|---|
 | `npm test` | syntax + mimari + unit + şema + smoke |
-| `npm run test:unit` | node:test (RNG, pool, save) |
+| `npm run lint` | ESLint (js, desktop, scripts) |
+| `npm run test:unit` | node:test (RNG, pool, save, context) |
 | `npm run test:schema` | Python/JS/Electron şema parity |
 | `npm run test:smoke` | gerçek `app.py` + headless Chromium |
 | `npm run check:arch` | modül başına global referans bütçesi |
@@ -44,5 +47,6 @@ Yayın kopyasında `js/**` tek `js/zortex.bundle.js` dosyasına birleştirilir
 
 ## Bilinen teknik borç
 - `index.html` içinde ~15.8k satır inline JS ve 40 sınıf; kademeli olarak modüllere taşınmalı.
-- Modüller arası iletişim hâlâ global değişkenler üzerinden (ortalama ~59 referans/modül).
-- Birim testleri saf mantığı kapsıyor; oyun döngüsü yalnızca smoke test ile doğrulanıyor.
+- Modüller arası iletişim hâlâ ağırlıklı olarak global değişkenler üzerinden; `ZortexContext`
+  katmanı yeni kod için standart, mevcut modüller kademeli taşınacak.
+- Oyun döngüsü yalnızca smoke test ile doğrulanıyor; modül bazlı entegrasyon testi yok.

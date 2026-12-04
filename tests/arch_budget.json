@@ -25,6 +25,10 @@
       "global_refs": 3,
       "window": 7
     },
+    "js/core/game_context.js": {
+      "global_refs": 4,
+      "window": 3
+    },
     "js/core/localization.js": {
       "global_refs": 23,
       "window": 29
@@ -79,7 +83,7 @@
     },
     "js/gameplay/threat_system.js": {
       "global_refs": 25,
-      "window": 6
+      "window": 8
     },
     "js/gameplay/zortex_meta_progression.js": {
       "global_refs": 79,

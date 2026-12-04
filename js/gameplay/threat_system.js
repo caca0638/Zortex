@@ -236,8 +236,10 @@
             }
 
             // Görsel Sıyırma Kıvılcımı (Graze Spark)
-            if (typeof particles !== 'undefined' && particles && typeof particles.emit === 'function') {
-              particles.emit(eb.x, eb.y, '#ffe600', 3, 2.2, 2.0, 0.16);
+            const particlesFx = (window.ZortexContext && window.ZortexContext.get('particles')) ||
+              (typeof particles !== 'undefined' ? particles : null);
+            if (particlesFx && typeof particlesFx.emit === 'function') {
+              particlesFx.emit(eb.x, eb.y, '#ffe600', 3, 2.2, 2.0, 0.16);
             }
 
             // Hafif dokunsal geri bildirim

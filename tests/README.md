@@ -1,21 +1,40 @@
-# Smoke Test
+# Testler
 
-Gerçek `app.py` sunucusunu başlatır ve headless Chromium ile oyunu açar.
+## 1. Unit testler (`tests/unit/`)
+Node'un yerleşik test runner'ı ile tarayıcı modülleri `vm` içinde yüklenir.
+Harici bağımlılık yok.
 
-## Gereksinim
 ```
-pip install playwright
-playwright install chromium
+npm run test:unit
 ```
 
-## Çalıştırma
+Kapsam: RNG (mulberry32, günlük koşu), ObjectPool, PixiSpritePool,
+save şeması (JS + Electron parity), game context.
+
+## 2. Save şema parity (`tests/test_save_schema.py`)
+`tests/fixtures/save_cases.json` fixture'ları üç doğrulayıcıya uygulanır:
+Python (`app.py`), tarayıcı (`js/core/save_schema.js`), Electron (`desktop/save_schema.cjs`).
+
 ```
-python tests/smoke_test.py
+npm run test:schema
+```
+
+## 3. Smoke test (`tests/smoke_test.py`)
+Gerçek `app.py` sunucusunu başlatır, headless Chromium ile oyunu açar.
+
+```
+npm run test:smoke
+npm run test:smoke -- --dir ../dist/ZORTEX_Cyber_Survivor
 ```
 
 - Ekran görüntüleri: `tests/artifacts/`
 - Başarılı çıktı son satırı: `PASS`
 - Başarısızsa `FAIL` + JSON içinde `page_errors`, `console_errors`, `http_errors`
 
-Test; WebGL başlatma, asset yükleme, run başlatma, otomatik ateş,
-level-up kartı, pause/resume ve `/api/save` GET akışlarını kapsar.
+## 4. Mimari bütçe (`tools/arch_report.py`)
+Modül başına `window.` ve global oyun değişkeni referanslarını ölçer,
+`tests/arch_budget.json` sınırını aşan modülde hata verir.
+
+```
+npm run check:arch
+```
